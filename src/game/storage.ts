@@ -22,7 +22,7 @@ export function saveProgress(progress: GameProgress): void {
   localStorage.setItem(KEY, JSON.stringify(all));
 }
 
-/** Every game played on this device — the future stats page reads this. */
+/** Every game played on this device — the stats and archive pages read this. */
 export function allProgress(): GameProgress[] {
   return Object.values(readAll());
 }

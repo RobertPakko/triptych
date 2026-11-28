@@ -2,7 +2,9 @@
 
 A daily art guessing game. Each day has 5 rounds; each round shows three works by one artist in one movement. Guess the artist and the movement — 1 point each, 10 points total.
 
-Static site (Vite + React + Mantine), no server. Puzzles are generated at build time from Wikidata, images are served by Wikimedia Commons, and progress lives in `localStorage`.
+Static site (Vite + React + Mantine), no server. Puzzles are generated at build time from Wikidata, images are served by Wikimedia Commons, and progress lives in `localStorage`. The archive (`#/archive`) and stats (`#/stats`) pages read that same saved progress.
+
+It installs as a PWA: `public/manifest.webmanifest` plus `public/sw.js`, which is registered only in production builds (`npm run build && npm run preview` to try it). The PNG icons are rendered from `public/favicon.svg`.
 
 ## Development
 

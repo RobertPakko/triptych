@@ -33,16 +33,16 @@ export function ArtworkViewer({ work, revealed, onClose }: Props) {
             <>
               <div className={classes.toolbar}>
                 <Text c="gray.3" fz="sm" lineClamp={1} style={{ flex: 1 }}>
-                  {revealed ? (
+                  {work.title}
+                  {work.year && `, ${work.year}`}
+                  {/* Commons file names often name the artist, so the link waits for the reveal. */}
+                  {revealed && (
                     <>
-                      {work.title}
-                      {work.year && `, ${work.year}`} ·{' '}
+                      {' · '}
                       <Anchor href={work.source} target="_blank" rel="noreferrer" c="gray.4" fz="sm">
                         Wikimedia Commons
                       </Anchor>
                     </>
-                  ) : (
-                    'Scroll or pinch to zoom · drag to pan · double-click to toggle zoom'
                   )}
                 </Text>
                 <Group gap={6} wrap="nowrap">
@@ -54,7 +54,7 @@ export function ArtworkViewer({ work, revealed, onClose }: Props) {
               </div>
               {loadedSrc !== src && <Loader color="gray.5" className={classes.loader} />}
               <TransformComponent wrapperClass={classes.stage} contentClass={classes.stageContent}>
-                <img src={src} alt={revealed ? work.title : 'Artwork'} className={classes.image} onLoad={() => setLoadedSrc(src)} />
+                <img src={src} alt={work.title} className={classes.image} onLoad={() => setLoadedSrc(src)} />
               </TransformComponent>
             </>
           )}

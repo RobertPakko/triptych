@@ -1,0 +1,20 @@
+.list {
+  border: 1px solid var(--mantine-color-gray-3);
+  border-radius: var(--mantine-radius-md);
+  background: #fffdf9;
+  overflow: hidden;
+}
+
+.row {
+  display: block;
+  padding: 14px 16px;
+  transition: background 120ms ease;
+}
+
+.row + .row {
+  border-top: 1px solid var(--mantine-color-gray-2);
+}
+
+.row:hover {
+  background: var(--mantine-color-oxblood-0);
+}

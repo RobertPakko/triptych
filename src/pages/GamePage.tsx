@@ -7,6 +7,7 @@ import { GuessForm, RoundDots, RoundReveal, Summary } from '../components/GamePa
 import { getDay, MAX_SCORE, puzzleNumber, scoreRound, thumb, todayKey, totalScore } from '../game/puzzles';
 import { loadProgress, saveProgress } from '../game/storage';
 import type { GameProgress, Work } from '../game/types';
+import { usePageTitle } from '../usePageTitle';
 import classes from './GamePage.module.css';
 
 const AREAS = ['a', 'b', 'c'] as const;
@@ -14,18 +15,24 @@ const AREAS = ['a', 'b', 'c'] as const;
 export function GamePage() {
   const params = useParams();
   const today = todayKey();
-  // /play/:date is ready for the archive; future dates are never playable.
+  // Future dates are never playable.
   const date = params.date && params.date <= today ? params.date : today;
   const day = getDay(date);
+  usePageTitle(day ? `#${puzzleNumber(date)}` : undefined);
 
   const [progress, setProgress] = useState<GameProgress>(() => loadProgress(date));
   // Index of the round whose answer is being shown, or null while guessing.
   const [revealing, setRevealing] = useState<number | null>(null);
+  // Once the game is over: which round is on the board, and whether its answer is open in the panel.
+  const [shown, setShown] = useState<number | null>(null);
+  const [reviewing, setReviewing] = useState(false);
   const [viewing, setViewing] = useState<Work | null>(null);
 
   useEffect(() => {
     setProgress(loadProgress(date));
     setRevealing(null);
+    setShown(null);
+    setReviewing(false);
   }, [date]);
 
   if (!day) {
@@ -40,18 +47,28 @@ export function GamePage() {
   }
 
   const results = progress.results;
+  const lastRound = day.rounds.length - 1;
   const finished = results.length >= day.rounds.length && revealing === null;
-  const index = revealing ?? Math.min(results.length, day.rounds.length - 1);
+  const index = finished ? (shown ?? lastRound) : (revealing ?? Math.min(results.length, lastRound));
   const round = day.rounds[index];
   const revealed = revealing !== null || finished;
 
   const submit = (artist: string, movement: string) => {
-    const next = { ...progress, results: [...results, scoreRound(round, artist, movement)] };
+    const nextResults = [...results, scoreRound(round, artist, movement)];
+    const next: GameProgress = { ...progress, results: nextResults };
+    if (nextResults.length >= day.rounds.length) next.finishedOn = todayKey();
     setProgress(next);
     saveProgress(next);
     setRevealing(index);
     // Warm the cache for the next round's images while the player reads the fact.
     day.rounds[index + 1]?.works.forEach((w) => (new Image().src = thumb(w.image, 1280)));
+  };
+
+  const review = (i: number) => {
+    setShown(i);
+    setReviewing(true);
+    // On phones the board is above the panel; bring the new paintings into view.
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -63,6 +80,7 @@ export function GamePage() {
         <Group gap="md">
           <Text fz="sm" c="dimmed" visibleFrom="xs">
             #{puzzleNumber(date)}
+            {date !== today && ` · ${new Date(`${date}T00:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`}
           </Text>
           <Text fz="sm" fw={600}>
             {totalScore(results)}/{MAX_SCORE}
@@ -76,7 +94,6 @@ export function GamePage() {
             key={`${index}-${w.id}`}
             work={w}
             index={i}
-            revealed={revealed}
             onExpand={() => setViewing(w)}
             className={classes[AREAS[i]]}
           />
@@ -84,8 +101,8 @@ export function GamePage() {
 
         <section className={classes.panel}>
           <div className={classes.panelInner}>
-            {finished ? (
-              <Summary date={date} results={results} rounds={day.rounds} />
+            {finished && !reviewing ? (
+              <Summary date={date} results={results} rounds={day.rounds} shown={index} onReview={review} />
             ) : (
               <Stack gap="md">
                 <Group justify="space-between" align="center">
@@ -93,13 +110,21 @@ export function GamePage() {
                     Round {index + 1}
                     <Text span c="dimmed" fz={20}> of {day.rounds.length}</Text>
                   </Title>
-                  <RoundDots results={results} current={index} />
+                  <RoundDots results={results} current={index} onSelect={finished ? review : undefined} />
                 </Group>
-                {revealing !== null ? (
+                {finished ? (
+                  <RoundReveal
+                    round={round}
+                    result={results[index]}
+                    nextLabel="Back to your score"
+                    backIcon
+                    onNext={() => setReviewing(false)}
+                  />
+                ) : revealing !== null ? (
                   <RoundReveal
                     round={round}
                     result={results[revealing]}
-                    isLast={revealing === day.rounds.length - 1}
+                    nextLabel={revealing === lastRound ? 'See your score' : 'Next round'}
                     onNext={() => setRevealing(null)}
                   />
                 ) : (

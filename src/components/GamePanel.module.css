@@ -29,3 +29,39 @@
   background: var(--mantine-color-oxblood-0);
   border-left: 3px solid var(--mantine-color-oxblood-8);
 }
+
+.dotButton {
+  padding: 4px;
+  border-radius: 50%;
+}
+
+.dotButton:hover .dot {
+  transform: scale(1.2);
+}
+
+.dot {
+  display: block;
+  transition: transform 120ms ease;
+}
+
+/* Summary rows: each reopens its round on the board. */
+.roundRow {
+  display: block;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  width: calc(100% + 16px);
+  border-radius: var(--mantine-radius-sm);
+  transition: background 120ms ease;
+}
+
+.roundRow:hover {
+  background: rgb(0 0 0 / 0.04);
+}
+
+.roundRow[data-shown] {
+  background: var(--mantine-color-oxblood-0);
+}
+
+.rowChevron {
+  color: var(--mantine-color-gray-5);
+}

@@ -8,25 +8,23 @@ import classes from './ArtworkTile.module.css';
 interface Props {
   work: Work;
   index: number;
-  /** Show the title/year caption (only after the round is answered). */
-  revealed: boolean;
   onExpand: () => void;
   className?: string;
 }
 
-export function ArtworkTile({ work, index, revealed, onExpand, className }: Props) {
+export function ArtworkTile({ work, index, onExpand, className }: Props) {
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   const src = thumb(work.image, 1280);
   const loaded = loadedSrc === src;
 
   return (
     <figure className={`${classes.tile} ${className ?? ''}`}>
-      <button type="button" className={classes.frame} onClick={onExpand} aria-label={`Expand artwork ${index + 1}`}>
+      <button type="button" className={classes.frame} onClick={onExpand} aria-label={`Expand artwork ${index + 1}: ${work.title}`}>
         {!loaded && <Loader color="gray.5" size="sm" className={classes.loader} />}
         <img
           key={src}
           src={src}
-          alt={revealed ? work.title : `Artwork ${index + 1}`}
+          alt={work.title}
           className={classes.image}
           data-loaded={loaded || undefined}
           onLoad={() => setLoadedSrc(src)}
@@ -38,14 +36,14 @@ export function ArtworkTile({ work, index, revealed, onExpand, className }: Prop
           <IconArrowsMaximize size={18} />
         </ActionIcon>
       </Tooltip>
-      {revealed && (
-        <figcaption className={classes.caption}>
-          <Text fz="sm" fw={600} lineClamp={1} c="white">
-            {work.title}
-            {work.year && <Text span fw={400} c="gray.4">{`, ${work.year}`}</Text>}
-          </Text>
-        </figcaption>
-      )}
+      {/* Title and year are a clue, shown from the start. The Commons link (whose file name often
+          names the artist) waits for the reveal; see ArtworkViewer and RoundReveal. */}
+      <figcaption className={classes.caption}>
+        <Text fz="sm" fw={600} lineClamp={1} c="white">
+          {work.title}
+          {work.year && <Text span fw={400} c="gray.4">{`, ${work.year}`}</Text>}
+        </Text>
+      </figcaption>
     </figure>
   );
 }

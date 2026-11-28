@@ -1,9 +1,20 @@
 import { useMemo, useState } from 'react';
-import { Anchor, Box, Button, Divider, Group, Paper, Select, Stack, Text, ThemeIcon, Title } from '@mantine/core';
+import { Anchor, Box, Button, Divider, Group, Paper, Select, Stack, Text, ThemeIcon, Title, UnstyledButton } from '@mantine/core';
 import { useClipboard } from '@mantine/hooks';
-import { IconArrowRight, IconCheck, IconCopy, IconHome, IconShare, IconX } from '@tabler/icons-react';
+import {
+  IconArchive,
+  IconArrowLeft,
+  IconArrowRight,
+  IconChartBar,
+  IconCheck,
+  IconChevronRight,
+  IconCopy,
+  IconShare,
+  IconX,
+} from '@tabler/icons-react';
 import { Link } from 'react-router';
-import { artists, MAX_SCORE, movements, puzzleNumber, ROUNDS_PER_DAY, shareText, totalScore } from '../game/puzzles';
+import { artists, MAX_SCORE, movements, puzzleNumber, ROUNDS_PER_DAY, shareText, todayKey, totalScore } from '../game/puzzles';
+import { ChoiceLabCard } from './ChoiceLabCard';
 import { foldedFilter } from '../game/search';
 import type { Option, Round, RoundResult } from '../game/types';
 import classes from './GamePanel.module.css';
@@ -11,13 +22,21 @@ import classes from './GamePanel.module.css';
 const toData = (opts: Option[]) => opts.map((o) => ({ value: o.id, label: o.name }));
 const nameOf = (opts: Option[], id: string) => opts.find((o) => o.id === id)?.name ?? id;
 
-export function RoundDots({ results, current }: { results: RoundResult[]; current: number }) {
+/** One dot per round, coloured by points. With `onSelect` (a finished game) each dot opens its round. */
+export function RoundDots({ results, current, onSelect }: { results: RoundResult[]; current: number; onSelect?: (i: number) => void }) {
   return (
-    <Group gap={6} aria-label={`Round ${current + 1} of ${ROUNDS_PER_DAY}`}>
+    <Group gap={onSelect ? 2 : 6} aria-label={`Round ${current + 1} of ${ROUNDS_PER_DAY}`}>
       {Array.from({ length: ROUNDS_PER_DAY }, (_, i) => {
         const r = results[i];
         const pts = r ? Number(r.artistCorrect) + Number(r.movementCorrect) : -1;
-        return <span key={i} className={classes.dot} data-points={pts} data-current={i === current || undefined} />;
+        const dot = <span className={classes.dot} data-points={pts} data-current={i === current || undefined} />;
+        return onSelect ? (
+          <UnstyledButton key={i} className={classes.dotButton} onClick={() => onSelect(i)} aria-label={`Show round ${i + 1}`}>
+            {dot}
+          </UnstyledButton>
+        ) : (
+          <span key={i}>{dot}</span>
+        );
       })}
     </Group>
   );
@@ -92,7 +111,16 @@ function Verdict({ label, correct, answer, guess }: { label: string; correct: bo
   );
 }
 
-export function RoundReveal({ round, result, isLast, onNext }: { round: Round; result: RoundResult; isLast: boolean; onNext: () => void }) {
+interface RevealProps {
+  round: Round;
+  result: RoundResult;
+  nextLabel: string;
+  onNext: () => void;
+  /** Icon for the button; defaults to a forward arrow on the right. */
+  backIcon?: boolean;
+}
+
+export function RoundReveal({ round, result, nextLabel, onNext, backIcon }: RevealProps) {
   return (
     <Stack gap="md">
       <Verdict label="Artist" correct={result.artistCorrect} answer={round.artist.name} guess={nameOf(artists, result.artistGuess)} />
@@ -112,18 +140,35 @@ export function RoundReveal({ round, result, isLast, onNext }: { round: Round; r
         ))}{' '}
         (Wikimedia Commons)
       </Text>
-      <Button onClick={onNext} rightSection={<IconArrowRight size={18} />} fullWidth>
-        {isLast ? 'See your score' : 'Next round'}
+      <Button
+        onClick={onNext}
+        variant={backIcon ? 'default' : 'filled'}
+        leftSection={backIcon ? <IconArrowLeft size={18} /> : undefined}
+        rightSection={backIcon ? undefined : <IconArrowRight size={18} />}
+        fullWidth
+      >
+        {nextLabel}
       </Button>
     </Stack>
   );
 }
 
-export function Summary({ date, results, rounds }: { date: string; results: RoundResult[]; rounds: Round[] }) {
+interface SummaryProps {
+  date: string;
+  results: RoundResult[];
+  rounds: Round[];
+  /** The round whose works are on the board. */
+  shown: number;
+  /** Show a round's works and its answer again. */
+  onReview: (index: number) => void;
+}
+
+export function Summary({ date, results, rounds, shown, onReview }: SummaryProps) {
   const clipboard = useClipboard({ timeout: 2000 });
   const score = totalScore(results);
   const text = shareText(date, results);
   const canShare = typeof navigator !== 'undefined' && 'share' in navigator && matchMedia('(pointer: coarse)').matches;
+  const isToday = date === todayKey();
 
   return (
     <Stack gap="md">
@@ -138,18 +183,33 @@ export function Summary({ date, results, rounds }: { date: string; results: Roun
           </Text>
         </Title>
       </Box>
-      <Stack gap={6}>
+      <Stack gap={2}>
         {rounds.map((r, i) => (
-          <Group key={i} justify="space-between" wrap="nowrap" gap="xs">
-            <Text fz="sm" lineClamp={1}>
-              {r.artist.name} <Text span c="dimmed">· {r.movement.name}</Text>
-            </Text>
-            <Text fz="sm" style={{ whiteSpace: 'nowrap' }}>
-              {results[i]?.artistCorrect ? '🟩' : '🟥'}
-              {results[i]?.movementCorrect ? '🟩' : '🟥'}
-            </Text>
-          </Group>
+          <UnstyledButton
+            key={i}
+            className={classes.roundRow}
+            data-shown={i === shown || undefined}
+            onClick={() => onReview(i)}
+            aria-label={`Review round ${i + 1}: ${r.artist.name}, ${r.movement.name}`}
+          >
+            <Group justify="space-between" wrap="nowrap" gap="xs">
+              <Text fz="sm" lineClamp={1}>
+                <Text span c="dimmed" fz="xs" mr={6}>{i + 1}</Text>
+                {r.artist.name} <Text span c="dimmed">· {r.movement.name}</Text>
+              </Text>
+              <Group gap={6} wrap="nowrap">
+                <Text fz="sm" style={{ whiteSpace: 'nowrap' }}>
+                  {results[i]?.artistCorrect ? '🟩' : '🟥'}
+                  {results[i]?.movementCorrect ? '🟩' : '🟥'}
+                </Text>
+                <IconChevronRight size={14} className={classes.rowChevron} />
+              </Group>
+            </Group>
+          </UnstyledButton>
         ))}
+        <Text fz="xs" c="dimmed" ta="center" mt={4}>
+          Tap a round to see its paintings and answer again.
+        </Text>
       </Stack>
       <Divider />
       <Group grow>
@@ -159,13 +219,25 @@ export function Summary({ date, results, rounds }: { date: string; results: Roun
         >
           {clipboard.copied ? 'Copied!' : canShare ? 'Share' : 'Copy result'}
         </Button>
-        <Button variant="default" component={Link} to="/" leftSection={<IconHome size={18} />}>
-          Home
-        </Button>
+        {isToday ? (
+          <Button variant="default" component={Link} to="/stats" leftSection={<IconChartBar size={18} />}>
+            Stats
+          </Button>
+        ) : (
+          <Button variant="default" component={Link} to="/archive" leftSection={<IconArchive size={18} />}>
+            Archive
+          </Button>
+        )}
       </Group>
       <Text fz="xs" c="dimmed" ta="center">
-        A new Triptych arrives at midnight.
+        {isToday ? 'A new Triptych arrives at midnight. ' : ''}
+        Missed a day? Catch up in the{' '}
+        <Anchor component={Link} to="/archive" fz="xs">
+          archive
+        </Anchor>
+        .
       </Text>
+      <ChoiceLabCard />
     </Stack>
   );
 }

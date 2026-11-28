@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "Triptych",
+  "short_name": "Triptych",
+  "description": "A daily art guessing game. Three works, one artist, one movement.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f1e9",
+  "theme_color": "#f6f1e9",
+  "categories": ["games", "education", "entertainment"],
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Archive", "url": "./#/archive", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Stats", "url": "./#/stats", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}

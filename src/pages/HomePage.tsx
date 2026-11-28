@@ -1,11 +1,14 @@
-import { Badge, Button, Container, Group, SimpleGrid, Stack, Text, Title } from '@mantine/core';
-import { IconArchive, IconChartBar, IconInfoCircle, IconPlayerPlay } from '@tabler/icons-react';
+import { Button, Container, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { IconPlayerPlay } from '@tabler/icons-react';
 import { Link } from 'react-router';
+import { SiteNav } from '../components/PageShell';
+import { usePageTitle } from '../usePageTitle';
 import { getDay, MAX_SCORE, puzzleNumber, todayKey, totalScore } from '../game/puzzles';
 import { loadProgress } from '../game/storage';
 import classes from './HomePage.module.css';
 
 export function HomePage() {
+  usePageTitle();
   const today = todayKey();
   const day = getDay(today);
   const progress = loadProgress(today);
@@ -50,11 +53,7 @@ export function HomePage() {
           <Text c="dimmed">There’s no puzzle scheduled for today. Check back soon!</Text>
         )}
 
-        <Group gap="xs" justify="center">
-          <Badge variant="light" color="gray" leftSection={<IconArchive size={12} />}>Archive · soon</Badge>
-          <Badge variant="light" color="gray" leftSection={<IconChartBar size={12} />}>Stats · soon</Badge>
-          <Badge variant="light" color="gray" leftSection={<IconInfoCircle size={12} />}>About · soon</Badge>
-        </Group>
+        <SiteNav />
 
         <Text fz="xs" c="dimmed" maw={420}>
           Artwork data from Wikidata; images from Wikimedia Commons.

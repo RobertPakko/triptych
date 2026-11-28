@@ -1,0 +1,45 @@
+/* ChoiceLab's own colours, so the card reads as a different product rather than part of the game. */
+.card {
+  display: block;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid transparent;
+  background-image: linear-gradient(#fff, #fff), linear-gradient(135deg, #7e14ff, #45b4ff);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 4px 18px rgb(126 20 255 / 0.08);
+  transition: box-shadow 150ms ease, transform 150ms ease;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card:hover {
+  box-shadow: 0 6px 24px rgb(126 20 255 / 0.18);
+  transform: translateY(-1px);
+}
+
+.card:focus-visible {
+  outline: 2px solid #7e14ff;
+  outline-offset: 2px;
+}
+
+.logo {
+  flex: none;
+  display: block;
+}
+
+.name {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.2;
+  background: linear-gradient(90deg, #7e14ff, #3d8bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.arrow {
+  flex: none;
+  color: #7e14ff;
+}

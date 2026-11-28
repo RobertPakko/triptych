@@ -1,0 +1,45 @@
+.stat {
+  background: #fffdf9;
+  border: 1px solid var(--mantine-color-gray-3);
+}
+
+.barTrack {
+  flex: 1;
+}
+
+.bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 3px;
+  background: var(--mantine-color-gray-5);
+  color: #fff;
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 600;
+  transition: width 400ms ease;
+}
+
+.bar[data-today] {
+  background: var(--mantine-color-oxblood-8);
+}
+
+.bar[data-empty] {
+  background: transparent;
+  border-left: 2px solid var(--mantine-color-gray-3);
+  padding: 0;
+}
+
+.track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--mantine-color-gray-2);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--mantine-color-oxblood-6), var(--mantine-color-oxblood-9));
+}

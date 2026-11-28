@@ -42,4 +42,6 @@ export interface RoundResult {
 export interface GameProgress {
   date: string;
   results: RoundResult[];
+  /** Local date the last round was answered; equals `date` unless played from the archive. */
+  finishedOn?: string;
 }

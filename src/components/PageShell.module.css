@@ -1,0 +1,50 @@
+.page {
+  min-height: 100dvh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px 6px 16px;
+  border-bottom: 1px solid var(--mantine-color-gray-3);
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 500;
+  color: var(--mantine-color-dimmed);
+  text-decoration: none;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.navLink:hover {
+  background: rgb(0 0 0 / 0.05);
+  color: var(--tt-ink);
+}
+
+.navLink[aria-current='page'] {
+  background: var(--mantine-color-oxblood-0);
+  color: var(--mantine-color-oxblood-8);
+}
+
+/* Icons only on narrow phones, so the wordmark and all three links fit. */
+@media (max-width: 400px) {
+  .header .navLink span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .header .navLink {
+    padding: 8px;
+  }
+}
