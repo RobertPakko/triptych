@@ -236,14 +236,6 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
           </Button>
         )}
       </Group>
-      <Text fz="xs" c="dimmed" ta="center">
-        {isToday ? 'A new Triptych arrives at midnight. ' : ''}
-        Missed a day? Catch up in the{' '}
-        <Anchor component={Link} to="/archive" fz="xs">
-          archive
-        </Anchor>
-        .
-      </Text>
       <ChoiceLabCard />
     </Stack>
   );
