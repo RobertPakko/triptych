@@ -165,3 +165,11 @@
   color: var(--mantine-color-dimmed);
   font-variant-numeric: tabular-nums;
 }
+
+/* Round number in its own column, so a wrapped name keeps its indent under the first line. */
+.roundName {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  align-items: baseline;
+  min-width: 0;
+}

@@ -318,17 +318,19 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
               aria-label={`Review round ${i + 1}: ${r.artist.name}, ${r.movement.name}`}
             >
               <div className={classes.roundGrid}>
-                <Box miw={0}>
-                  <Text fz="sm" lh={1.3}>
-                    <Text span c="dimmed" fz="xs" mr={6}>
-                      {i + 1}
+                <div className={classes.roundName}>
+                  <Text span c="dimmed" fz="xs">
+                    {i + 1}
+                  </Text>
+                  <Box miw={0}>
+                    <Text fz="sm" lh={1.3}>
+                      {r.artist.name}
                     </Text>
-                    {r.artist.name}
-                  </Text>
-                  <Text fz="xs" c="dimmed" lh={1.3} pl={14}>
-                    {r.movement.name}
-                  </Text>
-                </Box>
+                    <Text fz="xs" c="dimmed" lh={1.3}>
+                      {r.movement.name}
+                    </Text>
+                  </Box>
+                </div>
                 <Mark correct={!!results[i]?.artistCorrect} share={everyone ? everyone.correct[i * 2] / everyone.players : undefined} />
                 <Mark correct={!!results[i]?.movementCorrect} share={everyone ? everyone.correct[i * 2 + 1] / everyone.players : undefined} />
                 <IconChevronRight size={14} className={classes.rowChevron} />
