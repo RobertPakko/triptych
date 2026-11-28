@@ -238,7 +238,8 @@ function Histogram({ community, score }: { community: Community; score: number }
 
 /**
  * One answer's cell: the player's tick or cross, or with `share` set, a pie of how many
- * players got it right (green) and wrong (red) in the same spot, its percentage beneath.
+ * players got it right (green) and wrong (gray) in the same spot, its percentage beneath.
+ * The pie's ring is green or red for the player's own answer, so both views read at once.
  */
 function Mark({ correct, share }: { correct: boolean; share?: number }) {
   if (share === undefined)
@@ -251,8 +252,8 @@ function Mark({ correct, share }: { correct: boolean; share?: number }) {
     );
   const percent = Math.round(share * 100);
   return (
-    <div className={classes.markCol} aria-label={`${percent}% of players got this right`}>
-      <span className={classes.pie} style={{ '--share': `${percent}%` } as CSSProperties} />
+    <div className={classes.markCol} aria-label={`${correct ? 'Correct' : 'Wrong'}. ${percent}% of players got this right`}>
+      <span className={classes.pie} data-correct={correct || undefined} style={{ '--share': `${percent}%` } as CSSProperties} />
       <span className={classes.pieLabel}>{percent}%</span>
     </div>
   );

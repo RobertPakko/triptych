@@ -127,24 +127,39 @@
 }
 
 .markCol {
-  /* Room for a pie and its label, so rows keep their height when the view switches. */
-  height: 40px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
 }
 
-/* Share of players who got an answer right (green) and wrong (red), matching the marks. */
+/* Answer cells: the mark or pie sits dead centre in both views, so switching never moves it;
+   the pie's label hangs below it instead of pushing it up. */
+.roundGrid .markCol {
+  position: relative;
+  height: 50px;
+}
+
+/* Share of players who got an answer right (green) and wrong (gray). The ring is the
+   player's own answer: green if they got it, red if not. */
 .pie {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: conic-gradient(var(--mantine-color-teal-filled) var(--share), var(--mantine-color-red-filled) 0);
+  background: conic-gradient(var(--mantine-color-teal-filled) var(--share), var(--mantine-color-gray-4) 0);
+  outline: 2px solid var(--mantine-color-red-filled);
+  outline-offset: 2px;
+}
+
+.pie[data-correct] {
+  outline-color: var(--mantine-color-teal-filled);
 }
 
 .pieLabel {
+  position: absolute;
+  top: calc(50% + 17px);
+  left: 0;
+  right: 0;
+  text-align: center;
   font-size: 11px;
   line-height: 1;
   color: var(--mantine-color-dimmed);
