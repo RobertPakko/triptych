@@ -135,8 +135,11 @@
 }
 
 .crowd {
-  display: inline-flex;
+  /* Fixed widths so the pies line up from row to row whatever the number beside them. */
+  display: inline-grid;
+  grid-template-columns: 12px 4.5ch;
   align-items: center;
+  text-align: left;
   gap: 4px;
   font-size: 11px;
   line-height: 1;
