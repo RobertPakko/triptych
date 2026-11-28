@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { type CSSProperties, useEffect, useMemo, useState } from 'react';
 import { Anchor, Box, Button, Divider, Group, Paper, Select, Skeleton, Stack, Text, ThemeIcon, Title, UnstyledButton } from '@mantine/core';
 import { useClipboard, useMediaQuery } from '@mantine/hooks';
 import {
@@ -236,15 +236,20 @@ function Histogram({ community, score }: { community: Community; score: number }
   );
 }
 
-/** The player's verdict on one answer, with the share of all players who got it right beneath. */
+/** The player's verdict on one answer, with a small pie of how many players got it right beneath. */
 function Mark({ correct, share }: { correct: boolean; share?: number }) {
-  const Icon = correct ? IconCheck : IconX;
+  const percent = share === undefined ? undefined : Math.round(share * 100);
   return (
     <div className={classes.markCol}>
-      <span className={classes.mark} data-correct={correct || undefined} aria-label={correct ? 'Correct' : 'Wrong'}>
-        <Icon size={14} stroke={3} />
-      </span>
-      {share !== undefined && <span className={classes.markShare}>{Math.round(share * 100)}%</span>}
+      <ThemeIcon color={correct ? 'teal' : 'red'} radius="xl" size={24} aria-label={correct ? 'Correct' : 'Wrong'}>
+        {correct ? <IconCheck size={15} /> : <IconX size={15} />}
+      </ThemeIcon>
+      {percent !== undefined && (
+        <span className={classes.crowd} aria-label={`${percent}% of players got this right`}>
+          <span className={classes.pie} style={{ '--share': `${percent}%` } as CSSProperties} />
+          {percent}%
+        </span>
+      )}
     </div>
   );
 }
@@ -278,7 +283,7 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
       {loading && <Skeleton height={78} />}
       <Box>
         <div className={classes.roundHead} aria-hidden>
-          <span>{crowd ? 'You vs. everyone' : ''}</span>
+          <span />
           <span className={classes.markCol}>Artist</span>
           <span className={classes.markCol}>Movement</span>
           <span className={classes.chevronCol} />
@@ -311,11 +316,6 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
             </UnstyledButton>
           ))}
         </Stack>
-        {crowd && (
-          <Text fz="xs" c="dimmed" mt={6}>
-            % = share of all players who got that answer right
-          </Text>
-        )}
       </Box>
       <Divider />
       <Group grow>

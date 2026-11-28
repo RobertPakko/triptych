@@ -130,27 +130,24 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   text-align: center;
 }
 
-.mark {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 4px;
-  color: white;
-  background: var(--mantine-color-red-6);
-}
-
-.mark[data-correct] {
-  background: var(--mantine-color-teal-6);
-}
-
-.markShare {
+.crowd {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 11px;
   line-height: 1;
   color: var(--mantine-color-dimmed);
   font-variant-numeric: tabular-nums;
+}
+
+/* Share of players who got an answer right, as a filled slice. */
+.pie {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: conic-gradient(var(--mantine-color-teal-6) var(--share), var(--mantine-color-gray-3) 0);
 }
