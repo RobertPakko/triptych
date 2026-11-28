@@ -14,23 +14,22 @@
 }
 
 /*
- * Mobile: one large image on top, two side by side, then the panel (scrolls).
+ * Mobile: the panel (guess form) on top, so the on-screen keyboard never covers it,
+ * then a carousel of the three works filling the rest of the screen (see WorkGallery).
  * Desktop: the 2x2 triptych board, with game info in the bottom-right quadrant.
  */
 .board {
-  display: grid;
-  gap: 4px;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 42dvh 26dvh auto;
-  grid-template-areas:
-    'a a'
-    'b c'
-    'panel panel';
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   background: var(--tt-wall);
 }
 
 @media (min-width: $mantine-breakpoint-md) {
   .board {
+    flex: none;
+    display: grid;
+    gap: 4px;
     height: calc(100dvh - 53px);
     min-height: 0;
     /* minmax(0, …) stops a tall panel from stretching its row; the panel scrolls instead. */
@@ -48,6 +47,8 @@
 
 .panel {
   grid-area: panel;
+  /* Phones: keep full height so the page scrolls, not the panel. */
+  flex: none;
   background: var(--tt-paper);
   overflow-y: auto;
   min-height: 0;

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Anchor, Box, Button, Divider, Group, Paper, Select, Stack, Text, ThemeIcon, Title, UnstyledButton } from '@mantine/core';
-import { useClipboard } from '@mantine/hooks';
+import { useClipboard, useMediaQuery } from '@mantine/hooks';
 import {
   IconArchive,
   IconArrowLeft,
@@ -47,6 +47,11 @@ export function GuessForm({ onSubmit }: { onSubmit: (artist: string, movement: s
   const movementData = useMemo(() => toData(movements), []);
   const [artist, setArtist] = useState<string | null>(null);
   const [movement, setMovement] = useState<string | null>(null);
+  // Desktop: the panel is the bottom-right quadrant, so open upward. Phones: the form is at the
+  // top of the page with the keyboard below, so open downward and keep the list short.
+  const desktop = useMediaQuery('(min-width: 62em)', true);
+  const comboboxProps = { position: desktop ? 'top' : 'bottom', middlewares: { flip: true, shift: true } } as const;
+  const maxDropdownHeight = desktop ? 280 : 200;
 
   return (
     <form
@@ -67,7 +72,8 @@ export function GuessForm({ onSubmit }: { onSubmit: (artist: string, movement: s
           limit={8}
           filter={foldedFilter}
           nothingFoundMessage="No artist by that name"
-          comboboxProps={{ position: 'top', middlewares: { flip: true, shift: true } }}
+          comboboxProps={comboboxProps}
+          maxDropdownHeight={maxDropdownHeight}
         />
         <Select
           label="Movement"
@@ -80,7 +86,8 @@ export function GuessForm({ onSubmit }: { onSubmit: (artist: string, movement: s
           limit={8}
           filter={foldedFilter}
           nothingFoundMessage="No movement by that name"
-          comboboxProps={{ position: 'top', middlewares: { flip: true, shift: true } }}
+          comboboxProps={comboboxProps}
+          maxDropdownHeight={maxDropdownHeight}
         />
         <Button type="submit" disabled={!artist || !movement} fullWidth mt={4}>
           Submit guess

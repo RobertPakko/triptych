@@ -1,16 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Anchor, Button, Center, Group, Stack, Text, Title } from '@mantine/core';
 import { Link, useParams } from 'react-router';
-import { ArtworkTile } from '../components/ArtworkTile';
 import { ArtworkViewer } from '../components/ArtworkViewer';
+import { WorkGallery } from '../components/WorkGallery';
 import { GuessForm, RoundDots, RoundReveal, Summary } from '../components/GamePanel';
 import { getDay, MAX_SCORE, puzzleNumber, scoreRound, thumb, todayKey, totalScore } from '../game/puzzles';
 import { loadProgress, saveProgress } from '../game/storage';
 import type { GameProgress, Work } from '../game/types';
 import { usePageTitle } from '../usePageTitle';
 import classes from './GamePage.module.css';
-
-const AREAS = ['a', 'b', 'c'] as const;
 
 export function GamePage() {
   const params = useParams();
@@ -67,7 +65,7 @@ export function GamePage() {
   const review = (i: number) => {
     setShown(i);
     setReviewing(true);
-    // On phones the board is above the panel; bring the new paintings into view.
+    // On phones the panel sits above the paintings; bring the round's answer back into view.
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -89,16 +87,6 @@ export function GamePage() {
       </header>
 
       <main className={classes.board}>
-        {round.works.map((w, i) => (
-          <ArtworkTile
-            key={`${index}-${w.id}`}
-            work={w}
-            index={i}
-            onExpand={() => setViewing(w)}
-            className={classes[AREAS[i]]}
-          />
-        ))}
-
         <section className={classes.panel}>
           <div className={classes.panelInner}>
             {finished && !reviewing ? (
@@ -139,6 +127,14 @@ export function GamePage() {
             )}
           </div>
         </section>
+
+        {/* After the panel in the DOM so phones get the guess form first, above the keyboard. */}
+        <WorkGallery
+          key={index}
+          works={round.works}
+          onExpand={setViewing}
+          tileClassNames={[classes.a, classes.b, classes.c]}
+        />
       </main>
 
       <ArtworkViewer work={viewing} revealed={revealed} onClose={() => setViewing(null)} />

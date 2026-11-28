@@ -1,0 +1,72 @@
+/* Phones: a swipeable strip of equal-size slides that fills the rest of the screen. */
+.gallery {
+  flex: 1;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  background: var(--tt-wall);
+}
+
+.strip {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  /* Side padding lets the first and last slides centre, with neighbours peeking in. */
+  padding-inline: 7%;
+  scroll-padding-inline: 7%;
+  scrollbar-width: none;
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 86%;
+  scroll-snap-align: center;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 0 10px;
+}
+
+.dotButton {
+  padding: 6px;
+  border-radius: 50%;
+}
+
+.dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.3);
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.dot[data-active] {
+  background: #e2c06e;
+  transform: scale(1.25);
+}
+
+/* Desktop: the wrappers disappear and the tiles become cells of the board grid. */
+@media (min-width: $mantine-breakpoint-md) {
+  .gallery,
+  .strip {
+    display: contents;
+  }
+
+  .slide {
+    flex: none;
+  }
+
+  .dots {
+    display: none;
+  }
+}
