@@ -32,13 +32,8 @@ export function HomePage() {
         </SimpleGrid>
 
         <Text fz="lg" maw={480}>
-          Each day brings five rounds. In every round you'll see <b>three works by the same artist</b>, painted in
-          the same movement. Name the <b>artist</b> and the <b>movement</b>, one point each, for up to{' '}
+          Guess the <b>artist</b> and the <b>movement</b> for five different sets of artwork, one point each, for up to{' '}
           {MAX_SCORE} points.
-        </Text>
-        <Text c="dimmed" maw={460}>
-          Not sure? Start typing and pick from the list. A good guess about the movement still earns a point, even
-          if the artist escapes you.
         </Text>
 
         {day ? (
