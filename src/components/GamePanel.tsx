@@ -297,7 +297,7 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
             onChange={(v) => setView(v as 'you' | 'everyone')}
             data={[
               { value: 'you', label: 'Your score' },
-              { value: 'everyone', label: 'Average scores' },
+              { value: 'everyone', label: 'All players' },
             ]}
           />
         )}
