@@ -1,0 +1,474 @@
+{
+  "$comment": "Curated daily schedule. Each day has 5 rounds (easiest first). artist/movement are Wikidata QIDs; label is for humans. Optional: works (QIDs or exact titles) to override the default top-3-by-sitelinks; accept (extra movement QIDs counted as correct). Run `npm run data:build` after editing. excludeWorks: QIDs never shown. workOverrides: per-work fixes for bad Wikidata values (e.g. year).",
+  "startDate": "2026-11-27",
+  "excludeWorks": [
+    "Q334138",
+    "Q500812"
+  ],
+  "workOverrides": {
+    "Q3208135": {
+      "year": 1899
+    },
+    "Q540488": {
+      "year": 1849
+    },
+    "Q19883438": {
+      "year": 1892
+    }
+  },
+  "days": [
+    [
+      {
+        "label": "Vincent van Gogh — Post-impressionism",
+        "artist": "Q5582",
+        "movement": "Q166713",
+        "fact": "Van Gogh painted around 860 oil paintings in barely a decade, most of them in his last two years. The term 'Post-Impressionism' wasn't coined until 1910, by critic Roger Fry — twenty years after Van Gogh's death."
+      },
+      {
+        "label": "Claude Monet — Impressionism",
+        "artist": "Q296",
+        "movement": "Q40415",
+        "fact": "The movement is named after Monet's Impression, Sunrise. Critic Louis Leroy used the title to mock the 1874 exhibition — and the painters adopted the insult as their name."
+      },
+      {
+        "label": "Johannes Vermeer — Dutch Golden Age painting",
+        "artist": "Q41264",
+        "movement": "Q2352880",
+        "fact": "Only about 35 paintings are confidently attributed to Vermeer. He was largely forgotten for two centuries until the French critic Théophile Thoré-Bürger championed him in the 1860s."
+      },
+      {
+        "label": "Caravaggio — Baroque",
+        "artist": "Q42207",
+        "movement": "Q37853",
+        "fact": "Caravaggio's dramatic light-and-shadow spawned imitators across Europe, the 'Caravaggisti'. He killed a man in a brawl in 1606 and spent his final years on the run, dying at 38."
+      },
+      {
+        "label": "Gustav Klimt — Art Nouveau",
+        "artist": "Q34661",
+        "movement": "Q34636",
+        "fact": "Klimt used real gold leaf in his 'Golden Phase' works like The Kiss — inspired partly by his father's trade as a gold engraver and by the Byzantine mosaics he saw in Ravenna."
+      }
+    ],
+    [
+      {
+        "label": "Leonardo da Vinci — Italian Renaissance",
+        "artist": "Q762",
+        "movement": "Q1404472",
+        "fact": "Fewer than 20 surviving paintings are attributed to Leonardo. Salvator Mundi sold for $450.3 million in 2017 — the highest price ever paid for a painting — though its attribution is still debated."
+      },
+      {
+        "label": "Pierre-Auguste Renoir — Impressionism",
+        "artist": "Q39931",
+        "movement": "Q40415",
+        "fact": "Renoir kept painting for decades through severe rheumatoid arthritis, working with brushes placed between his stiffened fingers."
+      },
+      {
+        "label": "Edward Hopper — American realism",
+        "artist": "Q203401",
+        "movement": "Q4745527",
+        "fact": "After their 1924 marriage, Hopper's wife Jo — a painter herself — modelled for nearly every woman in his paintings, and kept meticulous ledgers recording each of his works."
+      },
+      {
+        "label": "Hieronymus Bosch — Early Netherlandish painting",
+        "artist": "Q130531",
+        "movement": "Q443153",
+        "fact": "Only around 25 paintings are attributed to Bosch, and he left no letters or diaries. Almost everything about the meaning of his strange imagery is scholarly guesswork."
+      },
+      {
+        "label": "Kazimir Malevich — Suprematism",
+        "artist": "Q130777",
+        "movement": "Q191970",
+        "fact": "Malevich first exhibited Black Square in 1915, hung high across the corner of the room — the spot traditionally reserved for an Orthodox icon in Russian homes."
+      }
+    ],
+    [
+      {
+        "label": "Rembrandt — Dutch Golden Age painting",
+        "artist": "Q5598",
+        "movement": "Q2352880",
+        "fact": "The Night Watch's darkened varnish earned it that nickname, but it actually shows a daytime scene. Its real subject is Captain Frans Banninck Cocq's militia company."
+      },
+      {
+        "label": "Sandro Botticelli — Early Renaissance",
+        "artist": "Q5669",
+        "movement": "Q1472236",
+        "fact": "According to tradition, Botticelli fell under the friar Savonarola's influence and burned some of his own paintings in the 1497 'Bonfire of the Vanities'. His reputation faded until the Pre-Raphaelites revived it."
+      },
+      {
+        "label": "Georges Seurat — pointillism",
+        "artist": "Q34013",
+        "movement": "Q200034",
+        "fact": "Seurat spent about two years on A Sunday Afternoon on the Island of La Grande Jatte, building it from tiny dots of pure colour meant to blend in the viewer's eye. He died at just 31."
+      },
+      {
+        "label": "Francisco Goya — Romanticism",
+        "artist": "Q5432",
+        "movement": "Q37068",
+        "fact": "Goya painted Saturn Devouring His Son directly onto a wall of his house, as one of his private 'Black Paintings'. They were transferred to canvas decades after his death."
+      },
+      {
+        "label": "James McNeill Whistler — Tonalism",
+        "artist": "Q203643",
+        "movement": "Q1786363",
+        "fact": "Whistler's Mother is actually titled Arrangement in Grey and Black No. 1. Whistler insisted painting was about harmony of colour, like music — hence titles like 'Nocturne' and 'Symphony'."
+      }
+    ],
+    [
+      {
+        "label": "Michelangelo — High Renaissance",
+        "artist": "Q5592",
+        "movement": "Q1474884",
+        "fact": "Michelangelo considered himself a sculptor first, and very few of his panel paintings survive. The Doni Tondo is the only finished one universally accepted as his."
+      },
+      {
+        "label": "Edgar Degas — Impressionism",
+        "artist": "Q46373",
+        "movement": "Q40415",
+        "fact": "Though he organised and exhibited in the Impressionist shows, Degas disliked the label and preferred to call himself a 'Realist'. Over half of his works depict dancers."
+      },
+      {
+        "label": "Caspar David Friedrich — Romanticism",
+        "artist": "Q104884",
+        "movement": "Q37068",
+        "fact": "Friedrich often painted figures seen from behind — the 'Rückenfigur' — inviting viewers to gaze at the landscape through their eyes."
+      },
+      {
+        "label": "Paul Gauguin — Post-impressionism",
+        "artist": "Q37693",
+        "movement": "Q166713",
+        "fact": "Gauguin was a prosperous Paris stockbroker until the market crash of 1882 pushed him toward painting full-time. He later abandoned Europe for Tahiti and the Marquesas."
+      },
+      {
+        "label": "Juan Gris — cubism",
+        "artist": "Q151152",
+        "movement": "Q42934",
+        "fact": "Juan Gris is often called the 'third musketeer' of Cubism, after Picasso and Braque. The movement's name came from critic Louis Vauxcelles, who said Braque reduced everything to 'cubes'."
+      }
+    ],
+    [
+      {
+        "label": "Diego Velázquez — Baroque",
+        "artist": "Q297",
+        "movement": "Q37853",
+        "fact": "In Las Meninas, Velázquez painted himself at work at a huge canvas — while the king and queen appear only as a blurry reflection in the mirror at the back of the room."
+      },
+      {
+        "label": "Édouard Manet — French Realism",
+        "artist": "Q40599",
+        "movement": "Q2642826",
+        "fact": "Olympia scandalised the 1865 Salon — not for the nudity itself, but because she was plainly a contemporary Parisian courtesan, staring boldly back at the viewer."
+      },
+      {
+        "label": "Edvard Munch — Expressionism",
+        "artist": "Q41406",
+        "movement": "Q80113",
+        "fact": "Munch's emotionally charged work became a model for German Expressionism. Much of it, including The Dance of Life, belongs to his 'Frieze of Life' — a cycle about love, anxiety and death."
+      },
+      {
+        "label": "Pieter Bruegel the Elder — Northern Renaissance",
+        "artist": "Q43270",
+        "movement": "Q610877",
+        "fact": "Bruegel was nicknamed 'Peasant Bruegel'. According to his early biographer Karel van Mander, he disguised himself as a peasant to attend village weddings and fairs and observe them."
+      },
+      {
+        "label": "Umberto Boccioni — Futurism",
+        "artist": "Q152797",
+        "movement": "Q131221",
+        "fact": "Futurism was launched by a manifesto on the front page of Le Figaro in 1909, celebrating speed, machines and violence. Boccioni died in 1916 after falling from a horse during military training."
+      }
+    ],
+    [
+      {
+        "label": "Raphael — High Renaissance",
+        "artist": "Q5597",
+        "movement": "Q1474884",
+        "fact": "The two bored cherubs at the bottom of the Sistine Madonna have become one of the most reproduced details in Western art. Raphael died in 1520 on his 37th birthday."
+      },
+      {
+        "label": "Henri Matisse — Fauvism",
+        "artist": "Q5589",
+        "movement": "Q166593",
+        "fact": "The 'Fauves' — wild beasts — got their name from critic Louis Vauxcelles at the 1905 Salon d'Automne. The same critic later gave Cubism its name."
+      },
+      {
+        "label": "J. M. W. Turner — Romanticism",
+        "artist": "Q159758",
+        "movement": "Q37068",
+        "fact": "Turner claimed he had himself lashed to a ship's mast for four hours to experience the storm in Snow Storm: Steam-Boat off a Harbour's Mouth — though historians doubt the story."
+      },
+      {
+        "label": "Albrecht Dürer — German Renaissance",
+        "artist": "Q5580",
+        "movement": "Q2455000",
+        "fact": "Dürer's 'AD' monogram is one of the first artist trademarks. He was so protective of it that, according to Vasari, he complained to the Venetian authorities about an engraver copying it."
+      },
+      {
+        "label": "Jean-Honoré Fragonard — Rococo",
+        "artist": "Q127171",
+        "movement": "Q122960",
+        "fact": "The Swing was reportedly commissioned by a nobleman who wanted his mistress painted on a swing pushed by a bishop, while he peeked up her skirts. Fragonard swapped the bishop for an older man."
+      }
+    ],
+    [
+      {
+        "label": "Grant Wood — Regionalism",
+        "artist": "Q217434",
+        "movement": "Q15838173",
+        "fact": "The models for American Gothic were Wood's sister Nan and his dentist, Byron McKeeby. They are meant to be a farmer and his daughter, not husband and wife."
+      },
+      {
+        "label": "Eugène Delacroix — Romanticism",
+        "artist": "Q33477",
+        "movement": "Q37068",
+        "fact": "Liberty Leading the People commemorates the July Revolution of 1830, not the Revolution of 1789. The French state bought it, then kept it out of public view for years as too inflammatory."
+      },
+      {
+        "label": "John Everett Millais — Pre-Raphaelite Brotherhood",
+        "artist": "Q159606",
+        "movement": "Q184814",
+        "fact": "Elizabeth Siddal posed for Ophelia in a bathtub warmed by oil lamps. When the lamps went out she became seriously ill, and her father demanded Millais pay the doctor's bill."
+      },
+      {
+        "label": "Jan van Eyck — Early Netherlandish painting",
+        "artist": "Q102272",
+        "movement": "Q443153",
+        "fact": "Van Eyck signed the Arnolfini Portrait on the back wall: 'Johannes de eyck fuit hic 1434' — 'Jan van Eyck was here'. He may appear as a tiny figure reflected in the convex mirror."
+      },
+      {
+        "label": "Piet Mondrian — neoplasticism",
+        "artist": "Q151803",
+        "movement": "Q845421",
+        "fact": "Mondrian limited himself to straight lines, right angles and primary colours plus black, white and grey. He reportedly fell out with fellow De Stijl founder Theo van Doesburg over the use of diagonals."
+      }
+    ],
+    [
+      {
+        "label": "Édouard Manet — Impressionism",
+        "artist": "Q40599",
+        "movement": "Q40415",
+        "fact": "Manet never exhibited at the Impressionist shows, yet the younger painters treated him as their leader. In A Bar at the Folies-Bergère, the reflection in the mirror famously doesn't quite match the scene."
+      },
+      {
+        "label": "Henri Rousseau — naïve art",
+        "artist": "Q156386",
+        "movement": "Q281108",
+        "fact": "Henri Rousseau was a Paris toll collector, nicknamed 'Le Douanier' (the customs officer). Despite his lush jungles, he never left France — he drew inspiration from Paris's botanical gardens and zoo."
+      },
+      {
+        "label": "El Greco — Mannerism",
+        "artist": "Q301",
+        "movement": "Q131808",
+        "fact": "El Greco ('The Greek') was born Doménikos Theotokópoulos on Crete, trained as an icon painter, then worked in Venice and Rome before settling in Toledo."
+      },
+      {
+        "label": "Gustave Courbet — French Realism",
+        "artist": "Q34618",
+        "movement": "Q2642826",
+        "works": [
+          "The Painter's Studio",
+          "A Burial at Ornans",
+          "Self-Portrait with a Black Dog"
+        ],
+        "fact": "Courbet declared, 'Show me an angel and I'll paint one.' When the 1855 World's Fair rejected some of his work, he built his own 'Pavilion of Realism' next door."
+      },
+      {
+        "label": "Wassily Kandinsky — abstract art",
+        "artist": "Q61064",
+        "movement": "Q128115",
+        "fact": "Kandinsky is thought to have had synaesthesia — he described hearing colours — and gave his paintings musical titles such as Composition and Improvisation."
+      }
+    ],
+    [
+      {
+        "label": "Paul Cézanne — Post-impressionism",
+        "artist": "Q35548",
+        "movement": "Q166713",
+        "fact": "Picasso and Matisse are both said to have called Cézanne 'the father of us all'. He was famously slow: his dealer Ambroise Vollard sat for over 100 sessions for a portrait Cézanne still called unfinished."
+      },
+      {
+        "label": "Jacques-Louis David — Neoclassical painting",
+        "artist": "Q83155",
+        "movement": "Q577147",
+        "fact": "David was a revolutionary politician who voted for Louis XVI's execution, then became Napoleon's First Painter. The Death of Marat shows his murdered friend, the radical journalist Jean-Paul Marat."
+      },
+      {
+        "label": "John William Waterhouse — Pre-Raphaelite Brotherhood",
+        "artist": "Q212754",
+        "movement": "Q184814",
+        "fact": "Waterhouse worked decades after the original Brotherhood disbanded, earning the nickname 'the modern Pre-Raphaelite'. He painted Tennyson's Lady of Shalott three separate times."
+      },
+      {
+        "label": "Titian — Venetian school",
+        "artist": "Q47551",
+        "movement": "Q610687",
+        "fact": "Venetian painters prized colore — building form through colour — over Florence's emphasis on disegno, drawing. Titian's Venus of Urbino inspired Manet's Olympia more than 300 years later."
+      },
+      {
+        "label": "Egon Schiele — Expressionism",
+        "artist": "Q44032",
+        "movement": "Q80113",
+        "fact": "Klimt was an early mentor to Schiele. Schiele died of the Spanish flu in 1918 at just 28 — three days after his pregnant wife, Edith, died of the same illness."
+      }
+    ],
+    [
+      {
+        "label": "Henri de Toulouse-Lautrec — Post-impressionism",
+        "artist": "Q82445",
+        "movement": "Q166713",
+        "fact": "Toulouse-Lautrec's legs stopped growing after he broke both thighbones as a teenager, likely due to a genetic condition. He became the great chronicler of Montmartre nightlife."
+      },
+      {
+        "label": "John Constable — Romanticism",
+        "artist": "Q159297",
+        "movement": "Q37068",
+        "fact": "The Hay Wain caused a sensation at the 1824 Paris Salon, winning a gold medal and influencing French painters like Delacroix. Constable rarely painted far from his native 'Constable Country' in Suffolk."
+      },
+      {
+        "label": "Peter Paul Rubens — Baroque",
+        "artist": "Q5599",
+        "movement": "Q37853",
+        "fact": "Rubens was also a diplomat, knighted by both Charles I of England and Philip IV of Spain. His workshop was so productive that many 'Rubens' paintings were largely completed by assistants."
+      },
+      {
+        "label": "Hans Holbein the Younger — Northern Renaissance",
+        "artist": "Q48319",
+        "movement": "Q610877",
+        "fact": "Holbein became court painter to Henry VIII. His flattering portrait of Anne of Cleves helped persuade Henry to marry her — the king was disappointed in person, and the marriage was annulled within six months."
+      },
+      {
+        "label": "Berthe Morisot — Impressionism",
+        "artist": "Q105320",
+        "movement": "Q40415",
+        "fact": "Berthe Morisot exhibited in seven of the eight Impressionist exhibitions — more than almost anyone. She married Manet's brother Eugène, and appears in several of Manet's paintings."
+      }
+    ],
+    [
+      {
+        "label": "Gustav Klimt — Vienna Secession",
+        "artist": "Q34661",
+        "movement": "Q208208",
+        "fact": "In 1897 Klimt and others broke from Vienna's conservative art establishment to found the Secession. Its building bears the motto: 'To every age its art, to art its freedom.'"
+      },
+      {
+        "label": "Jean-Auguste-Dominique Ingres — Neoclassicism",
+        "artist": "Q23380",
+        "movement": "Q14378",
+        "fact": "Ingres was also an accomplished violinist — so much so that 'violon d'Ingres' became a French idiom for a hobby or second talent."
+      },
+      {
+        "label": "Mary Cassatt — Impressionism",
+        "artist": "Q173223",
+        "movement": "Q40415",
+        "fact": "Mary Cassatt was the only American to exhibit with the Impressionists, at Degas's invitation. She also guided wealthy American collectors, which is partly why so many Impressionist works are in US museums."
+      },
+      {
+        "label": "William-Adolphe Bouguereau — academic art",
+        "artist": "Q483992",
+        "movement": "Q189458",
+        "fact": "Bouguereau was a darling of the Paris Salon and one of the most commercially successful painters of his day — while the Impressionists mocked his smooth, polished finish as 'licked'."
+      },
+      {
+        "label": "Giotto — Proto-Renaissance",
+        "artist": "Q7814",
+        "movement": "Q979160",
+        "fact": "Vasari tells that when the Pope's messenger asked Giotto for proof of his skill, he drew a perfect circle freehand. His solid, lifelike figures broke with flat Byzantine style and paved the way for the Renaissance."
+      }
+    ],
+    [
+      {
+        "label": "Paul Gauguin — Pont-Aven School",
+        "artist": "Q37693",
+        "movement": "Q382056",
+        "fact": "At the artists' colony of Pont-Aven in Brittany, Gauguin and Émile Bernard developed Synthetism: flat areas of bold colour outlined in dark lines, inspired partly by stained glass and Japanese prints."
+      },
+      {
+        "label": "Gustave Caillebotte — Impressionism",
+        "artist": "Q295144",
+        "movement": "Q40415",
+        "fact": "Caillebotte was wealthy and quietly bankrolled several Impressionist exhibitions, buying his friends' paintings. He left his collection to the French state, which at first accepted only part of it."
+      },
+      {
+        "label": "Dante Gabriel Rossetti — Pre-Raphaelite Brotherhood",
+        "artist": "Q186748",
+        "movement": "Q184814",
+        "fact": "Rossetti buried a manuscript of his poems with his wife, Elizabeth Siddal, in 1862 — then, seven years later, had her grave opened to retrieve them for publication. Beata Beatrix is a memorial portrait of her."
+      },
+      {
+        "label": "Bronzino — Mannerism",
+        "artist": "Q7803",
+        "movement": "Q131808",
+        "fact": "Mannerism takes its name from the Italian maniera, 'style'. Bronzino was court painter to Cosimo I de' Medici, and his cool, polished portraits defined Florentine court style."
+      },
+      {
+        "label": "Franz Marc — Expressionism",
+        "artist": "Q44054",
+        "movement": "Q80113",
+        "fact": "Franz Marc co-founded Der Blaue Reiter with Kandinsky and believed animals were purer than people. The Tower of Blue Horses was seized by the Nazis as 'degenerate art' and has been missing since 1945."
+      }
+    ],
+    [
+      {
+        "label": "Eugène Delacroix — Orientalism",
+        "artist": "Q33477",
+        "movement": "Q42865",
+        "fact": "In 1832 Delacroix travelled to Morocco with a French diplomatic mission. The sketchbooks he filled there fed his paintings for the rest of his life."
+      },
+      {
+        "label": "Jean-Antoine Watteau — Rococo",
+        "artist": "Q183221",
+        "movement": "Q122960",
+        "fact": "Watteau pioneered the 'fête galante' — elegant outdoor scenes of courtship. The French Academy created the category specifically to admit him in 1717."
+      },
+      {
+        "label": "Thomas Cole — Hudson River school",
+        "artist": "Q334001",
+        "movement": "Q943853",
+        "fact": "Thomas Cole founded the Hudson River School, often called America's first native art movement. In The Oxbow, he included himself — a tiny figure at an easel in the foreground."
+      },
+      {
+        "label": "Piero della Francesca — Early Renaissance",
+        "artist": "Q5822",
+        "movement": "Q1472236",
+        "fact": "Piero della Francesca was also a serious mathematician who wrote treatises on perspective and geometry. Scholars have reconstructed the precise floor plan of The Flagellation of Christ from its perspective."
+      },
+      {
+        "label": "Paul Signac — pointillism",
+        "artist": "Q151573",
+        "movement": "Q200034",
+        "fact": "Signac preferred the term 'Divisionism' to pointillism, and became the technique's chief champion after Seurat's early death. He was also a passionate sailor who owned more than 30 boats."
+      }
+    ],
+    [
+      {
+        "label": "Jean-Léon Gérôme — academic art",
+        "artist": "Q212499",
+        "movement": "Q189458",
+        "fact": "Gérôme's Pollice Verso helped popularise the idea that Romans gave a 'thumbs down' to condemn a gladiator — and the painting helped persuade Ridley Scott to direct Gladiator."
+      },
+      {
+        "label": "Jan Steen — Dutch Golden Age painting",
+        "artist": "Q205863",
+        "movement": "Q2352880",
+        "fact": "Jan Steen's rowdy household scenes gave Dutch the expression 'een huishouden van Jan Steen' — a Jan Steen household — meaning a chaotic, messy home."
+      },
+      {
+        "label": "Albert Bierstadt — Hudson River school",
+        "artist": "Q77132",
+        "movement": "Q943853",
+        "fact": "Bierstadt joined survey expeditions to the American West and turned his sketches into vast canvases that sold for record prices, shaping how Americans imagined places like Yosemite."
+      },
+      {
+        "label": "Gustave Moreau — Symbolism",
+        "artist": "Q203828",
+        "movement": "Q164800",
+        "fact": "Moreau turned his Paris home into a museum of his own work before his death. As a teacher at the École des Beaux-Arts, his students included Henri Matisse and Georges Rouault."
+      },
+      {
+        "label": "Jacopo Tintoretto — Venetian school",
+        "artist": "Q9319",
+        "movement": "Q610687",
+        "fact": "Tintoretto — 'little dyer' — took his nickname from his father's trade. He once won a competition at the Scuola di San Rocco by secretly installing a finished painting while rivals submitted sketches."
+      }
+    ]
+  ]
+}

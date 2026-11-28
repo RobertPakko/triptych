@@ -1,0 +1,45 @@
+export interface Work {
+  id: string;
+  title: string;
+  year: number | null;
+  /** Commons Special:FilePath URL; append ?width=N for a thumbnail. */
+  image: string;
+  /** Commons file page, for attribution. */
+  source: string;
+}
+
+export interface Round {
+  artist: { id: string; name: string };
+  movement: { id: string; name: string };
+  /** Movement QIDs counted as a correct guess. */
+  accept: string[];
+  works: Work[];
+  fact: string;
+}
+
+export interface Day {
+  date: string;
+  rounds: Round[];
+}
+
+export interface PuzzleBundle {
+  startDate: string;
+  days: Day[];
+}
+
+export interface Option {
+  id: string;
+  name: string;
+}
+
+export interface RoundResult {
+  artistGuess: string;
+  movementGuess: string;
+  artistCorrect: boolean;
+  movementCorrect: boolean;
+}
+
+export interface GameProgress {
+  date: string;
+  results: RoundResult[];
+}

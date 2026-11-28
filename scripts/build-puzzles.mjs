@@ -1,0 +1,153 @@
+#!/usr/bin/env node
+/**
+ * Step 2 of the data pipeline.
+ *
+ * Combines the fetched Wikidata data with the hand-curated schedule and
+ * movement rules, validates everything, and writes the files the app imports:
+ *
+ *   src/data/puzzles.json    – the daily puzzles
+ *   src/data/artists.json    – artist autocomplete options
+ *   src/data/movements.json  – movement autocomplete options
+ *
+ * Usage: npm run data:build
+ */
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+
+const readJson = async (p) => JSON.parse(await readFile(p, 'utf8'));
+
+const [candidates, artists, movements, rules, schedule] = await Promise.all([
+  readJson('data/candidates.json'),
+  readJson('data/artists.json'),
+  readJson('data/movements.json'),
+  readJson('data/movement-rules.json'),
+  readJson('data/schedule.json'),
+]);
+
+const errors = [];
+const canon = (m) => rules.synonyms[m] ?? m;
+const excludedMovements = new Set(rules.exclude);
+const excludedWorks = new Set(schedule.excludeWorks ?? []);
+const workOverrides = schedule.workOverrides ?? {};
+
+// Movement names, after synonyms and renames.
+const movementName = new Map();
+for (const m of movements) movementName.set(m.id, m.name);
+for (const c of candidates) if (!movementName.has(c.movement)) movementName.set(c.movement, c.movementName);
+const displayMovement = (id) => rules.rename[id] ?? movementName.get(id) ?? id;
+
+// Every movement each work carries (canonicalised), for answer acceptance.
+const workMovements = new Map();
+// Candidate groups merged by canonical movement (e.g. "Baroque painting" into "Baroque").
+const groups = new Map();
+for (const c of candidates) {
+  const m = canon(c.movement);
+  const key = `${c.artist}|${m}`;
+  if (!groups.has(key)) groups.set(key, { artist: c.artist, artistName: c.artistName, movement: m, works: new Map() });
+  const g = groups.get(key);
+  for (const w of c.works) {
+    if (!g.works.has(w.id)) g.works.set(w.id, w);
+    if (!workMovements.has(w.id)) workMovements.set(w.id, new Set());
+    workMovements.get(w.id).add(m);
+  }
+}
+
+// Expand a movement to itself + every (transitive) parent.
+function withParents(id, seen = new Set()) {
+  if (seen.has(id)) return seen;
+  seen.add(id);
+  for (const p of rules.parents[id] ?? []) withParents(canon(p), seen);
+  return seen;
+}
+
+const imageUrl = (file) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replace(/ /g, '_'))}`;
+const commonsPage = (file) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, '_'))}`;
+
+const usedWorks = new Set();
+const start = new Date(`${schedule.startDate}T00:00:00Z`);
+const answerMovements = new Set();
+const answerArtists = new Map();
+
+const days = schedule.days.map((rounds, dayIndex) => {
+  const date = new Date(start.getTime() + dayIndex * 86400000).toISOString().slice(0, 10);
+  if (rounds.length !== 5) errors.push(`${date}: expected 5 rounds, got ${rounds.length}`);
+  const seenArtists = new Set();
+
+  return {
+    date,
+    rounds: rounds.map((r, i) => {
+      const where = `${date} round ${i + 1} (${r.label})`;
+      const movement = canon(r.movement);
+      const g = groups.get(`${r.artist}|${movement}`);
+      if (!g) {
+        errors.push(`${where}: no candidate group`);
+        return null;
+      }
+      if (seenArtists.has(r.artist)) errors.push(`${where}: artist appears twice on the same day`);
+      seenArtists.add(r.artist);
+
+      const pool = [...g.works.values()].sort((a, b) => b.sitelinks - a.sitelinks);
+      let works;
+      if (r.works) {
+        works = r.works.map((ref) => {
+          const w = pool.find((w) => w.id === ref || w.title === ref);
+          if (!w) errors.push(`${where}: work override "${ref}" not found in group`);
+          return w;
+        }).filter(Boolean);
+      } else {
+        works = pool.filter((w) => !usedWorks.has(w.id) && !excludedWorks.has(w.id)).slice(0, 3);
+      }
+      if (works.length !== 3) errors.push(`${where}: needs 3 works, got ${works.length}`);
+      for (const w of works) {
+        if (usedWorks.has(w.id)) errors.push(`${where}: work ${w.title} already used on an earlier day`);
+        usedWorks.add(w.id);
+      }
+
+      // Accept any movement shared by all three works (plus parents), so a
+      // guess is never marked wrong when every image genuinely carries it.
+      const shared = [...(workMovements.get(works[0]?.id) ?? [])].filter((m) =>
+        works.every((w) => workMovements.get(w.id)?.has(m)),
+      );
+      const accept = new Set();
+      for (const m of [movement, ...shared, ...(r.accept ?? []).map(canon)]) withParents(m, accept);
+      for (const m of accept) answerMovements.add(m);
+      answerArtists.set(r.artist, g.artistName);
+
+      return {
+        artist: { id: r.artist, name: g.artistName },
+        movement: { id: movement, name: displayMovement(movement) },
+        accept: [...accept],
+        works: works.map((w) => ({ ...w, ...workOverrides[w.id] })).map((w) => ({
+          id: w.id,
+          title: w.title,
+          year: w.year,
+          image: imageUrl(w.image),
+          source: commonsPage(w.image),
+        })),
+        fact: r.fact,
+      };
+    }),
+  };
+});
+
+if (errors.length) {
+  console.error(`Schedule has ${errors.length} problem(s):\n  ` + errors.join('\n  '));
+  process.exit(1);
+}
+
+// Autocomplete lists. Every possible answer must be present.
+const artistOptions = new Map(artists.map((a) => [a.id, a.name]));
+for (const [id, name] of answerArtists) artistOptions.set(id, name);
+const artistList = [...artistOptions].map(([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name));
+
+const movementIds = new Set(movements.map((m) => canon(m.id)));
+for (const m of answerMovements) movementIds.add(m);
+const movementList = [...movementIds]
+  .filter((id) => !excludedMovements.has(id) || answerMovements.has(id))
+  .map((id) => ({ id, name: displayMovement(id) }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+await mkdir('src/data', { recursive: true });
+await writeFile('src/data/puzzles.json', JSON.stringify({ startDate: schedule.startDate, days }) + '\n');
+await writeFile('src/data/artists.json', JSON.stringify(artistList) + '\n');
+await writeFile('src/data/movements.json', JSON.stringify(movementList) + '\n');
+console.log(`Built ${days.length} days (${days.length * 5} rounds), ${artistList.length} artists, ${movementList.length} movements.`);

@@ -1,0 +1,31 @@
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--mantine-color-gray-4);
+  background: transparent;
+}
+
+.dot[data-current] {
+  border-color: var(--mantine-color-oxblood-8);
+}
+
+.dot[data-points='0'] {
+  background: var(--mantine-color-red-6);
+  border-color: var(--mantine-color-red-6);
+}
+
+.dot[data-points='1'] {
+  background: var(--mantine-color-yellow-5);
+  border-color: var(--mantine-color-yellow-5);
+}
+
+.dot[data-points='2'] {
+  background: var(--mantine-color-teal-6);
+  border-color: var(--mantine-color-teal-6);
+}
+
+.fact {
+  background: var(--mantine-color-oxblood-0);
+  border-left: 3px solid var(--mantine-color-oxblood-8);
+}

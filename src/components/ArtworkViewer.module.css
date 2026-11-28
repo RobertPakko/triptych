@@ -1,0 +1,47 @@
+.content {
+  background: #111;
+}
+
+.body {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 16px;
+  background: rgb(0 0 0 / 0.6);
+  z-index: 1;
+}
+
+.stage {
+  flex: 1;
+  width: 100% !important;
+  height: 100% !important;
+  cursor: grab;
+}
+
+.stageContent {
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.image {
+  max-width: 100%;
+  max-height: calc(100dvh - 56px);
+  object-fit: contain;
+}
+
+.loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}

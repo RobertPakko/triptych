@@ -1,0 +1,552 @@
+[
+  {
+    "id": "Q80113",
+    "name": "Expressionism",
+    "painters": 60
+  },
+  {
+    "id": "Q164800",
+    "name": "Symbolism",
+    "painters": 59
+  },
+  {
+    "id": "Q37853",
+    "name": "Baroque",
+    "painters": 54
+  },
+  {
+    "id": "Q40415",
+    "name": "Impressionism",
+    "painters": 48
+  },
+  {
+    "id": "Q37068",
+    "name": "Romanticism",
+    "painters": 45
+  },
+  {
+    "id": "Q10857409",
+    "name": "realism",
+    "painters": 39
+  },
+  {
+    "id": "Q39427",
+    "name": "surrealism",
+    "painters": 35
+  },
+  {
+    "id": "Q14378",
+    "name": "Neoclassicism",
+    "painters": 29
+  },
+  {
+    "id": "Q186030",
+    "name": "contemporary art",
+    "painters": 27
+  },
+  {
+    "id": "Q131808",
+    "name": "Mannerism",
+    "painters": 25
+  },
+  {
+    "id": "Q177725",
+    "name": "abstract expressionism",
+    "painters": 24
+  },
+  {
+    "id": "Q122960",
+    "name": "Rococo",
+    "painters": 23
+  },
+  {
+    "id": "Q4692",
+    "name": "Renaissance",
+    "painters": 22
+  },
+  {
+    "id": "Q42934",
+    "name": "cubism",
+    "painters": 21
+  },
+  {
+    "id": "Q166713",
+    "name": "Post-impressionism",
+    "painters": 19
+  },
+  {
+    "id": "Q189458",
+    "name": "academic art",
+    "painters": 19
+  },
+  {
+    "id": "Q184814",
+    "name": "Pre-Raphaelite Brotherhood",
+    "painters": 18
+  },
+  {
+    "id": "Q2352880",
+    "name": "Dutch Golden Age painting",
+    "painters": 17
+  },
+  {
+    "id": "Q6034",
+    "name": "Dada",
+    "painters": 17
+  },
+  {
+    "id": "Q1474884",
+    "name": "High Renaissance",
+    "painters": 17
+  },
+  {
+    "id": "Q2642826",
+    "name": "French Realism",
+    "painters": 17
+  },
+  {
+    "id": "Q134147",
+    "name": "pop art",
+    "painters": 16
+  },
+  {
+    "id": "Q34636",
+    "name": "Art Nouveau",
+    "painters": 16
+  },
+  {
+    "id": "Q128115",
+    "name": "abstract art",
+    "painters": 16
+  },
+  {
+    "id": "Q170292",
+    "name": "Classicism",
+    "painters": 13
+  },
+  {
+    "id": "Q1404472",
+    "name": "Italian Renaissance",
+    "painters": 13
+  },
+  {
+    "id": "Q443153",
+    "name": "Early Netherlandish painting",
+    "painters": 13
+  },
+  {
+    "id": "Q131221",
+    "name": "Futurism",
+    "painters": 12
+  },
+  {
+    "id": "Q2455000",
+    "name": "German Renaissance",
+    "painters": 11
+  },
+  {
+    "id": "Q203209",
+    "name": "conceptual art",
+    "painters": 11
+  },
+  {
+    "id": "Q38166",
+    "name": "modern art",
+    "painters": 11
+  },
+  {
+    "id": "Q878985",
+    "name": "modernism",
+    "painters": 11
+  },
+  {
+    "id": "Q808561",
+    "name": "Baroque painting",
+    "painters": 10
+  },
+  {
+    "id": "Q166593",
+    "name": "Fauvism",
+    "painters": 10
+  },
+  {
+    "id": "Q1332178",
+    "name": "Sienese school",
+    "painters": 10
+  },
+  {
+    "id": "Q42865",
+    "name": "Orientalism",
+    "painters": 10
+  },
+  {
+    "id": "Q200034",
+    "name": "pointillism",
+    "painters": 9
+  },
+  {
+    "id": "Q207103",
+    "name": "Constructivism",
+    "painters": 9
+  },
+  {
+    "id": "Q143357",
+    "name": "Barbizon school",
+    "painters": 9
+  },
+  {
+    "id": "Q173436",
+    "name": "Minimalism",
+    "painters": 9
+  },
+  {
+    "id": "Q1472236",
+    "name": "Early Renaissance",
+    "painters": 8
+  },
+  {
+    "id": "Q150091",
+    "name": "Neo-impressionism",
+    "painters": 8
+  },
+  {
+    "id": "Q1246516",
+    "name": "feminist art",
+    "painters": 8
+  },
+  {
+    "id": "Q943853",
+    "name": "Hudson River school",
+    "painters": 8
+  },
+  {
+    "id": "Q610687",
+    "name": "Venetian school",
+    "painters": 7
+  },
+  {
+    "id": "Q503708",
+    "name": "Les Nabis",
+    "painters": 7
+  },
+  {
+    "id": "Q589655",
+    "name": "neo-expressionism",
+    "painters": 7
+  },
+  {
+    "id": "Q1994273",
+    "name": "Flemish Baroque painting",
+    "painters": 6
+  },
+  {
+    "id": "Q603529",
+    "name": "Bloomsbury Group",
+    "painters": 6
+  },
+  {
+    "id": "Q276308",
+    "name": "Nouveau réalisme",
+    "painters": 6
+  },
+  {
+    "id": "Q382056",
+    "name": "Pont-Aven School",
+    "painters": 5
+  },
+  {
+    "id": "Q610877",
+    "name": "Northern Renaissance",
+    "painters": 5
+  },
+  {
+    "id": "Q1122677",
+    "name": "Catalan modernism",
+    "painters": 5
+  },
+  {
+    "id": "Q281108",
+    "name": "naïve art",
+    "painters": 5
+  },
+  {
+    "id": "Q108908",
+    "name": "Fluxus",
+    "painters": 5
+  },
+  {
+    "id": "Q191970",
+    "name": "Suprematism",
+    "painters": 5
+  },
+  {
+    "id": "Q47783",
+    "name": "Postmodernism",
+    "painters": 5
+  },
+  {
+    "id": "Q217213",
+    "name": "action painting",
+    "painters": 4
+  },
+  {
+    "id": "Q889525",
+    "name": "cloisonnism",
+    "painters": 4
+  },
+  {
+    "id": "Q124354",
+    "name": "Bauhaus",
+    "painters": 4
+  },
+  {
+    "id": "Q182331",
+    "name": "op art",
+    "painters": 4
+  },
+  {
+    "id": "Q185905",
+    "name": "ukiyo-e",
+    "painters": 4
+  },
+  {
+    "id": "Q519443",
+    "name": "Orphism",
+    "painters": 4
+  },
+  {
+    "id": "Q971480",
+    "name": "modernist literature",
+    "painters": 4
+  },
+  {
+    "id": "Q19953536",
+    "name": "neo-Pompeian",
+    "painters": 4
+  },
+  {
+    "id": "Q330369",
+    "name": "Arts and Crafts movement",
+    "painters": 4
+  },
+  {
+    "id": "Q4745527",
+    "name": "American realism",
+    "painters": 4
+  },
+  {
+    "id": "Q273506",
+    "name": "School of Paris",
+    "painters": 4
+  },
+  {
+    "id": "Q212611",
+    "name": "COBRA",
+    "painters": 4
+  },
+  {
+    "id": "Q160218",
+    "name": "New Objectivity",
+    "painters": 4
+  },
+  {
+    "id": "Q1628039",
+    "name": "Utrecht Caravaggism",
+    "painters": 4
+  },
+  {
+    "id": "Q934618",
+    "name": "Danish Golden Age",
+    "painters": 4
+  },
+  {
+    "id": "Q1232633",
+    "name": "Hague School",
+    "painters": 4
+  },
+  {
+    "id": "Q1054254",
+    "name": "Informalism",
+    "painters": 4
+  },
+  {
+    "id": "Q207445",
+    "name": "De Stijl",
+    "painters": 4
+  },
+  {
+    "id": "Q847847",
+    "name": "synthetism",
+    "painters": 3
+  },
+  {
+    "id": "Q848365",
+    "name": "primitivism",
+    "painters": 3
+  },
+  {
+    "id": "Q2405999",
+    "name": "fairy painting",
+    "painters": 3
+  },
+  {
+    "id": "Q1164982",
+    "name": "Color Field",
+    "painters": 3
+  },
+  {
+    "id": "Q749832",
+    "name": "hyperrealism",
+    "painters": 3
+  },
+  {
+    "id": "Q751880",
+    "name": "Japonisme",
+    "painters": 3
+  },
+  {
+    "id": "Q46825",
+    "name": "Gothic art",
+    "painters": 3
+  },
+  {
+    "id": "Q979160",
+    "name": "Proto-Renaissance",
+    "painters": 3
+  },
+  {
+    "id": "Q256922",
+    "name": "Aestheticism",
+    "painters": 3
+  },
+  {
+    "id": "Q1125039",
+    "name": "Post-romanticism",
+    "painters": 3
+  },
+  {
+    "id": "Q180902",
+    "name": "socialist realism",
+    "painters": 3
+  },
+  {
+    "id": "Q837024",
+    "name": "social realism",
+    "painters": 3
+  },
+  {
+    "id": "Q2477112",
+    "name": "German Romanticism",
+    "painters": 3
+  },
+  {
+    "id": "Q466521",
+    "name": "kinetic art",
+    "painters": 3
+  },
+  {
+    "id": "Q1879488",
+    "name": "Russian symbolism",
+    "painters": 3
+  },
+  {
+    "id": "Q263985",
+    "name": "romantic nationalism",
+    "painters": 3
+  },
+  {
+    "id": "Q753683",
+    "name": "metaphysical painting",
+    "painters": 3
+  },
+  {
+    "id": "Q60367157",
+    "name": "Salon Cubism",
+    "painters": 3
+  },
+  {
+    "id": "Q935292",
+    "name": "Neo-Dada",
+    "painters": 3
+  },
+  {
+    "id": "Q577147",
+    "name": "Neoclassical painting",
+    "painters": 0
+  },
+  {
+    "id": "Q913340",
+    "name": "Florentine Renaissance art",
+    "painters": 0
+  },
+  {
+    "id": "Q6076361",
+    "name": "Italian Baroque painting",
+    "painters": 0
+  },
+  {
+    "id": "Q15838173",
+    "name": "Regionalism",
+    "painters": 0
+  },
+  {
+    "id": "Q1786363",
+    "name": "Tonalism",
+    "painters": 0
+  },
+  {
+    "id": "Q845421",
+    "name": "neoplasticism",
+    "painters": 0
+  },
+  {
+    "id": "Q6076358",
+    "name": "Spanish Baroque painting",
+    "painters": 0
+  },
+  {
+    "id": "Q1378978",
+    "name": "Cretan school",
+    "painters": 0
+  },
+  {
+    "id": "Q2478178",
+    "name": "Umbrian school",
+    "painters": 0
+  },
+  {
+    "id": "Q3501307",
+    "name": "Troubadour style",
+    "painters": 0
+  },
+  {
+    "id": "Q208208",
+    "name": "Vienna Secession",
+    "painters": 0
+  },
+  {
+    "id": "Q574985",
+    "name": "Macchiaioli",
+    "painters": 0
+  },
+  {
+    "id": "Q947129",
+    "name": "Gothic painting",
+    "painters": 0
+  },
+  {
+    "id": "Q141177639",
+    "name": "Manfredian method",
+    "painters": 0
+  },
+  {
+    "id": "Q5811586",
+    "name": "Spanish Renaissance painting",
+    "painters": 0
+  },
+  {
+    "id": "Q891532",
+    "name": "Bolognese school",
+    "painters": 0
+  }
+]

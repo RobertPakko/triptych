@@ -1,0 +1,27 @@
+.teaser {
+  align-items: end;
+}
+
+/* A hinged altarpiece: tall centre panel, arched tops, gilt frames. */
+.panel {
+  aspect-ratio: 3 / 4;
+  border: 4px solid #b8955a;
+  border-radius: 999px 999px 3px 3px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18), inset 0 0 24px rgb(0 0 0 / 0.35);
+}
+
+.panel[data-variant='left'] {
+  background: radial-gradient(circle at 35% 40%, #e8c170 0 12%, transparent 13%),
+    linear-gradient(170deg, #27476e, #1b2a44 60%, #3c3a2a);
+}
+
+.panel[data-variant='center'] {
+  aspect-ratio: 3 / 4.8;
+  background: radial-gradient(ellipse at 50% 35%, #f1d9b2 0 18%, transparent 19%),
+    linear-gradient(180deg, #7a2a2f, #4a1c22 55%, #2b1a14);
+}
+
+.panel[data-variant='right'] {
+  background: radial-gradient(circle at 60% 70%, #c9d6a3 0 14%, transparent 15%),
+    linear-gradient(190deg, #3d5a3c, #26392a 60%, #2a2418);
+}

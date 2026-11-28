@@ -1,0 +1,62 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--mantine-color-gray-3);
+  background: var(--tt-paper);
+}
+
+/*
+ * Mobile: one large image on top, two side by side, then the panel (scrolls).
+ * Desktop: the 2x2 triptych board, with game info in the bottom-right quadrant.
+ */
+.board {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 42dvh 26dvh auto;
+  grid-template-areas:
+    'a a'
+    'b c'
+    'panel panel';
+  background: var(--tt-wall);
+}
+
+@media (min-width: $mantine-breakpoint-md) {
+  .board {
+    height: calc(100dvh - 53px);
+    min-height: 0;
+    /* minmax(0, …) stops a tall panel from stretching its row; the panel scrolls instead. */
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'a b'
+      'c panel';
+  }
+}
+
+.a { grid-area: a; }
+.b { grid-area: b; }
+.c { grid-area: c; }
+
+.panel {
+  grid-area: panel;
+  background: var(--tt-paper);
+  overflow-y: auto;
+  min-height: 0;
+  display: flex;
+}
+
+.panelInner {
+  width: 100%;
+  max-width: 460px;
+  margin: auto;
+  padding: 20px 20px 28px;
+}

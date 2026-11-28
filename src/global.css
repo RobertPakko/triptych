@@ -1,0 +1,16 @@
+:root {
+  --tt-paper: #f6f1e9;
+  --tt-wall: #1f1b18;
+  --tt-ink: #2a2420;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--tt-paper);
+  color: var(--tt-ink);
+}
