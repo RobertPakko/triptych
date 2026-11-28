@@ -127,30 +127,26 @@
 }
 
 .markCol {
+  /* Room for a pie and its label, so rows keep their height when the view switches. */
+  height: 40px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  text-align: center;
-}
-
-.crowd {
-  /* Fixed widths so the pies line up from row to row whatever the number beside them. */
-  display: inline-grid;
-  grid-template-columns: 12px 4.5ch;
-  align-items: center;
-  text-align: left;
-  gap: 4px;
-  font-size: 11px;
-  line-height: 1;
-  color: var(--mantine-color-dimmed);
-  font-variant-numeric: tabular-nums;
+  justify-content: center;
+  gap: 3px;
 }
 
 /* Share of players who got an answer right (green) and wrong (red), matching the marks. */
 .pie {
-  width: 12px;
-  height: 12px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: conic-gradient(var(--mantine-color-teal-filled) var(--share), var(--mantine-color-red-filled) 0);
+}
+
+.pieLabel {
+  font-size: 11px;
+  line-height: 1;
+  color: var(--mantine-color-dimmed);
+  font-variant-numeric: tabular-nums;
 }

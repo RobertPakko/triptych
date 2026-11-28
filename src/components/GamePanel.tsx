@@ -1,5 +1,5 @@
 import { type CSSProperties, useEffect, useMemo, useState } from 'react';
-import { Anchor, Box, Button, Divider, Group, Paper, Select, Skeleton, Stack, Text, ThemeIcon, Title, UnstyledButton } from '@mantine/core';
+import { Anchor, Box, Button, Divider, Group, Paper, SegmentedControl, Select, Skeleton, Stack, Text, ThemeIcon, Title, UnstyledButton } from '@mantine/core';
 import { useClipboard, useMediaQuery } from '@mantine/hooks';
 import {
   IconArchive,
@@ -236,20 +236,24 @@ function Histogram({ community, score }: { community: Community; score: number }
   );
 }
 
-/** The player's verdict on one answer, with a small pie of how many players got it right beneath. */
+/**
+ * One answer's cell: the player's tick or cross, or with `share` set, a pie of how many
+ * players got it right (green) and wrong (red) in the same spot, its percentage beneath.
+ */
 function Mark({ correct, share }: { correct: boolean; share?: number }) {
-  const percent = share === undefined ? undefined : Math.round(share * 100);
+  if (share === undefined)
+    return (
+      <div className={classes.markCol}>
+        <ThemeIcon color={correct ? 'teal' : 'red'} radius="xl" size={24} aria-label={correct ? 'Correct' : 'Wrong'}>
+          {correct ? <IconCheck size={15} /> : <IconX size={15} />}
+        </ThemeIcon>
+      </div>
+    );
+  const percent = Math.round(share * 100);
   return (
-    <div className={classes.markCol}>
-      <ThemeIcon color={correct ? 'teal' : 'red'} radius="xl" size={24} aria-label={correct ? 'Correct' : 'Wrong'}>
-        {correct ? <IconCheck size={15} /> : <IconX size={15} />}
-      </ThemeIcon>
-      {percent !== undefined && (
-        <span className={classes.crowd} aria-label={`${percent}% of players got this right`}>
-          <span className={classes.pie} style={{ '--share': `${percent}%` } as CSSProperties} />
-          {percent}%
-        </span>
-      )}
+    <div className={classes.markCol} aria-label={`${percent}% of players got this right`}>
+      <span className={classes.pie} style={{ '--share': `${percent}%` } as CSSProperties} />
+      <span className={classes.pieLabel}>{percent}%</span>
     </div>
   );
 }
@@ -263,6 +267,8 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
   const community = useCommunity(date, results);
   const loading = community === undefined;
   const crowd = community && community.players > 1 ? community : null;
+  const [view, setView] = useState<'you' | 'everyone'>('you');
+  const everyone = crowd && view === 'everyone' ? crowd : null;
 
   return (
     <Stack gap="md">
@@ -282,6 +288,19 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
       {crowd && <Histogram community={crowd} score={score} />}
       {loading && <Skeleton height={78} />}
       <Box>
+        {crowd && (
+          <SegmentedControl
+            fullWidth
+            size="xs"
+            mb="sm"
+            value={view}
+            onChange={(v) => setView(v as 'you' | 'everyone')}
+            data={[
+              { value: 'you', label: 'Your score' },
+              { value: 'everyone', label: 'Average scores' },
+            ]}
+          />
+        )}
         <div className={classes.roundHead} aria-hidden>
           <span />
           <span className={classes.markCol}>Artist</span>
@@ -309,8 +328,8 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
                     {r.movement.name}
                   </Text>
                 </Box>
-                <Mark correct={!!results[i]?.artistCorrect} share={crowd ? crowd.correct[i * 2] / crowd.players : undefined} />
-                <Mark correct={!!results[i]?.movementCorrect} share={crowd ? crowd.correct[i * 2 + 1] / crowd.players : undefined} />
+                <Mark correct={!!results[i]?.artistCorrect} share={everyone ? everyone.correct[i * 2] / everyone.players : undefined} />
+                <Mark correct={!!results[i]?.movementCorrect} share={everyone ? everyone.correct[i * 2 + 1] / everyone.players : undefined} />
                 <IconChevronRight size={14} className={classes.rowChevron} />
               </div>
             </UnstyledButton>
