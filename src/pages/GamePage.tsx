@@ -6,6 +6,7 @@ import { WorkGallery } from '../components/WorkGallery';
 import { GuessForm, RoundDots, RoundReveal, Summary } from '../components/GamePanel';
 import { getDay, MAX_SCORE, puzzleNumber, scoreRound, thumb, todayKey, totalScore } from '../game/puzzles';
 import { loadProgress, saveProgress } from '../game/storage';
+import { communityEnabled, loadCommunity } from '../game/community';
 import type { GameProgress, Work } from '../game/types';
 import { usePageTitle } from '../usePageTitle';
 import classes from './GamePage.module.css';
@@ -54,9 +55,13 @@ export function GamePage() {
   const submit = (artist: string, movement: string) => {
     const nextResults = [...results, scoreRound(round, artist, movement)];
     const next: GameProgress = { ...progress, results: nextResults };
-    if (nextResults.length >= day.rounds.length) next.finishedOn = todayKey();
+    const done = nextResults.length >= day.rounds.length;
+    if (done) next.finishedOn = todayKey();
     setProgress(next);
     saveProgress(next);
+    // Fetch how everyone else did while the player reads the last fact, so the score screen
+    // opens with it already there.
+    if (done && communityEnabled) loadCommunity(next).catch(() => {});
     setRevealing(index);
     // Warm the cache for the next round's images while the player reads the fact.
     day.rounds[index + 1]?.works.forEach((w) => (new Image().src = thumb(w.image, 1280)));

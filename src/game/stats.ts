@@ -6,7 +6,7 @@ export interface Stats {
   average: number;
   best: number;
   perfect: number;
-  /** Consecutive days, ending today or yesterday, finished on the day itself. */
+  /** Consecutive puzzle days finished, ending today or yesterday. Archive catch-up counts. */
   currentStreak: number;
   maxStreak: number;
   artistAccuracy: number;
@@ -20,12 +20,6 @@ const dayIndex = (key: string) => Math.round(Date.parse(`${key}T00:00:00Z`) / DA
 
 export const isFinished = (p: GameProgress) => p.results.length >= ROUNDS_PER_DAY;
 
-/**
- * Archive games count toward everything but streaks: a streak is days the puzzle was finished
- * on its own day. Games saved before `finishedOn` existed are assumed to have been.
- */
-const onTheDay = (p: GameProgress) => (p.finishedOn ?? p.date) === p.date;
-
 export function computeStats(games: GameProgress[], today = todayKey()): Stats {
   const done = games.filter(isFinished);
   const scores = done.map((g) => totalScore(g.results));
@@ -34,7 +28,9 @@ export function computeStats(games: GameProgress[], today = todayKey()): Stats {
   const distribution = Array.from({ length: MAX_SCORE + 1 }, () => 0);
   scores.forEach((s) => distribution[s]++);
 
-  const streakDays = new Set(done.filter(onTheDay).map((g) => dayIndex(g.date)));
+  // A streak is a run of consecutive puzzle dates finished, whenever they were played, so
+  // catching up on a missed day from the archive keeps the streak alive.
+  const streakDays = new Set(done.map((g) => dayIndex(g.date)));
   let maxStreak = 0;
   for (const d of streakDays) {
     if (streakDays.has(d - 1)) continue; // only count from the start of each run

@@ -65,3 +65,45 @@
 .rowChevron {
   color: var(--mantine-color-gray-5);
 }
+
+/* Everyone's scores on the summary card: one column per score, the player's own in oxblood. */
+.histogram {
+  display: grid;
+
+  gap: 3px;
+  height: 56px;
+  align-items: end;
+}
+
+.histCol {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--mantine-color-gray-3);
+}
+
+.histBar {
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+  background: var(--mantine-color-gray-4);
+  transition: height 400ms ease;
+}
+
+.histBar[data-mine] {
+  background: var(--mantine-color-oxblood-8);
+}
+
+.histAxis {
+  display: grid;
+
+  gap: 3px;
+  margin-top: 4px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--mantine-color-dimmed);
+}
+
+.histAxis [data-mine] {
+  color: var(--mantine-color-oxblood-8);
+  font-weight: 700;
+}

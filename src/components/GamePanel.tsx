@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Anchor, Box, Button, Divider, Group, Paper, Select, Stack, Text, ThemeIcon, Title, UnstyledButton } from '@mantine/core';
+import { useEffect, useMemo, useState } from 'react';
+import { Anchor, Box, Button, Divider, Group, Paper, Select, Skeleton, Stack, Text, ThemeIcon, Title, UnstyledButton } from '@mantine/core';
 import { useClipboard, useMediaQuery } from '@mantine/hooks';
 import {
   IconArchive,
@@ -14,6 +14,7 @@ import {
 } from '@tabler/icons-react';
 import { Link } from 'react-router';
 import { artists, MAX_SCORE, movements, puzzleNumber, ROUNDS_PER_DAY, shareText, todayKey, totalScore } from '../game/puzzles';
+import { type Community, communityEnabled, loadCommunity, standing } from '../game/community';
 import { ChoiceLabCard } from './ChoiceLabCard';
 import { foldedFilter } from '../game/search';
 import type { Option, Round, RoundResult } from '../game/types';
@@ -170,12 +171,80 @@ interface SummaryProps {
   onReview: (index: number) => void;
 }
 
+/** The puzzle's community numbers: undefined while loading, null if unavailable. */
+function useCommunity(date: string, results: RoundResult[]): Community | null | undefined {
+  const [community, setCommunity] = useState<Community | null | undefined>(communityEnabled ? undefined : null);
+  useEffect(() => {
+    if (!communityEnabled) return;
+    let live = true;
+    setCommunity(undefined);
+    loadCommunity({ date, results }).then(
+      (c) => live && setCommunity(c),
+      () => live && setCommunity(null),
+    );
+    return () => {
+      live = false;
+    };
+    // Results don't change once the game is over; the date is the identity.
+  }, [date]);
+  return community;
+}
+
+const pct = (n: number, of: number) => `${Math.round((n / Math.max(1, of)) * 100)}%`;
+const plural = (n: number, word: string) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`;
+
+/** "Top 12% of 340 players" in the top half; "Better than 30% …" below it, which reads kinder. */
+function Standing({ community, score }: { community: Community; score: number }) {
+  const { atLeast, below } = standing(community, score);
+  const players = plural(community.players, 'player');
+  let text: string;
+  if (community.players <= 1) text = 'You’re the first to finish this one';
+  else if (atLeast <= 0.5) text = `Top ${Math.max(1, Math.round(atLeast * 100))}% of ${players}`;
+  else if (below > 0) text = `Better than ${Math.round(below * 100)}% of ${players}`;
+  else text = players;
+  return (
+    <Text fz="sm" fw={600} c="oxblood.8">
+      {text}
+    </Text>
+  );
+}
+
+/** Everyone's final scores, 0 to MAX_SCORE, with the player's own column highlighted. */
+function Histogram({ community, score }: { community: Community; score: number }) {
+  const peak = Math.max(1, ...community.distribution);
+  const columns = { gridTemplateColumns: `repeat(${community.distribution.length}, 1fr)` };
+  return (
+    <Box>
+      <div className={classes.histogram} style={columns} role="img" aria-label={`Scores of all ${plural(community.players, 'player')}`}>
+        {community.distribution.map((n, s) => (
+          <div key={s} className={classes.histCol} title={`${s}/${MAX_SCORE}: ${plural(n, 'player')}`}>
+            <div
+              className={classes.histBar}
+              data-mine={s === score || undefined}
+              style={{ height: `${n ? Math.max(6, (n / peak) * 100) : 0}%` }}
+            />
+          </div>
+        ))}
+      </div>
+      <div className={classes.histAxis} style={columns} aria-hidden>
+        {community.distribution.map((_, s) => (
+          <span key={s} data-mine={s === score || undefined}>
+            {s}
+          </span>
+        ))}
+      </div>
+    </Box>
+  );
+}
+
 export function Summary({ date, results, rounds, shown, onReview }: SummaryProps) {
   const clipboard = useClipboard({ timeout: 2000 });
   const score = totalScore(results);
   const text = shareText(date, results);
   const canShare = typeof navigator !== 'undefined' && 'share' in navigator && matchMedia('(pointer: coarse)').matches;
   const isToday = date === todayKey();
+  const community = useCommunity(date, results);
+  const loading = community === undefined;
 
   return (
     <Stack gap="md">
@@ -189,7 +258,11 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
             /{MAX_SCORE}
           </Text>
         </Title>
+        {community && <Standing community={community} score={score} />}
+        {loading && <Skeleton height={14} width={160} mx="auto" mt={4} />}
       </Box>
+      {community && community.players > 1 && <Histogram community={community} score={score} />}
+      {loading && <Skeleton height={78} />}
       <Stack gap={2}>
         {rounds.map((r, i) => (
           <UnstyledButton
@@ -200,10 +273,18 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
             aria-label={`Review round ${i + 1}: ${r.artist.name}, ${r.movement.name}`}
           >
             <Group justify="space-between" wrap="nowrap" gap="xs">
-              <Text fz="sm" lineClamp={1}>
-                <Text span c="dimmed" fz="xs" mr={6}>{i + 1}</Text>
-                {r.artist.name} <Text span c="dimmed">· {r.movement.name}</Text>
-              </Text>
+              <Box miw={0}>
+                <Text fz="sm" lineClamp={1}>
+                  <Text span c="dimmed" fz="xs" mr={6}>{i + 1}</Text>
+                  {r.artist.name} <Text span c="dimmed">· {r.movement.name}</Text>
+                </Text>
+                {community && community.players > 1 && (
+                  <Text fz="xs" c="dimmed" pl={14}>
+                    Players: artist {pct(community.correct[i * 2], community.players)} · movement{' '}
+                    {pct(community.correct[i * 2 + 1], community.players)}
+                  </Text>
+                )}
+              </Box>
               <Group gap={6} wrap="nowrap">
                 <Text fz="sm" style={{ whiteSpace: 'nowrap' }}>
                   {results[i]?.artistCorrect ? '🟩' : '🟥'}

@@ -4,6 +4,8 @@ A daily art guessing game. Each day has 5 rounds; each round shows three works b
 
 Static site (Vite + React + Mantine), no server. Puzzles are generated at build time from Wikidata, images are served by Wikimedia Commons, and progress lives in `localStorage`. The archive (`#/archive`) and stats (`#/stats`) pages read that same saved progress.
 
+The one exception is community scores: a finished game sends which answers were right (with a random per-device id) to a Supabase table, and the score screen shows your percentile, a histogram and per-round accuracy for that puzzle. The table and its two RPCs live in the [star-voting](https://github.com/RobertPakko/star-voting) repo's migrations (`0122_triptych_scores.sql`), whose Supabase project this borrows. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (in `.env.local`, and as repo secrets for the deploy); without them the feature is simply off.
+
 It installs as a PWA: `public/manifest.webmanifest` plus `public/sw.js`, which is registered only in production builds (`npm run build && npm run preview` to try it). The PNG icons are rendered from `public/favicon.svg`.
 
 ## Development

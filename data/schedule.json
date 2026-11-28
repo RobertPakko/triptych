@@ -22,13 +22,13 @@
         "label": "Vincent van Gogh — Post-impressionism",
         "artist": "Q5582",
         "movement": "Q166713",
-        "fact": "Van Gogh painted around 860 oil paintings in barely a decade, most of them in his last two years. The term 'Post-Impressionism' wasn't coined until 1910, by critic Roger Fry — twenty years after Van Gogh's death."
+        "fact": "Van Gogh painted around 860 oil paintings in barely a decade, most of them in his last two years. The term 'Post-Impressionism' wasn't coined until 1910, by critic Roger Fry, twenty years after Van Gogh's death."
       },
       {
         "label": "Claude Monet — Impressionism",
         "artist": "Q296",
         "movement": "Q40415",
-        "fact": "The movement is named after Monet's Impression, Sunrise. Critic Louis Leroy used the title to mock the 1874 exhibition — and the painters adopted the insult as their name."
+        "fact": "The movement is named after Monet's Impression, Sunrise. Critic Louis Leroy used the title to mock the 1874 exhibition, and the painters adopted the insult as their name."
       },
       {
         "label": "Johannes Vermeer — Dutch Golden Age painting",
@@ -46,7 +46,7 @@
         "label": "Gustav Klimt — Art Nouveau",
         "artist": "Q34661",
         "movement": "Q34636",
-        "fact": "Klimt used real gold leaf in his 'Golden Phase' works like The Kiss — inspired partly by his father's trade as a gold engraver and by the Byzantine mosaics he saw in Ravenna."
+        "fact": "Klimt used real gold leaf in his 'Golden Phase' works like The Kiss. He was inspired partly by his father's trade as a gold engraver and by the Byzantine mosaics he saw in Ravenna."
       }
     ],
     [
@@ -54,7 +54,7 @@
         "label": "Leonardo da Vinci — Italian Renaissance",
         "artist": "Q762",
         "movement": "Q1404472",
-        "fact": "Fewer than 20 surviving paintings are attributed to Leonardo. Salvator Mundi sold for $450.3 million in 2017 — the highest price ever paid for a painting — though its attribution is still debated."
+        "fact": "Fewer than 20 surviving paintings are attributed to Leonardo. Salvator Mundi sold for $450.3 million in 2017, the highest price ever paid for a painting, though its attribution is still debated."
       },
       {
         "label": "Pierre-Auguste Renoir — Impressionism",
@@ -66,7 +66,7 @@
         "label": "Edward Hopper — American realism",
         "artist": "Q203401",
         "movement": "Q4745527",
-        "fact": "After their 1924 marriage, Hopper's wife Jo — a painter herself — modelled for nearly every woman in his paintings, and kept meticulous ledgers recording each of his works."
+        "fact": "After their 1924 marriage, Hopper's wife Jo, a painter herself, modelled for nearly every woman in his paintings, and kept meticulous ledgers recording each of his works."
       },
       {
         "label": "Hieronymus Bosch — Early Netherlandish painting",
@@ -78,7 +78,7 @@
         "label": "Kazimir Malevich — Suprematism",
         "artist": "Q130777",
         "movement": "Q191970",
-        "fact": "Malevich first exhibited Black Square in 1915, hung high across the corner of the room — the spot traditionally reserved for an Orthodox icon in Russian homes."
+        "fact": "Malevich first exhibited Black Square in 1915, hung high across the corner of the room: the spot traditionally reserved for an Orthodox icon in Russian homes."
       }
     ],
     [
@@ -110,7 +110,7 @@
         "label": "James McNeill Whistler — Tonalism",
         "artist": "Q203643",
         "movement": "Q1786363",
-        "fact": "Whistler's Mother is actually titled Arrangement in Grey and Black No. 1. Whistler insisted painting was about harmony of colour, like music — hence titles like 'Nocturne' and 'Symphony'."
+        "fact": "Whistler's Mother is actually titled Arrangement in Grey and Black No. 1. Whistler insisted painting was about harmony of colour, like music, hence titles like 'Nocturne' and 'Symphony'."
       }
     ],
     [
@@ -130,7 +130,7 @@
         "label": "Caspar David Friedrich — Romanticism",
         "artist": "Q104884",
         "movement": "Q37068",
-        "fact": "Friedrich often painted figures seen from behind — the 'Rückenfigur' — inviting viewers to gaze at the landscape through their eyes."
+        "fact": "Friedrich often painted figures seen from behind (the 'Rückenfigur'), inviting viewers to gaze at the landscape through their eyes."
       },
       {
         "label": "Paul Gauguin — Post-impressionism",
@@ -150,19 +150,19 @@
         "label": "Diego Velázquez — Baroque",
         "artist": "Q297",
         "movement": "Q37853",
-        "fact": "In Las Meninas, Velázquez painted himself at work at a huge canvas — while the king and queen appear only as a blurry reflection in the mirror at the back of the room."
+        "fact": "In Las Meninas, Velázquez painted himself at work at a huge canvas, while the king and queen appear only as a blurry reflection in the mirror at the back of the room."
       },
       {
         "label": "Édouard Manet — French Realism",
         "artist": "Q40599",
         "movement": "Q2642826",
-        "fact": "Olympia scandalised the 1865 Salon — not for the nudity itself, but because she was plainly a contemporary Parisian courtesan, staring boldly back at the viewer."
+        "fact": "Olympia scandalised the 1865 Salon. It wasn't for the nudity itself, but because she was plainly a contemporary Parisian courtesan, staring boldly back at the viewer."
       },
       {
         "label": "Edvard Munch — Expressionism",
         "artist": "Q41406",
         "movement": "Q80113",
-        "fact": "Munch's emotionally charged work became a model for German Expressionism. Much of it, including The Dance of Life, belongs to his 'Frieze of Life' — a cycle about love, anxiety and death."
+        "fact": "Munch's emotionally charged work became a model for German Expressionism. Much of it, including The Dance of Life, belongs to his 'Frieze of Life', a cycle about love, anxiety and death."
       },
       {
         "label": "Pieter Bruegel the Elder — Northern Renaissance",
@@ -188,13 +188,13 @@
         "label": "Henri Matisse — Fauvism",
         "artist": "Q5589",
         "movement": "Q166593",
-        "fact": "The 'Fauves' — wild beasts — got their name from critic Louis Vauxcelles at the 1905 Salon d'Automne. The same critic later gave Cubism its name."
+        "fact": "The 'Fauves' (wild beasts) got their name from critic Louis Vauxcelles at the 1905 Salon d'Automne. The same critic later gave Cubism its name."
       },
       {
         "label": "J. M. W. Turner — Romanticism",
         "artist": "Q159758",
         "movement": "Q37068",
-        "fact": "Turner claimed he had himself lashed to a ship's mast for four hours to experience the storm in Snow Storm: Steam-Boat off a Harbour's Mouth — though historians doubt the story."
+        "fact": "Turner claimed he had himself lashed to a ship's mast for four hours to experience the storm in Snow Storm: Steam-Boat off a Harbour's Mouth, though historians doubt the story."
       },
       {
         "label": "Albrecht Dürer — German Renaissance",
@@ -232,7 +232,7 @@
         "label": "Jan van Eyck — Early Netherlandish painting",
         "artist": "Q102272",
         "movement": "Q443153",
-        "fact": "Van Eyck signed the Arnolfini Portrait on the back wall: 'Johannes de eyck fuit hic 1434' — 'Jan van Eyck was here'. He may appear as a tiny figure reflected in the convex mirror."
+        "fact": "Van Eyck signed the Arnolfini Portrait on the back wall: 'Johannes de eyck fuit hic 1434', meaning 'Jan van Eyck was here'. He may appear as a tiny figure reflected in the convex mirror."
       },
       {
         "label": "Piet Mondrian — neoplasticism",
@@ -252,7 +252,7 @@
         "label": "Henri Rousseau — naïve art",
         "artist": "Q156386",
         "movement": "Q281108",
-        "fact": "Henri Rousseau was a Paris toll collector, nicknamed 'Le Douanier' (the customs officer). Despite his lush jungles, he never left France — he drew inspiration from Paris's botanical gardens and zoo."
+        "fact": "Henri Rousseau was a Paris toll collector, nicknamed 'Le Douanier' (the customs officer). Despite his lush jungles, he never left France. He drew inspiration from Paris's botanical gardens and zoo."
       },
       {
         "label": "El Greco — Mannerism",
@@ -275,7 +275,7 @@
         "label": "Wassily Kandinsky — abstract art",
         "artist": "Q61064",
         "movement": "Q128115",
-        "fact": "Kandinsky is thought to have had synaesthesia — he described hearing colours — and gave his paintings musical titles such as Composition and Improvisation."
+        "fact": "Kandinsky is thought to have had synaesthesia (he described hearing colours) and gave his paintings musical titles such as Composition and Improvisation."
       }
     ],
     [
@@ -301,13 +301,13 @@
         "label": "Titian — Venetian school",
         "artist": "Q47551",
         "movement": "Q610687",
-        "fact": "Venetian painters prized colore — building form through colour — over Florence's emphasis on disegno, drawing. Titian's Venus of Urbino inspired Manet's Olympia more than 300 years later."
+        "fact": "Venetian painters prized colore, building form through colour, over Florence's emphasis on disegno, drawing. Titian's Venus of Urbino inspired Manet's Olympia more than 300 years later."
       },
       {
         "label": "Egon Schiele — Expressionism",
         "artist": "Q44032",
         "movement": "Q80113",
-        "fact": "Klimt was an early mentor to Schiele. Schiele died of the Spanish flu in 1918 at just 28 — three days after his pregnant wife, Edith, died of the same illness."
+        "fact": "Klimt was an early mentor to Schiele. Schiele died of the Spanish flu in 1918 at just 28, three days after his pregnant wife, Edith, died of the same illness."
       }
     ],
     [
@@ -333,13 +333,13 @@
         "label": "Hans Holbein the Younger — Northern Renaissance",
         "artist": "Q48319",
         "movement": "Q610877",
-        "fact": "Holbein became court painter to Henry VIII. His flattering portrait of Anne of Cleves helped persuade Henry to marry her — the king was disappointed in person, and the marriage was annulled within six months."
+        "fact": "Holbein became court painter to Henry VIII. His flattering portrait of Anne of Cleves helped persuade Henry to marry her. The king was disappointed in person, and the marriage was annulled within six months."
       },
       {
         "label": "Berthe Morisot — Impressionism",
         "artist": "Q105320",
         "movement": "Q40415",
-        "fact": "Berthe Morisot exhibited in seven of the eight Impressionist exhibitions — more than almost anyone. She married Manet's brother Eugène, and appears in several of Manet's paintings."
+        "fact": "Berthe Morisot exhibited in seven of the eight Impressionist exhibitions, more than almost anyone. She married Manet's brother Eugène, and appears in several of Manet's paintings."
       }
     ],
     [
@@ -353,7 +353,7 @@
         "label": "Jean-Auguste-Dominique Ingres — Neoclassicism",
         "artist": "Q23380",
         "movement": "Q14378",
-        "fact": "Ingres was also an accomplished violinist — so much so that 'violon d'Ingres' became a French idiom for a hobby or second talent."
+        "fact": "Ingres was also an accomplished violinist, so much so that 'violon d'Ingres' became a French idiom for a hobby or second talent."
       },
       {
         "label": "Mary Cassatt — Impressionism",
@@ -365,7 +365,7 @@
         "label": "William-Adolphe Bouguereau — academic art",
         "artist": "Q483992",
         "movement": "Q189458",
-        "fact": "Bouguereau was a darling of the Paris Salon and one of the most commercially successful painters of his day — while the Impressionists mocked his smooth, polished finish as 'licked'."
+        "fact": "Bouguereau was a darling of the Paris Salon and one of the most commercially successful painters of his day, while the Impressionists mocked his smooth, polished finish as 'licked'."
       },
       {
         "label": "Giotto — Proto-Renaissance",
@@ -391,7 +391,7 @@
         "label": "Dante Gabriel Rossetti — Pre-Raphaelite Brotherhood",
         "artist": "Q186748",
         "movement": "Q184814",
-        "fact": "Rossetti buried a manuscript of his poems with his wife, Elizabeth Siddal, in 1862 — then, seven years later, had her grave opened to retrieve them for publication. Beata Beatrix is a memorial portrait of her."
+        "fact": "Rossetti buried a manuscript of his poems with his wife, Elizabeth Siddal, in 1862. Seven years later, he had her grave opened to retrieve them for publication. Beata Beatrix is a memorial portrait of her."
       },
       {
         "label": "Bronzino — Mannerism",
@@ -417,13 +417,13 @@
         "label": "Jean-Antoine Watteau — Rococo",
         "artist": "Q183221",
         "movement": "Q122960",
-        "fact": "Watteau pioneered the 'fête galante' — elegant outdoor scenes of courtship. The French Academy created the category specifically to admit him in 1717."
+        "fact": "Watteau pioneered the 'fête galante': elegant outdoor scenes of courtship. The French Academy created the category specifically to admit him in 1717."
       },
       {
         "label": "Thomas Cole — Hudson River school",
         "artist": "Q334001",
         "movement": "Q943853",
-        "fact": "Thomas Cole founded the Hudson River School, often called America's first native art movement. In The Oxbow, he included himself — a tiny figure at an easel in the foreground."
+        "fact": "Thomas Cole founded the Hudson River School, often called America's first native art movement. In The Oxbow, he included himself as a tiny figure at an easel in the foreground."
       },
       {
         "label": "Piero della Francesca — Early Renaissance",
@@ -443,13 +443,13 @@
         "label": "Jean-Léon Gérôme — academic art",
         "artist": "Q212499",
         "movement": "Q189458",
-        "fact": "Gérôme's Pollice Verso helped popularise the idea that Romans gave a 'thumbs down' to condemn a gladiator — and the painting helped persuade Ridley Scott to direct Gladiator."
+        "fact": "Gérôme's Pollice Verso helped popularise the idea that Romans gave a 'thumbs down' to condemn a gladiator, and the painting helped persuade Ridley Scott to direct Gladiator."
       },
       {
         "label": "Jan Steen — Dutch Golden Age painting",
         "artist": "Q205863",
         "movement": "Q2352880",
-        "fact": "Jan Steen's rowdy household scenes gave Dutch the expression 'een huishouden van Jan Steen' — a Jan Steen household — meaning a chaotic, messy home."
+        "fact": "Jan Steen's rowdy household scenes gave Dutch the expression 'een huishouden van Jan Steen' (a Jan Steen household), meaning a chaotic, messy home."
       },
       {
         "label": "Albert Bierstadt — Hudson River school",
@@ -467,7 +467,7 @@
         "label": "Jacopo Tintoretto — Venetian school",
         "artist": "Q9319",
         "movement": "Q610687",
-        "fact": "Tintoretto — 'little dyer' — took his nickname from his father's trade. He once won a competition at the Scuola di San Rocco by secretly installing a finished painting while rivals submitted sketches."
+        "fact": "Tintoretto ('little dyer') took his nickname from his father's trade. He once won a competition at the Scuola di San Rocco by secretly installing a finished painting while rivals submitted sketches."
       }
     ]
   ]
