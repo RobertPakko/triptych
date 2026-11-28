@@ -21,7 +21,7 @@ export function GamePage() {
   const [progress, setProgress] = useState<GameProgress>(() => loadProgress(date));
   // Index of the round whose answer is being shown, or null while guessing.
   const [revealing, setRevealing] = useState<number | null>(null);
-  // Once the game is over: which round is on the board, and whether its answer is open in the panel.
+  // Once the game is over: the round last opened from the score screen, and whether it is open now.
   const [shown, setShown] = useState<number | null>(null);
   const [reviewing, setReviewing] = useState(false);
   const [viewing, setViewing] = useState<Work | null>(null);
@@ -86,12 +86,17 @@ export function GamePage() {
         </Group>
       </header>
 
-      <main className={classes.board}>
-        <section className={classes.panel}>
-          <div className={classes.panelInner}>
-            {finished && !reviewing ? (
-              <Summary date={date} results={results} rounds={day.rounds} shown={index} onReview={review} />
-            ) : (
+      {finished && !reviewing ? (
+        // The final score gets its own screen; rounds reopen on the board from the list.
+        <main className={classes.summaryScreen}>
+          <div className={classes.summaryCard}>
+            <Summary date={date} results={results} rounds={day.rounds} shown={shown} onReview={review} />
+          </div>
+        </main>
+      ) : (
+        <main className={classes.board}>
+          <section className={classes.panel}>
+            <div className={classes.panelInner}>
               <Stack gap="md">
                 <Group justify="space-between" align="center">
                   <Title order={2} fz={28}>
@@ -106,7 +111,10 @@ export function GamePage() {
                     result={results[index]}
                     nextLabel="Back to your score"
                     backIcon
-                    onNext={() => setReviewing(false)}
+                    onNext={() => {
+                      setReviewing(false);
+                      window.scrollTo({ top: 0 });
+                    }}
                   />
                 ) : revealing !== null ? (
                   <RoundReveal
@@ -119,18 +127,18 @@ export function GamePage() {
                   <GuessForm key={index} onSubmit={submit} />
                 )}
               </Stack>
-            )}
-          </div>
-        </section>
+            </div>
+          </section>
 
-        {/* After the panel in the DOM so phones get the guess form first, above the keyboard. */}
-        <WorkGallery
-          key={index}
-          works={round.works}
-          onExpand={setViewing}
-          tileClassNames={[classes.a, classes.b, classes.c]}
-        />
-      </main>
+          {/* After the panel in the DOM so phones get the guess form first, above the keyboard. */}
+          <WorkGallery
+            key={index}
+            works={round.works}
+            onExpand={setViewing}
+            tileClassNames={[classes.a, classes.b, classes.c]}
+          />
+        </main>
+      )}
 
       <ArtworkViewer work={viewing} revealed={revealed} onClose={() => setViewing(null)} />
     </div>

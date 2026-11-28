@@ -164,8 +164,8 @@ interface SummaryProps {
   date: string;
   results: RoundResult[];
   rounds: Round[];
-  /** The round whose works are on the board. */
-  shown: number;
+  /** The round the player last opened from this screen, if any. */
+  shown: number | null;
   /** Show a round's works and its answer again. */
   onReview: (index: number) => void;
 }
