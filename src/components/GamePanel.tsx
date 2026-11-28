@@ -5,7 +5,6 @@ import {
   IconArchive,
   IconArrowLeft,
   IconArrowRight,
-  IconChartBar,
   IconCheck,
   IconChevronRight,
   IconCopy,
@@ -13,7 +12,7 @@ import {
   IconX,
 } from '@tabler/icons-react';
 import { Link } from 'react-router';
-import { artists, MAX_SCORE, movements, puzzleNumber, ROUNDS_PER_DAY, shareText, todayKey, totalScore } from '../game/puzzles';
+import { artists, MAX_SCORE, movements, puzzleNumber, ROUNDS_PER_DAY, shareText, totalScore } from '../game/puzzles';
 import { type Community, communityEnabled, loadCommunity, standing } from '../game/community';
 import { ChoiceLabCard } from './ChoiceLabCard';
 import { foldedFilter } from '../game/search';
@@ -264,7 +263,6 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
   const score = totalScore(results);
   const text = shareText(date, results);
   const canShare = typeof navigator !== 'undefined' && 'share' in navigator && matchMedia('(pointer: coarse)').matches;
-  const isToday = date === todayKey();
   const community = useCommunity(date, results);
   const loading = community === undefined;
   const crowd = community && community.players > 1 ? community : null;
@@ -347,15 +345,9 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
         >
           {clipboard.copied ? 'Copied!' : canShare ? 'Share' : 'Copy result'}
         </Button>
-        {isToday ? (
-          <Button variant="default" component={Link} to="/stats" leftSection={<IconChartBar size={18} />}>
-            Stats
-          </Button>
-        ) : (
-          <Button variant="default" component={Link} to="/archive" leftSection={<IconArchive size={18} />}>
-            Archive
-          </Button>
-        )}
+        <Button variant="default" component={Link} to="/archive" leftSection={<IconArchive size={18} />}>
+          Archive
+        </Button>
       </Group>
       <ChoiceLabCard />
     </Stack>
