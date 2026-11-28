@@ -3,7 +3,7 @@ import { Button, Group, Paper, SimpleGrid, Stack, Text, Title } from '@mantine/c
 import { IconFlame, IconPlayerPlay } from '@tabler/icons-react';
 import { Link } from 'react-router';
 import { PageShell } from '../components/PageShell';
-import { MAX_SCORE, todayKey, totalScore } from '../game/puzzles';
+import { todayKey, totalScore } from '../game/puzzles';
 import { computeStats, isFinished } from '../game/stats';
 import { allProgress } from '../game/storage';
 import classes from './StatsPage.module.css';
