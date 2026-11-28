@@ -116,12 +116,7 @@ export function GamePage() {
                     onNext={() => setRevealing(null)}
                   />
                 ) : (
-                  <>
-                    <Text c="dimmed" fz="sm">
-                      Three works, one artist, one movement. Who painted them, and in which movement?
-                    </Text>
-                    <GuessForm key={index} onSubmit={submit} />
-                  </>
+                  <GuessForm key={index} onSubmit={submit} />
                 )}
               </Stack>
             )}
