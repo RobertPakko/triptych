@@ -190,7 +190,6 @@ function useCommunity(date: string, results: RoundResult[]): Community | null | 
   return community;
 }
 
-const pct = (n: number, of: number) => `${Math.round((n / Math.max(1, of)) * 100)}%`;
 const plural = (n: number, word: string) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`;
 
 /** "Top 12% of 340 players" in the top half; "Better than 30% …" below it, which reads kinder. */
@@ -203,7 +202,7 @@ function Standing({ community, score }: { community: Community; score: number })
   else if (below > 0) text = `Better than ${Math.round(below * 100)}% of ${players}`;
   else text = players;
   return (
-    <Text fz="sm" fw={600} c="oxblood.8">
+    <Text fz="sm" fw={600} c="oxblood.8" mt={8}>
       {text}
     </Text>
   );
@@ -237,6 +236,19 @@ function Histogram({ community, score }: { community: Community; score: number }
   );
 }
 
+/** The player's verdict on one answer, with the share of all players who got it right beneath. */
+function Mark({ correct, share }: { correct: boolean; share?: number }) {
+  const Icon = correct ? IconCheck : IconX;
+  return (
+    <div className={classes.markCol}>
+      <span className={classes.mark} data-correct={correct || undefined} aria-label={correct ? 'Correct' : 'Wrong'}>
+        <Icon size={14} stroke={3} />
+      </span>
+      {share !== undefined && <span className={classes.markShare}>{Math.round(share * 100)}%</span>}
+    </div>
+  );
+}
+
 export function Summary({ date, results, rounds, shown, onReview }: SummaryProps) {
   const clipboard = useClipboard({ timeout: 2000 });
   const score = totalScore(results);
@@ -245,6 +257,7 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
   const isToday = date === todayKey();
   const community = useCommunity(date, results);
   const loading = community === undefined;
+  const crowd = community && community.players > 1 ? community : null;
 
   return (
     <Stack gap="md">
@@ -259,43 +272,51 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
           </Text>
         </Title>
         {community && <Standing community={community} score={score} />}
-        {loading && <Skeleton height={14} width={160} mx="auto" mt={4} />}
+        {loading && <Skeleton height={14} width={160} mx="auto" mt={10} />}
       </Box>
-      {community && community.players > 1 && <Histogram community={community} score={score} />}
+      {crowd && <Histogram community={crowd} score={score} />}
       {loading && <Skeleton height={78} />}
-      <Stack gap={2}>
-        {rounds.map((r, i) => (
-          <UnstyledButton
-            key={i}
-            className={classes.roundRow}
-            data-shown={i === shown || undefined}
-            onClick={() => onReview(i)}
-            aria-label={`Review round ${i + 1}: ${r.artist.name}, ${r.movement.name}`}
-          >
-            <Group justify="space-between" wrap="nowrap" gap="xs">
-              <Box miw={0}>
-                <Text fz="sm" lineClamp={1}>
-                  <Text span c="dimmed" fz="xs" mr={6}>{i + 1}</Text>
-                  {r.artist.name} <Text span c="dimmed">· {r.movement.name}</Text>
-                </Text>
-                {community && community.players > 1 && (
-                  <Text fz="xs" c="dimmed" pl={14}>
-                    Players: artist {pct(community.correct[i * 2], community.players)} · movement{' '}
-                    {pct(community.correct[i * 2 + 1], community.players)}
+      <Box>
+        <div className={classes.roundHead} aria-hidden>
+          <span>{crowd ? 'You vs. everyone' : ''}</span>
+          <span className={classes.markCol}>Artist</span>
+          <span className={classes.markCol}>Movement</span>
+          <span className={classes.chevronCol} />
+        </div>
+        <Stack gap={2}>
+          {rounds.map((r, i) => (
+            <UnstyledButton
+              key={i}
+              className={classes.roundRow}
+              data-shown={i === shown || undefined}
+              onClick={() => onReview(i)}
+              aria-label={`Review round ${i + 1}: ${r.artist.name}, ${r.movement.name}`}
+            >
+              <div className={classes.roundGrid}>
+                <Box miw={0}>
+                  <Text fz="sm" lh={1.3}>
+                    <Text span c="dimmed" fz="xs" mr={6}>
+                      {i + 1}
+                    </Text>
+                    {r.artist.name}
                   </Text>
-                )}
-              </Box>
-              <Group gap={6} wrap="nowrap">
-                <Text fz="sm" style={{ whiteSpace: 'nowrap' }}>
-                  {results[i]?.artistCorrect ? '🟩' : '🟥'}
-                  {results[i]?.movementCorrect ? '🟩' : '🟥'}
-                </Text>
+                  <Text fz="xs" c="dimmed" lh={1.3} pl={14}>
+                    {r.movement.name}
+                  </Text>
+                </Box>
+                <Mark correct={!!results[i]?.artistCorrect} share={crowd ? crowd.correct[i * 2] / crowd.players : undefined} />
+                <Mark correct={!!results[i]?.movementCorrect} share={crowd ? crowd.correct[i * 2 + 1] / crowd.players : undefined} />
                 <IconChevronRight size={14} className={classes.rowChevron} />
-              </Group>
-            </Group>
-          </UnstyledButton>
-        ))}
-      </Stack>
+              </div>
+            </UnstyledButton>
+          ))}
+        </Stack>
+        {crowd && (
+          <Text fz="xs" c="dimmed" mt={6}>
+            % = share of all players who got that answer right
+          </Text>
+        )}
+      </Box>
       <Divider />
       <Group grow>
         <Button
