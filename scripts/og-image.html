@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@500&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden;
+    background: radial-gradient(ellipse at 30% 40%, #962d38 0%, #84262f 45%, #6a1e26 100%);
+    display: flex; align-items: center; justify-content: center; gap: 72px;
+    font-family: 'Cormorant Garamond', Georgia, serif; color: #f6f1e9;
+    padding-bottom: 40px; box-sizing: border-box;
+  }
+  svg { width: 300px; height: 300px; flex: none; filter: drop-shadow(0 10px 24px rgba(0,0,0,.25)); }
+  h1 { margin: 0; font-size: 156px; font-weight: 700; line-height: .9; letter-spacing: -1px;
+       background: linear-gradient(135deg, #f6e2a8, #d6b26a 55%, #b48a45);
+       -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p { margin: 22px 0 0; font-size: 46px; font-weight: 600; font-style: italic; color: #f6f1e9; }
+  small { display: block; margin-top: 18px; font-family: Inter, sans-serif; font-size: 24px;
+          letter-spacing: 3px; text-transform: uppercase; color: rgba(246,241,233,.7); }
+</style>
+</head>
+<body>
+  <svg viewBox="8 14 48 37">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f0d48c"/>
+        <stop offset=".5" stop-color="#c9a45a"/>
+        <stop offset="1" stop-color="#9c7534"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#g)" d="M9 50V27a7 7 0 0 1 14 0v23zM25 50V19a7 7 0 0 1 14 0v31zM41 50V27a7 7 0 0 1 14 0v23z"/>
+    <path fill="#3a1418" opacity=".55" d="M12 47V27.5a4 4 0 0 1 8 0V47zM28 47V19.5a4 4 0 0 1 8 0V47zM44 47V27.5a4 4 0 0 1 8 0V47z"/>
+  </svg>
+  <div>
+    <h1>Triptych</h1>
+    <p>A daily art game</p>
+    <small>Three works &middot; one artist &middot; one movement</small>
+  </div>
+</body>
+</html>
