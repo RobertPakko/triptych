@@ -117,9 +117,6 @@ export function StatsPage() {
               </Group>
             ))}
         </Stack>
-        <Text fz="xs" c="dimmed">
-          Out of {MAX_SCORE}.{todayScore !== null && ' Today’s score is highlighted.'}
-        </Text>
       </Stack>
 
       <Stack gap="md">
