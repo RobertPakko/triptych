@@ -18,3 +18,27 @@
 .row:hover {
   background: var(--mantine-color-oxblood-0);
 }
+
+/* Let the date text wrap/shrink so the score badge is never truncated on narrow screens. */
+.info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.number {
+  flex-shrink: 0;
+}
+
+.status {
+  flex-shrink: 0;
+}
+
+.status :global(.mantine-Badge-root) {
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.status :global(.mantine-Badge-label) {
+  overflow: visible;
+  text-overflow: clip;
+}

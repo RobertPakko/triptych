@@ -55,11 +55,11 @@ export function ArchivePage() {
             className={classes.row}
           >
             <Group justify="space-between" wrap="nowrap" gap="sm">
-              <Group gap="md" wrap="nowrap">
-                <Text fz={20} fw={600} w={48} c="dimmed" lh={1}>
+              <Group gap="md" wrap="nowrap" className={classes.info}>
+                <Text fz={20} fw={600} w={48} c="dimmed" lh={1} className={classes.number}>
                   #{puzzleNumber(d.date)}
                 </Text>
-                <Stack gap={0}>
+                <Stack gap={0} miw={0}>
                   <Text fw={600}>{d.date === today ? 'Today' : formatDate(d.date)}</Text>
                   {d.date === today && (
                     <Text fz="sm" c="dimmed">
@@ -68,7 +68,7 @@ export function ArchivePage() {
                   )}
                 </Stack>
               </Group>
-              <Group gap={6} wrap="nowrap">
+              <Group gap={6} wrap="nowrap" className={classes.status}>
                 <Status progress={progress.get(d.date)} rounds={d.rounds.length} />
                 <IconChevronRight size={18} color="var(--mantine-color-gray-5)" />
               </Group>
