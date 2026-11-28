@@ -214,9 +214,6 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
             </Group>
           </UnstyledButton>
         ))}
-        <Text fz="xs" c="dimmed" ta="center" mt={4}>
-          Tap a round to see its paintings and answer again.
-        </Text>
       </Stack>
       <Divider />
       <Group grow>
