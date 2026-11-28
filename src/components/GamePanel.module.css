@@ -144,10 +144,10 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Share of players who got an answer right, as a filled slice. */
+/* Share of players who got an answer right (green) and wrong (red), matching the marks. */
 .pie {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: conic-gradient(var(--mantine-color-teal-6) var(--share), var(--mantine-color-gray-3) 0);
+  background: conic-gradient(var(--mantine-color-teal-filled) var(--share), var(--mantine-color-red-filled) 0);
 }
