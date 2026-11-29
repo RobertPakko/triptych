@@ -272,7 +272,7 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
   return (
     <Stack gap="md">
       <Box ta="center">
-        <Title order={2} fz={56} lh={1.1}>
+        <Title order={2} fz={56} lh={0.9} mt={-14}>
           {score}
           <Text span fz={28} c="dimmed">
             /{MAX_SCORE}

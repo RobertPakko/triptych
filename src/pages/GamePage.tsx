@@ -103,7 +103,7 @@ export function GamePage() {
         <Anchor component={Link} to="/" underline="never" c="inherit">
           <Title order={3} fz={26}>Triptych</Title>
         </Anchor>
-        <Text fz="sm" c="dimmed">
+        <Text fz="md" c="dimmed">
           #{puzzleNumber(date)}
           {date !== today && ` · ${new Date(`${date}T00:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`}
         </Text>
