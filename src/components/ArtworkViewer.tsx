@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 import { ActionIcon, Anchor, Group, Loader, Modal, Text } from '@mantine/core';
 import { IconZoomIn, IconZoomOut, IconZoomReset } from '@tabler/icons-react';
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
@@ -16,6 +16,20 @@ interface Props {
 export function ArtworkViewer({ work, revealed, onClose }: Props) {
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   const src = work ? thumb(work.image, 2560) : '';
+  // Where the last press started, so a click on the backdrop closes but a pan that ends there doesn't.
+  const pressAt = useRef<{ x: number; y: number } | null>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
+  const stageProps = {
+    onPointerDown: (e: PointerEvent) => (pressAt.current = { x: e.clientX, y: e.clientY }),
+    onClick: (e: MouseEvent) => {
+      const start = pressAt.current;
+      const moved = !start || Math.hypot(e.clientX - start.x, e.clientY - start.y) > 6;
+      // The pan/zoom library turns off pointer events on the image, so test its bounds instead.
+      const r = imageRef.current?.getBoundingClientRect();
+      const onImage = r && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!moved && !onImage) onClose();
+    },
+  };
 
   return (
     <Modal
@@ -53,8 +67,8 @@ export function ArtworkViewer({ work, revealed, onClose }: Props) {
                 </Group>
               </div>
               {loadedSrc !== src && <Loader color="gray.5" className={classes.loader} />}
-              <TransformComponent wrapperClass={classes.stage} contentClass={classes.stageContent}>
-                <img src={src} alt={work.title} className={classes.image} onLoad={() => setLoadedSrc(src)} />
+              <TransformComponent wrapperClass={classes.stage} contentClass={classes.stageContent} wrapperProps={stageProps}>
+                <img ref={imageRef} src={src} alt={work.title} className={classes.image} onLoad={() => setLoadedSrc(src)} />
               </TransformComponent>
             </>
           )}
