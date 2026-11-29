@@ -12,7 +12,7 @@ import {
   IconX,
 } from '@tabler/icons-react';
 import { Link } from 'react-router';
-import { artists, MAX_SCORE, movements, puzzleNumber, ROUNDS_PER_DAY, shareText, totalScore } from '../game/puzzles';
+import { artists, MAX_SCORE, movements, ROUNDS_PER_DAY, shareText, totalScore } from '../game/puzzles';
 import { type Community, communityEnabled, loadCommunity, standing } from '../game/community';
 import { ChoiceLabCard } from './ChoiceLabCard';
 import { foldedFilter } from '../game/search';
@@ -272,9 +272,6 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
   return (
     <Stack gap="md">
       <Box ta="center">
-        <Text fz="xs" tt="uppercase" c="dimmed" fw={600} style={{ letterSpacing: '0.12em' }}>
-          #{puzzleNumber(date)}
-        </Text>
         <Title order={2} fz={56} lh={1.1}>
           {score}
           <Text span fz={28} c="dimmed">

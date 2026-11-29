@@ -44,7 +44,7 @@ export function ArchivePage() {
   return (
     <PageShell
       title="Archive"
-      subtitle={`Every Triptych so far. You’ve finished ${played} of ${days.length}.`}
+      subtitle={`You’ve finished ${played} of ${days.length}.`}
     >
       <Stack gap={0} className={classes.list}>
         {days.map((d) => (
