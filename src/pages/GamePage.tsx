@@ -1,18 +1,32 @@
 import { useEffect, useState } from 'react';
 import { Anchor, Button, Center, Group, Stack, Text, Title } from '@mantine/core';
-import { Link, useParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { ArtworkViewer } from '../components/ArtworkViewer';
 import { WorkGallery } from '../components/WorkGallery';
 import { GuessForm, RoundDots, RoundReveal, Summary } from '../components/GamePanel';
 import { getDay, MAX_SCORE, puzzleNumber, scoreRound, thumb, todayKey, totalScore } from '../game/puzzles';
 import { loadProgress, saveProgress } from '../game/storage';
 import { communityEnabled, loadCommunity } from '../game/community';
-import type { GameProgress, Work } from '../game/types';
+import type { GameProgress } from '../game/types';
 import { usePageTitle } from '../usePageTitle';
 import classes from './GamePage.module.css';
 
+/**
+ * Overlays that the browser's Back button should close live in history state rather than
+ * component state: each one pushes an entry, so Back returns to the screen underneath.
+ */
+interface NavState {
+  /** Round reopened from the score screen. */
+  review?: number;
+  /** Id of the work open in the full-screen viewer. */
+  view?: string;
+}
+
 export function GamePage() {
   const params = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const nav = (location.state ?? {}) as NavState;
   const today = todayKey();
   // Future dates are never playable.
   const date = params.date && params.date <= today ? params.date : today;
@@ -24,15 +38,22 @@ export function GamePage() {
   const [revealing, setRevealing] = useState<number | null>(null);
   // Once the game is over: the round last opened from the score screen, and whether it is open now.
   const [shown, setShown] = useState<number | null>(null);
-  const [reviewing, setReviewing] = useState(false);
-  const [viewing, setViewing] = useState<Work | null>(null);
+  const reviewing = nav.review !== undefined;
 
   useEffect(() => {
     setProgress(loadProgress(date));
     setRevealing(null);
     setShown(null);
-    setReviewing(false);
   }, [date]);
+
+  useEffect(() => {
+    if (nav.review !== undefined) setShown(nav.review);
+  }, [nav.review]);
+
+  // Leaving a reviewed round (by the button or the browser's Back) lands at the top of the scores.
+  useEffect(() => {
+    if (!reviewing) window.scrollTo({ top: 0 });
+  }, [reviewing]);
 
   if (!day) {
     return (
@@ -48,9 +69,10 @@ export function GamePage() {
   const results = progress.results;
   const lastRound = day.rounds.length - 1;
   const finished = results.length >= day.rounds.length && revealing === null;
-  const index = finished ? (shown ?? lastRound) : (revealing ?? Math.min(results.length, lastRound));
+  const index = finished ? (nav.review ?? shown ?? lastRound) : (revealing ?? Math.min(results.length, lastRound));
   const round = day.rounds[index];
   const revealed = revealing !== null || finished;
+  const viewing = (nav.view && day.rounds.flatMap((r) => r.works).find((w) => w.id === nav.view)) || null;
 
   const submit = (artist: string, movement: string) => {
     const nextResults = [...results, scoreRound(round, artist, movement)];
@@ -68,8 +90,9 @@ export function GamePage() {
   };
 
   const review = (i: number) => {
-    setShown(i);
-    setReviewing(true);
+    // From the score screen this pushes an entry, so Back returns to the scores. Hopping between
+    // rounds while already reviewing replaces it, so Back still goes straight to the scores.
+    navigate(location.pathname, { state: { review: i } satisfies NavState, replace: reviewing });
     // On phones the panel sits above the paintings; bring the round's answer back into view.
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -116,10 +139,7 @@ export function GamePage() {
                     result={results[index]}
                     nextLabel="Back to your score"
                     backIcon
-                    onNext={() => {
-                      setReviewing(false);
-                      window.scrollTo({ top: 0 });
-                    }}
+                    onNext={() => navigate(-1)}
                   />
                 ) : revealing !== null ? (
                   <RoundReveal
@@ -139,13 +159,13 @@ export function GamePage() {
           <WorkGallery
             key={index}
             works={round.works}
-            onExpand={setViewing}
+            onExpand={(w) => navigate(location.pathname, { state: { ...nav, view: w.id } satisfies NavState })}
             tileClassNames={[classes.a, classes.b, classes.c]}
           />
         </main>
       )}
 
-      <ArtworkViewer work={viewing} revealed={revealed} onClose={() => setViewing(null)} />
+      <ArtworkViewer work={viewing} revealed={revealed} onClose={() => navigate(-1)} />
     </div>
   );
 }
