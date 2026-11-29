@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { ArtworkViewer } from '../components/ArtworkViewer';
 import { WorkGallery } from '../components/WorkGallery';
 import { GuessForm, RoundDots, RoundReveal, Summary } from '../components/GamePanel';
-import { getDay, MAX_SCORE, puzzleNumber, scoreRound, thumb, todayKey, totalScore } from '../game/puzzles';
+import { getDay, puzzleNumber, scoreRound, thumb, todayKey } from '../game/puzzles';
 import { loadProgress, saveProgress } from '../game/storage';
 import { communityEnabled, loadCommunity } from '../game/community';
 import type { GameProgress } from '../game/types';
@@ -107,9 +107,6 @@ export function GamePage() {
           <Text fz="sm" c="dimmed" visibleFrom="xs">
             #{puzzleNumber(date)}
             {date !== today && ` · ${new Date(`${date}T00:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`}
-          </Text>
-          <Text fz="sm" fw={600}>
-            {totalScore(results)}/{MAX_SCORE}
           </Text>
         </Group>
       </header>

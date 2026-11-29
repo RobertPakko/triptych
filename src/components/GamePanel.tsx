@@ -273,7 +273,7 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
     <Stack gap="md">
       <Box ta="center">
         <Text fz="xs" tt="uppercase" c="dimmed" fw={600} style={{ letterSpacing: '0.12em' }}>
-          Triptych #{puzzleNumber(date)}
+          #{puzzleNumber(date)}
         </Text>
         <Title order={2} fz={56} lh={1.1}>
           {score}
