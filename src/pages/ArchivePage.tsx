@@ -16,7 +16,7 @@ function Status({ progress, rounds }: { progress?: GameProgress; rounds: number 
   if (n >= rounds) {
     const score = totalScore(progress!.results);
     return (
-      <Badge variant="light" color={score === MAX_SCORE ? 'teal' : 'oxblood'} size="lg" radius="sm">
+      <Badge variant="light" color={score === MAX_SCORE ? 'teal' : 'gray'} size="lg" radius="sm">
         {score}/{MAX_SCORE}
       </Badge>
     );
