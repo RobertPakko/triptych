@@ -60,10 +60,10 @@ export function ArtworkViewer({ work, revealed, onClose }: Props) {
                   )}
                 </Text>
                 <Group gap={6} wrap="nowrap">
-                  <ActionIcon variant="subtle" color="gray" onClick={() => zoomOut()} aria-label="Zoom out"><IconZoomOut /></ActionIcon>
-                  <ActionIcon variant="subtle" color="gray" onClick={() => resetTransform()} aria-label="Reset zoom"><IconZoomReset /></ActionIcon>
-                  <ActionIcon variant="subtle" color="gray" onClick={() => zoomIn()} aria-label="Zoom in"><IconZoomIn /></ActionIcon>
-                  <Modal.CloseButton c="gray.3" variant="subtle" size="lg" aria-label="Close" />
+                  <ActionIcon variant="subtle" color="gray" c="gray.3" className={classes.tool} onClick={() => zoomOut()} aria-label="Zoom out"><IconZoomOut /></ActionIcon>
+                  <ActionIcon variant="subtle" color="gray" c="gray.3" className={classes.tool} onClick={() => resetTransform()} aria-label="Reset zoom"><IconZoomReset /></ActionIcon>
+                  <ActionIcon variant="subtle" color="gray" c="gray.3" className={classes.tool} onClick={() => zoomIn()} aria-label="Zoom in"><IconZoomIn /></ActionIcon>
+                  <Modal.CloseButton className={classes.tool} c="gray.3" variant="subtle" size="lg" aria-label="Close" />
                 </Group>
               </div>
               {loadedSrc !== src && <Loader color="gray.5" className={classes.loader} />}

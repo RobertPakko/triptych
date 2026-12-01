@@ -1,5 +1,5 @@
 import { type CSSProperties, useEffect, useMemo, useState } from 'react';
-import { Anchor, Box, Button, Divider, Group, Paper, SegmentedControl, Select, Skeleton, Stack, Text, ThemeIcon, Title, UnstyledButton } from '@mantine/core';
+import { Anchor, Badge, Box, Button, Divider, Group, Paper, SegmentedControl, Select, Skeleton, Stack, Text, ThemeIcon, Title, UnstyledButton } from '@mantine/core';
 import { useClipboard, useMediaQuery } from '@mantine/hooks';
 import {
   IconArchive,
@@ -9,6 +9,7 @@ import {
   IconChevronRight,
   IconCopy,
   IconShare,
+  IconStarFilled,
   IconX,
 } from '@tabler/icons-react';
 import { Link } from 'react-router';
@@ -76,21 +77,25 @@ export function GuessForm({ onSubmit }: { onSubmit: (artist: string, movement: s
           comboboxProps={comboboxProps}
           maxDropdownHeight={maxDropdownHeight}
         />
-        <Select
-          label="Know the exact artist?"
-          description="Optional, for a bonus star"
-          placeholder="Start typing a name…"
-          data={artistData}
-          value={artist}
-          onChange={setArtist}
-          searchable
-          clearable
-          limit={8}
-          filter={foldedFilter}
-          nothingFoundMessage="No artist by that name"
-          comboboxProps={comboboxProps}
-          maxDropdownHeight={maxDropdownHeight}
-        />
+        <Paper className={classes.bonus} p="sm" pt={10}>
+          <Badge variant="light" color="yellow" size="sm" leftSection={<IconStarFilled size={10} />} mb={6}>
+            Bonus
+          </Badge>
+          <Select
+            label="Know the exact artist?"
+            placeholder="Start typing a name…"
+            data={artistData}
+            value={artist}
+            onChange={setArtist}
+            searchable
+            clearable
+            limit={8}
+            filter={foldedFilter}
+            nothingFoundMessage="No artist by that name"
+            comboboxProps={comboboxProps}
+            maxDropdownHeight={maxDropdownHeight}
+          />
+        </Paper>
         <Button type="submit" disabled={!movement} fullWidth mt={4}>
           Submit guess
         </Button>
