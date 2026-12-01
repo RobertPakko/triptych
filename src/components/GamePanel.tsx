@@ -42,6 +42,7 @@ export function RoundDots({ results, current, onSelect }: { results: RoundResult
   );
 }
 
+/** Movement is the main guess; the artist is an optional bonus point (an empty string if skipped). */
 export function GuessForm({ onSubmit }: { onSubmit: (artist: string, movement: string) => void }) {
   const artistData = useMemo(() => toData(artists), []);
   const movementData = useMemo(() => toData(movements), []);
@@ -57,24 +58,10 @@ export function GuessForm({ onSubmit }: { onSubmit: (artist: string, movement: s
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        if (artist && movement) onSubmit(artist, movement);
+        if (movement) onSubmit(artist ?? '', movement);
       }}
     >
       <Stack gap="sm">
-        <Select
-          label="Artist"
-          placeholder="Start typing a name…"
-          data={artistData}
-          value={artist}
-          onChange={setArtist}
-          searchable
-          clearable
-          limit={8}
-          filter={foldedFilter}
-          nothingFoundMessage="No artist by that name"
-          comboboxProps={comboboxProps}
-          maxDropdownHeight={maxDropdownHeight}
-        />
         <Select
           label="Movement"
           placeholder="Start typing a movement…"
@@ -89,7 +76,22 @@ export function GuessForm({ onSubmit }: { onSubmit: (artist: string, movement: s
           comboboxProps={comboboxProps}
           maxDropdownHeight={maxDropdownHeight}
         />
-        <Button type="submit" disabled={!artist || !movement} fullWidth mt={4}>
+        <Select
+          label="Know the exact artist?"
+          description="Optional, for a bonus point"
+          placeholder="Start typing a name…"
+          data={artistData}
+          value={artist}
+          onChange={setArtist}
+          searchable
+          clearable
+          limit={8}
+          filter={foldedFilter}
+          nothingFoundMessage="No artist by that name"
+          comboboxProps={comboboxProps}
+          maxDropdownHeight={maxDropdownHeight}
+        />
+        <Button type="submit" disabled={!movement} fullWidth mt={4}>
           Submit guess
         </Button>
       </Stack>
@@ -97,10 +99,20 @@ export function GuessForm({ onSubmit }: { onSubmit: (artist: string, movement: s
   );
 }
 
-function Verdict({ label, correct, answer, guess }: { label: string; correct: boolean; answer: string; guess: string }) {
+interface VerdictProps {
+  label: string;
+  correct: boolean;
+  answer: string;
+  /** The guess's display name; empty if the player skipped it. */
+  guess: string;
+  /** A bonus answer: missing it is shown in gray rather than red. */
+  bonus?: boolean;
+}
+
+function Verdict({ label, correct, answer, guess, bonus }: VerdictProps) {
   return (
     <Group gap="sm" wrap="nowrap" align="flex-start">
-      <ThemeIcon color={correct ? 'teal' : 'red'} radius="xl" size="md" mt={2}>
+      <ThemeIcon color={correct ? 'teal' : bonus ? 'gray' : 'red'} variant={!correct && bonus ? 'light' : 'filled'} radius="xl" size="md" mt={2}>
         {correct ? <IconCheck size={16} /> : <IconX size={16} />}
       </ThemeIcon>
       <Box>
@@ -110,7 +122,7 @@ function Verdict({ label, correct, answer, guess }: { label: string; correct: bo
         <Text fw={600}>{answer}</Text>
         {!correct && (
           <Text fz="sm" c="dimmed">
-            You guessed {guess}
+            {guess ? `You guessed ${guess}` : 'No guess this time'}
           </Text>
         )}
       </Box>
@@ -130,8 +142,14 @@ interface RevealProps {
 export function RoundReveal({ round, result, nextLabel, onNext, backIcon }: RevealProps) {
   return (
     <Stack gap="md">
-      <Verdict label="Artist" correct={result.artistCorrect} answer={round.artist.name} guess={nameOf(artists, result.artistGuess)} />
       <Verdict label="Movement" correct={result.movementCorrect} answer={round.movement.name} guess={nameOf(movements, result.movementGuess)} />
+      <Verdict
+        label={result.artistCorrect ? 'Artist · bonus point!' : 'Artist · bonus'}
+        correct={result.artistCorrect}
+        answer={round.artist.name}
+        guess={result.artistGuess ? nameOf(artists, result.artistGuess) : ''}
+        bonus
+      />
       <Paper className={classes.fact} p="sm">
         <Text fz="sm">{round.fact}</Text>
       </Paper>
@@ -240,11 +258,11 @@ function Histogram({ community, score }: { community: Community; score: number }
  * players got it right (green) and wrong (gray) in the same spot, its percentage beneath.
  * The pie's ring is green or red for the player's own answer, so both views read at once.
  */
-function Mark({ correct, share }: { correct: boolean; share?: number }) {
+function Mark({ correct, share, bonus }: { correct: boolean; share?: number; bonus?: boolean }) {
   if (share === undefined)
     return (
       <div className={classes.markCol}>
-        <ThemeIcon color={correct ? 'teal' : 'red'} radius="xl" size={24} aria-label={correct ? 'Correct' : 'Wrong'}>
+        <ThemeIcon color={correct ? 'teal' : bonus ? 'gray' : 'red'} variant={!correct && bonus ? 'light' : 'filled'} radius="xl" size={24} aria-label={correct ? 'Correct' : 'Wrong'}>
           {correct ? <IconCheck size={15} /> : <IconX size={15} />}
         </ThemeIcon>
       </div>
@@ -252,9 +270,33 @@ function Mark({ correct, share }: { correct: boolean; share?: number }) {
   const percent = Math.round(share * 100);
   return (
     <div className={classes.markCol} aria-label={`${correct ? 'Correct' : 'Wrong'}. ${percent}% of players got this right`}>
-      <span className={classes.pie} data-correct={correct || undefined} style={{ '--share': `${percent}%` } as CSSProperties} />
+      <span className={classes.pie} data-correct={correct || undefined} data-bonus={bonus || undefined} style={{ '--share': `${percent}%` } as CSSProperties} />
       <span className={classes.pieLabel}>{percent}%</span>
     </div>
+  );
+}
+
+/** A title for the final score: something kind at every level, with the top reserved for a perfect game. */
+const RANKS: { min: number; title: string; line: string }[] = [
+  { min: MAX_SCORE, title: 'Art Historian', line: 'A perfect gallery. Every movement and every artist.' },
+  { min: MAX_SCORE - 2, title: 'Art Connoisseur', line: 'A trained eye. The curators would like a word.' },
+  { min: MAX_SCORE - 4, title: 'Gallery Regular', line: 'You clearly know your way around a museum.' },
+  { min: MAX_SCORE - 6, title: 'Museum Wanderer', line: 'Good instincts. A few more visits and you’ll be naming names.' },
+  { min: 1, title: 'Curious Sketcher', line: 'Every expert starts here. Tomorrow’s set is a fresh canvas.' },
+  { min: 0, title: 'Budding Enthusiast', line: 'A tough set! Read the notes on each round and try again tomorrow.' },
+];
+
+function Rank({ score }: { score: number }) {
+  const rank = RANKS.find((r) => score >= r.min)!;
+  return (
+    <Box mt={10}>
+      <Text fw={700} fz="lg" ff="heading">
+        {rank.title}
+      </Text>
+      <Text fz="sm" c="dimmed">
+        {rank.line}
+      </Text>
+    </Box>
   );
 }
 
@@ -278,6 +320,7 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
             /{MAX_SCORE}
           </Text>
         </Title>
+        <Rank score={score} />
         {community && <Standing community={community} score={score} />}
         {loading && <Skeleton height={14} width={160} mx="auto" mt={10} />}
       </Box>
@@ -299,8 +342,8 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
         )}
         <div className={classes.roundHead} aria-hidden>
           <span />
-          <span className={classes.markCol}>Artist</span>
           <span className={classes.markCol}>Movement</span>
+          <span className={classes.markCol}>Artist</span>
           <span className={classes.chevronCol} />
         </div>
         <Stack gap={2}>
@@ -310,7 +353,7 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
               className={classes.roundRow}
               data-shown={i === shown || undefined}
               onClick={() => onReview(i)}
-              aria-label={`Review round ${i + 1}: ${r.artist.name}, ${r.movement.name}`}
+              aria-label={`Review round ${i + 1}: ${r.movement.name}, ${r.artist.name}`}
             >
               <div className={classes.roundGrid}>
                 <div className={classes.roundName}>
@@ -319,15 +362,16 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
                   </Text>
                   <Box miw={0}>
                     <Text fz="sm" lh={1.3}>
-                      {r.artist.name}
+                      {r.movement.name}
                     </Text>
                     <Text fz="xs" c="dimmed" lh={1.3}>
-                      {r.movement.name}
+                      {r.artist.name}
                     </Text>
                   </Box>
                 </div>
-                <Mark correct={!!results[i]?.artistCorrect} share={everyone ? everyone.correct[i * 2] / everyone.players : undefined} />
+                {/* Community counts stay stored as [artist, movement] per round. */}
                 <Mark correct={!!results[i]?.movementCorrect} share={everyone ? everyone.correct[i * 2 + 1] / everyone.players : undefined} />
+                <Mark bonus correct={!!results[i]?.artistCorrect} share={everyone ? everyone.correct[i * 2] / everyone.players : undefined} />
                 <IconChevronRight size={14} className={classes.rowChevron} />
               </div>
             </UnstyledButton>

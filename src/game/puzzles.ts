@@ -49,7 +49,7 @@ export function totalScore(results: RoundResult[]): number {
 
 export function shareText(date: string, results: RoundResult[]): string {
   const sq = (ok: boolean) => (ok ? '🟩' : '🟥');
-  const rows = results.map((r) => `${sq(r.artistCorrect)}${sq(r.movementCorrect)}`).join('\n');
+  const rows = results.map((r) => `${sq(r.movementCorrect)}${r.artistCorrect ? '⭐' : '⬜'}`).join('\n');
   return `Triptych #${puzzleNumber(date)} — ${totalScore(results)}/${MAX_SCORE}\n${rows}\n${location.origin}${location.pathname}`;
 }
 

@@ -35,8 +35,8 @@ export function HomePage() {
         </SimpleGrid>
 
         <Text fz="lg" maw={480}>
-          Guess the <b>artist</b> and the <b>movement</b> for five different sets of artwork, one point each, for up to{' '}
-          {MAX_SCORE} points.
+          Name the <b>movement</b> behind five sets of artwork, with a bonus point each time you know the exact{' '}
+          <b>artist</b>, for up to {MAX_SCORE} points.
         </Text>
 
         {day ? (

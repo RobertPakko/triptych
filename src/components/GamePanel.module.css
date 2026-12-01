@@ -150,6 +150,10 @@
   outline-offset: 2px;
 }
 
+.pie[data-bonus] {
+  outline-color: var(--mantine-color-gray-5);
+}
+
 .pie[data-correct] {
   outline-color: var(--mantine-color-teal-filled);
 }
