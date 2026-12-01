@@ -35,7 +35,7 @@ export function HomePage() {
         </SimpleGrid>
 
         <Text fz="lg" maw={480}>
-          Name the <b>movement</b> behind five sets of artwork. Know the exact <b>artist</b> too? Earn a bonus star.
+          Name the <b>movement</b> behind five sets of artwork.
         </Text>
 
         {day ? (
