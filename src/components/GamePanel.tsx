@@ -12,7 +12,7 @@ import {
   IconX,
 } from '@tabler/icons-react';
 import { Link } from 'react-router';
-import { artists, MAX_SCORE, movements, ROUNDS_PER_DAY, shareText, totalScore } from '../game/puzzles';
+import { artists, bonusScore, MAX_SCORE, movements, movementScore, ROUNDS_PER_DAY, shareText, totalScore } from '../game/puzzles';
 import { type Community, communityEnabled, loadCommunity, standing } from '../game/community';
 import { ChoiceLabCard } from './ChoiceLabCard';
 import { foldedFilter } from '../game/search';
@@ -78,7 +78,7 @@ export function GuessForm({ onSubmit }: { onSubmit: (artist: string, movement: s
         />
         <Select
           label="Know the exact artist?"
-          description="Optional, for a bonus point"
+          description="Optional, for a bonus star"
           placeholder="Start typing a name…"
           data={artistData}
           value={artist}
@@ -144,7 +144,7 @@ export function RoundReveal({ round, result, nextLabel, onNext, backIcon }: Reve
     <Stack gap="md">
       <Verdict label="Movement" correct={result.movementCorrect} answer={round.movement.name} guess={nameOf(movements, result.movementGuess)} />
       <Verdict
-        label={result.artistCorrect ? 'Artist · bonus point!' : 'Artist · bonus'}
+        label={result.artistCorrect ? 'Artist · bonus star!' : 'Artist · bonus'}
         correct={result.artistCorrect}
         answer={round.artist.name}
         guess={result.artistGuess ? nameOf(artists, result.artistGuess) : ''}
@@ -233,7 +233,7 @@ function Histogram({ community, score }: { community: Community; score: number }
     <Box>
       <div className={classes.histogram} style={columns} role="img" aria-label={`Scores of all ${plural(community.players, 'player')}`}>
         {community.distribution.map((n, s) => (
-          <div key={s} className={classes.histCol} title={`${s}/${MAX_SCORE}: ${plural(n, 'player')}`}>
+          <div key={s} className={classes.histCol} title={`${plural(s, 'point')}: ${plural(n, 'player')}`}>
             <div
               className={classes.histBar}
               data-mine={s === score || undefined}
@@ -276,27 +276,24 @@ function Mark({ correct, share, bonus }: { correct: boolean; share?: number; bon
   );
 }
 
-/** A title for the final score: something kind at every level, with the top reserved for a perfect game. */
-const RANKS: { min: number; title: string; line: string }[] = [
-  { min: MAX_SCORE, title: 'Art Historian', line: 'A perfect gallery. Every movement and every artist.' },
-  { min: MAX_SCORE - 2, title: 'Art Connoisseur', line: 'A trained eye. The curators would like a word.' },
-  { min: MAX_SCORE - 4, title: 'Gallery Regular', line: 'You clearly know your way around a museum.' },
-  { min: MAX_SCORE - 6, title: 'Museum Wanderer', line: 'Good instincts. A few more visits and you’ll be naming names.' },
-  { min: 1, title: 'Curious Sketcher', line: 'Every expert starts here. Tomorrow’s set is a fresh canvas.' },
-  { min: 0, title: 'Budding Enthusiast', line: 'A tough set! Read the notes on each round and try again tomorrow.' },
+/**
+ * A title for the game, by total points (movements plus bonus artists, 0 to MAX_SCORE).
+ * The middle bands are wide so most games earn a warm title; the top needs a perfect game.
+ */
+const RANKS: { min: number; title: string }[] = [
+  { min: MAX_SCORE, title: 'Art Historian' },
+  { min: 7, title: 'Art Connoisseur' },
+  { min: 3, title: 'Gallery Regular' },
+  { min: 1, title: 'Museum Wanderer' },
+  { min: 0, title: 'Budding Enthusiast' },
 ];
 
 function Rank({ score }: { score: number }) {
   const rank = RANKS.find((r) => score >= r.min)!;
   return (
-    <Box mt={10}>
-      <Text fw={700} fz="lg" ff="heading">
-        {rank.title}
-      </Text>
-      <Text fz="sm" c="dimmed">
-        {rank.line}
-      </Text>
-    </Box>
+    <Text fw={700} fz="lg" ff="heading" mt={10}>
+      {rank.title}
+    </Text>
   );
 }
 
@@ -315,10 +312,15 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
     <Stack gap="md">
       <Box ta="center">
         <Title order={2} fz={56} lh={0.9} mt={-14}>
-          {score}
+          {movementScore(results)}
           <Text span fz={28} c="dimmed">
-            /{MAX_SCORE}
+            /{ROUNDS_PER_DAY}
           </Text>
+          {bonusScore(results) > 0 && (
+            <Text span fz={30} c="yellow.6" ml={10} aria-label={`plus ${plural(bonusScore(results), 'bonus star')}`}>
+              {'★'.repeat(bonusScore(results))}
+            </Text>
+          )}
         </Title>
         <Rank score={score} />
         {community && <Standing community={community} score={score} />}

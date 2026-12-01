@@ -3,7 +3,7 @@ import { IconPlayerPlay } from '@tabler/icons-react';
 import { Link } from 'react-router';
 import { SiteNav } from '../components/PageShell';
 import { usePageTitle } from '../usePageTitle';
-import { getDay, MAX_SCORE, puzzleNumber, todayKey, totalScore } from '../game/puzzles';
+import { getDay, puzzleNumber, scoreLabel, todayKey } from '../game/puzzles';
 import { loadProgress } from '../game/storage';
 import classes from './HomePage.module.css';
 
@@ -35,8 +35,7 @@ export function HomePage() {
         </SimpleGrid>
 
         <Text fz="lg" maw={480}>
-          Name the <b>movement</b> behind five sets of artwork, with a bonus point each time you know the exact{' '}
-          <b>artist</b>, for up to {MAX_SCORE} points.
+          Name the <b>movement</b> behind five sets of artwork. Know the exact <b>artist</b> too? Earn a bonus star.
         </Text>
 
         {day ? (
@@ -46,7 +45,7 @@ export function HomePage() {
             </Button>
             <Text fz="sm" c="dimmed">
               Triptych #{puzzleNumber(today)}
-              {done && ` · You scored ${totalScore(progress.results)}/${MAX_SCORE}`}
+              {done && ` · You scored ${scoreLabel(progress.results)}`}
             </Text>
           </Stack>
         ) : (

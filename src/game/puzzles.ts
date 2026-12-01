@@ -47,10 +47,22 @@ export function totalScore(results: RoundResult[]): number {
   return results.reduce((s, r) => s + Number(r.artistCorrect) + Number(r.movementCorrect), 0);
 }
 
+/** Movements right: the headline score, out of ROUNDS_PER_DAY. */
+export const movementScore = (results: RoundResult[]) => results.filter((r) => r.movementCorrect).length;
+
+/** Artists right: bonus stars on top of the headline score. */
+export const bonusScore = (results: RoundResult[]) => results.filter((r) => r.artistCorrect).length;
+
+/** "4/5 ★★": movements out of five, then a star per bonus artist. */
+export function scoreLabel(results: RoundResult[]): string {
+  const stars = '★'.repeat(bonusScore(results));
+  return `${movementScore(results)}/${ROUNDS_PER_DAY}${stars ? ` ${stars}` : ''}`;
+}
+
 export function shareText(date: string, results: RoundResult[]): string {
   const sq = (ok: boolean) => (ok ? '🟩' : '🟥');
   const rows = results.map((r) => `${sq(r.movementCorrect)}${r.artistCorrect ? '⭐' : '⬜'}`).join('\n');
-  return `Triptych #${puzzleNumber(date)} — ${totalScore(results)}/${MAX_SCORE}\n${rows}\n${location.origin}${location.pathname}`;
+  return `Triptych #${puzzleNumber(date)}: ${scoreLabel(results)}\n${rows}\n${location.origin}${location.pathname}`;
 }
 
 /** Commons thumbnail URL at a given width. */

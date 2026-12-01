@@ -3,7 +3,7 @@ import { Badge, Group, Stack, Text, UnstyledButton } from '@mantine/core';
 import { IconChevronRight } from '@tabler/icons-react';
 import { Link } from 'react-router';
 import { PageShell } from '../components/PageShell';
-import { availableDays, MAX_SCORE, puzzleNumber, todayKey, totalScore } from '../game/puzzles';
+import { availableDays, MAX_SCORE, puzzleNumber, scoreLabel, todayKey, totalScore } from '../game/puzzles';
 import { allProgress } from '../game/storage';
 import type { GameProgress } from '../game/types';
 import classes from './ArchivePage.module.css';
@@ -17,7 +17,7 @@ function Status({ progress, rounds }: { progress?: GameProgress; rounds: number 
     const score = totalScore(progress!.results);
     return (
       <Badge variant="light" color={score === MAX_SCORE ? 'teal' : 'gray'} size="lg" radius="sm">
-        {score}/{MAX_SCORE}
+        {scoreLabel(progress!.results)}
       </Badge>
     );
   }
