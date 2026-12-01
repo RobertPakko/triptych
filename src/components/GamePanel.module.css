@@ -28,7 +28,7 @@
 /* The optional artist guess, set apart so it reads as extra credit. */
 .bonus {
   background: var(--mantine-color-yellow-0);
-  border: 1px dashed var(--mantine-color-yellow-5);
+  border: 1px solid var(--mantine-color-yellow-5);
 }
 
 .fact {
