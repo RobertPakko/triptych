@@ -5,6 +5,7 @@ import {
   IconArchive,
   IconArrowLeft,
   IconArrowRight,
+  IconBuildingBank,
   IconBulb,
   IconCheck,
   IconChevronDown,
@@ -124,6 +125,19 @@ export function GuessForm({ onSubmit }: { onSubmit: (artist: string, movement: s
           maxDropdownHeight={maxDropdownHeight}
         />
         <ExpandableCard
+          className={classes.hint}
+          title="Want some help?"
+          badge={
+            <Badge variant="light" color="blue" size="sm" leftSection={<IconBulb size={10} />}>
+              Hint
+            </Badge>
+          }
+        >
+          <Button component={Link} to="/learn" variant="default" fullWidth leftSection={<IconBuildingBank size={18} />}>
+            Explore movements in the salon
+          </Button>
+        </ExpandableCard>
+        <ExpandableCard
           className={classes.bonus}
           title="Know the exact artist?"
           badge={
@@ -142,17 +156,6 @@ export function GuessForm({ onSubmit }: { onSubmit: (artist: string, movement: s
             comboboxProps={comboboxProps}
             maxDropdownHeight={maxDropdownHeight}
           />
-        </ExpandableCard>
-        <ExpandableCard
-          className={classes.hint}
-          title="Want some help?"
-          badge={
-            <Badge variant="light" color="blue" size="sm" leftSection={<IconBulb size={10} />}>
-              Hint
-            </Badge>
-          }
-        >
-          <Text fz="sm">Explore movements in the salon</Text>
         </ExpandableCard>
         <Button type="submit" disabled={!movement} fullWidth mt={4}>
           Submit guess
