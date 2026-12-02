@@ -1,4 +1,5 @@
 import { type TouchEvent, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import { ActionIcon, Anchor, Button, CloseButton, Text, Title, UnstyledButton } from '@mantine/core';
 import { IconArrowsLeftRight, IconArrowsMaximize, IconChevronLeft, IconChevronRight, IconExternalLink } from '@tabler/icons-react';
 import { type LearnMovement, wikipediaUrl } from '../game/learn';
@@ -41,8 +42,13 @@ export function MovementViewer({ movement, lead, eyebrow, compare, onCompare, on
     ...movement.works.filter((w) => !leadIds.has(w.id)).map((work) => ({ work, artist: work.artist, aspect: work.width / work.height })),
   ];
   const [index, setIndex] = useState(0);
-  // The current painting full screen, to pinch and zoom: landscape works are small on phones.
-  const [full, setFull] = useState(false);
+  // A painting full screen, to pinch and zoom: landscape works are small on phones. It lives in
+  // history state on top of whatever page this is, as the round viewer does, so Back just closes it.
+  const location = useLocation();
+  const navigate = useNavigate();
+  const fullId = (location.state as { fullWork?: string } | null)?.fullWork;
+  const full = fullId ? slides.find((s) => s.work.id === fullId) : undefined;
+  const openFull = () => navigate(location.pathname, { state: { ...(location.state ?? {}), fullWork: slide.work.id } });
   const slide = slides[index];
   const go = (step: number) => setIndex((i) => (i + step + slides.length) % slides.length);
   const origin = morphOrigin(slide.work.id);
@@ -73,9 +79,9 @@ export function MovementViewer({ movement, lead, eyebrow, compare, onCompare, on
             alt={`${slide.work.title} by ${slide.artist}`}
             morph
             className={classes.painting}
-            onClick={() => setFull(true)}
+            onClick={openFull}
           />
-          <ActionIcon className={classes.expand} variant="filled" color="dark" radius="xl" size="lg" onClick={() => setFull(true)} aria-label="View full screen">
+          <ActionIcon className={classes.expand} variant="filled" color="dark" radius="xl" size="lg" onClick={openFull} aria-label="View full screen">
             <IconArrowsMaximize size={18} />
           </ActionIcon>
           {slides.length > 1 && (
@@ -165,12 +171,12 @@ export function MovementViewer({ movement, lead, eyebrow, compare, onCompare, on
       </aside>
       {full && (
         <ArtworkViewer
-          work={slide.work}
+          work={full.work}
           revealed
           morph={false}
-          low={thumb(slide.work.image, 1280)}
-          aspect={aspect}
-          onClose={() => setFull(false)}
+          low={thumb(full.work.image, 1280)}
+          aspect={full.aspect}
+          onClose={() => navigate(-1)}
         />
       )}
     </Lightbox>
