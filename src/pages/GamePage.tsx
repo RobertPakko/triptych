@@ -2,12 +2,15 @@ import { useEffect, useState } from 'react';
 import { Anchor, Button, Center, Group, Stack, Text, Title } from '@mantine/core';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { ArtworkViewer } from '../components/ArtworkViewer';
+import { MovementViewer } from '../components/MovementViewer';
 import { WorkGallery } from '../components/WorkGallery';
 import { GuessForm, RoundDots, RoundReveal, Summary } from '../components/GamePanel';
 import { getDay, puzzleNumber, scoreRound, thumb, todayKey } from '../game/puzzles';
 import { loadProgress, saveProgress } from '../game/storage';
 import { communityEnabled, loadCommunity } from '../game/community';
-import type { GameProgress } from '../game/types';
+import { learnById } from '../game/learn';
+import type { GameProgress, Work } from '../game/types';
+import { morphClose, morphOpen, morphOrigin } from '../morph';
 import { usePageTitle } from '../usePageTitle';
 import classes from './GamePage.module.css';
 
@@ -20,6 +23,24 @@ interface NavState {
   review?: number;
   /** Id of the work open in the full-screen viewer. */
   view?: string;
+  /** Id of the movement open in the "How can you tell?" explainer. */
+  learn?: string;
+}
+
+/** The tile showing a work, preferring one the player can see (phones show one at a time). */
+function tileImage(works: Work[]): { img: HTMLImageElement | null; work: Work } {
+  const tiles = works.map((work) => ({ work, img: document.querySelector<HTMLImageElement>(`img[data-work="${work.id}"]`) }));
+  const onScreen = tiles.find(({ img }) => {
+    const r = img?.getBoundingClientRect();
+    return r && r.width > 0 && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight;
+  });
+  return onScreen ?? tiles[0];
+}
+
+/** The round's works with the one the explainer zoomed from first, so it opens on that painting. */
+function leadWorks(works: Work[]): Work[] {
+  const first = works.find((w) => morphOrigin(w.id));
+  return first ? [first, ...works.filter((w) => w !== first)] : works;
 }
 
 export function GamePage() {
@@ -73,6 +94,12 @@ export function GamePage() {
   const round = day.rounds[index];
   const revealed = revealing !== null || finished;
   const viewing = (nav.view && day.rounds.flatMap((r) => r.works).find((w) => w.id === nav.view)) || null;
+  const result = results[index];
+  // The explainer shows the answer's movement, or the player's guess when comparing the two.
+  const answerLearn = learnById(round.movement.id);
+  const guessLearn = result && !result.movementCorrect ? learnById(result.movementGuess) : undefined;
+  const learning = revealed && nav.learn ? learnById(nav.learn) : undefined;
+  const learningGuess = !!learning && learning.id !== answerLearn?.id;
 
   const submit = (artist: string, movement: string) => {
     const nextResults = [...results, scoreRound(round, artist, movement)];
@@ -88,6 +115,19 @@ export function GamePage() {
     // Warm the cache for the next round's images while the player reads the fact.
     day.rounds[index + 1]?.works.forEach((w) => (new Image().src = thumb(w.image, 1280)));
   };
+
+  const expand = (w: Work) => {
+    const img = document.querySelector<HTMLImageElement>(`img[data-work="${w.id}"]`);
+    morphOpen(img, w.id, () => navigate(location.pathname, { state: { ...nav, view: w.id } satisfies NavState }));
+  };
+
+  // Zoom from the painting on screen into the movement's explainer, starting with this round's works.
+  const explain = () => {
+    if (!answerLearn) return;
+    const { img, work } = tileImage(round.works);
+    morphOpen(img, work.id, () => navigate(location.pathname, { state: { ...nav, learn: answerLearn.id } satisfies NavState }));
+  };
+  const explainProps = answerLearn ? { onExplain: explain } : {};
 
   const review = (i: number) => {
     // From the score screen this pushes an entry, so Back returns to the scores. Hopping between
@@ -135,6 +175,7 @@ export function GamePage() {
                     nextLabel="Back to your score"
                     backIcon
                     onNext={() => navigate(-1)}
+                    {...explainProps}
                   />
                 ) : revealing !== null ? (
                   <RoundReveal
@@ -142,6 +183,7 @@ export function GamePage() {
                     result={results[revealing]}
                     nextLabel={revealing === lastRound ? 'See your score' : 'Next round'}
                     onNext={() => setRevealing(null)}
+                    {...explainProps}
                   />
                 ) : (
                   <GuessForm key={index} onSubmit={submit} />
@@ -154,13 +196,28 @@ export function GamePage() {
           <WorkGallery
             key={index}
             works={round.works}
-            onExpand={(w) => navigate(location.pathname, { state: { ...nav, view: w.id } satisfies NavState })}
+            onExpand={expand}
             tileClassNames={[classes.a, classes.b, classes.c]}
           />
         </main>
       )}
 
-      <ArtworkViewer work={viewing} revealed={revealed} onClose={() => navigate(-1)} />
+      <ArtworkViewer work={viewing} revealed={revealed} onClose={() => morphClose(() => navigate(-1))} />
+      {learning && (
+        <MovementViewer
+          key={learning.id}
+          movement={learning}
+          eyebrow={learningGuess ? 'Your guess' : 'How can you tell?'}
+          lead={learningGuess ? undefined : { tag: 'This round', artist: round.artist.name, works: leadWorks(round.works) }}
+          compare={
+            learningGuess
+              ? answerLearn && { movement: answerLearn, label: `Back to ${answerLearn.name}, the answer` }
+              : guessLearn && { movement: guessLearn, label: `You guessed ${guessLearn.name}. See how it compares` }
+          }
+          onCompare={(m) => navigate(location.pathname, { state: { ...nav, learn: m.id } satisfies NavState, replace: true })}
+          onClose={() => morphClose(() => navigate(-1))}
+        />
+      )}
     </div>
   );
 }

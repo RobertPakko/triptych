@@ -23,6 +23,7 @@ export function ArtworkTile({ work, index, onExpand, className }: Props) {
         {!loaded && <Loader color="gray.5" size="sm" className={classes.loader} />}
         <img
           key={src}
+          data-work={work.id}
           src={src}
           alt={work.title}
           className={classes.image}

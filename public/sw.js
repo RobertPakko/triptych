@@ -8,7 +8,7 @@
 
 const SHELL = 'triptych-shell-v1';
 const ART = 'triptych-art-v1';
-const ART_LIMIT = 80;
+const ART_LIMIT = 200; // Room for the Learn wall as well as a few days of games.
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(SHELL).then((c) => c.addAll(['./', './favicon.svg', './manifest.webmanifest'])));

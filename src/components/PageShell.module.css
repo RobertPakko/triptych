@@ -34,8 +34,8 @@
   color: var(--mantine-color-oxblood-8);
 }
 
-/* Icons only on narrow phones, so the wordmark and all three links fit. */
-@media (max-width: 400px) {
+/* Icons only on narrow phones, so the wordmark and all four links fit. */
+@media (max-width: 480px) {
   .header .navLink span {
     position: absolute;
     width: 1px;

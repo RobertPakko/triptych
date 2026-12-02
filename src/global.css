@@ -14,3 +14,14 @@ body {
   background: var(--tt-paper);
   color: var(--tt-ink);
 }
+
+/* The zoom between a painting on the page and a full-screen viewer (see morph.ts). */
+::view-transition-group(artwork) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+}

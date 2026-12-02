@@ -11,19 +11,23 @@ import { GamePage } from './pages/GamePage';
 import { ArchivePage } from './pages/ArchivePage';
 import { StatsPage } from './pages/StatsPage';
 import { AboutPage } from './pages/AboutPage';
+import { LearnPage } from './pages/LearnPage';
 import { registerServiceWorker } from './serviceWorker';
 
-// HashRouter keeps deep links working on any static host without rewrite rules.
+// HashRouter keeps deep links working on any static host without rewrite rules. Navigations
+// render synchronously (no startTransition), so a painting can zoom into a viewer (see morph.ts).
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <MantineProvider theme={theme} defaultColorScheme="light">
-      <HashRouter>
+      <HashRouter useTransitions={false}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/play" element={<GamePage />} />
           <Route path="/play/:date" element={<GamePage />} />
           <Route path="/archive" element={<ArchivePage />} />
           <Route path="/stats" element={<StatsPage />} />
+          <Route path="/learn" element={<LearnPage />} />
+          <Route path="/learn/:slug" element={<LearnPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
