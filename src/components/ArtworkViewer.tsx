@@ -13,13 +13,19 @@ interface Props {
   work: Work | null;
   revealed: boolean;
   onClose: () => void;
+  /** Zoom up from the clicked painting (see morph.ts). Off when opened over another viewer. */
+  morph?: boolean;
+  /** A smaller copy already loaded, shown at once while the large one loads. */
+  low?: string;
+  /** Width over height, if known. */
+  aspect?: number;
 }
 
 /**
  * Full-screen pan/zoom viewer. It opens on the thumbnail the player clicked (zooming up from
  * it, see morph.ts) and sharpens to a large Commons thumbnail, never the possibly huge original.
  */
-export function ArtworkViewer({ work, revealed, onClose }: Props) {
+export function ArtworkViewer({ work, revealed, onClose, morph = true, low, aspect }: Props) {
   // Where the last press started, so a click on the backdrop closes but a pan that ends there doesn't.
   const pressAt = useRef<{ x: number; y: number } | null>(null);
   const imageRef = useRef<HTMLDivElement>(null);
@@ -68,10 +74,10 @@ export function ArtworkViewer({ work, revealed, onClose }: Props) {
               <ArtImage
                 ref={imageRef}
                 src={thumb(work.image, 2560)}
-                low={origin?.src}
-                aspect={origin?.aspect || undefined}
+                low={low ?? origin?.src}
+                aspect={aspect ?? (origin?.aspect || undefined)}
                 alt={work.title}
-                morph
+                morph={morph}
               />
             </TransformComponent>
           </>

@@ -138,9 +138,8 @@ export function GamePage() {
   };
   const explainProps = answerLearn ? { onExplain: explain } : {};
 
-  // The salon opens over the game, so the guess in progress is still there when it closes. It
-  // replaces the explainer (if that's where it was opened from), so Back returns to it.
-  const openSalon = () => navigate(location.pathname, { state: { review: nav.review, salon: true } satisfies NavState });
+  // The salon opens over the game, so the guess in progress is still there when it closes.
+  const openSalon = () => navigate(location.pathname, { state: { salon: true } satisfies NavState });
   const salonMovement = nav.salon && nav.salonMovement ? learnById(nav.salonMovement) : undefined;
   const salonLearning = salonMovement && withoutUnplayed(salonMovement);
 
@@ -243,7 +242,6 @@ export function GamePage() {
               : guessLearn && { movement: guessLearn, label: `You guessed ${guessLearn.name}. See how it compares` }
           }
           onCompare={(m) => navigate(location.pathname, { state: { ...nav, learn: m.id } satisfies NavState, replace: true })}
-          onExplore={openSalon}
           onClose={() => morphClose(() => navigate(-1))}
         />
       )}

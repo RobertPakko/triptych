@@ -1,11 +1,12 @@
 import { type TouchEvent, useRef, useState } from 'react';
 import { ActionIcon, Anchor, Button, CloseButton, Text, Title, UnstyledButton } from '@mantine/core';
-import { IconArrowsLeftRight, IconBuildingBank, IconChevronLeft, IconChevronRight, IconExternalLink } from '@tabler/icons-react';
+import { IconArrowsLeftRight, IconArrowsMaximize, IconChevronLeft, IconChevronRight, IconExternalLink } from '@tabler/icons-react';
 import { type LearnMovement, wikipediaUrl } from '../game/learn';
 import { thumb } from '../game/puzzles';
 import type { Work } from '../game/types';
 import { morphOrigin } from '../morph';
 import { ArtImage } from './ArtImage';
+import { ArtworkViewer } from './ArtworkViewer';
 import { Lightbox } from './Lightbox';
 import classes from './MovementViewer.module.css';
 
@@ -29,19 +30,19 @@ interface Props {
   /** Another movement to jump to, e.g. the player's wrong guess, with the button's text. */
   compare?: { movement: LearnMovement; label: string };
   onCompare?: (movement: LearnMovement) => void;
-  /** Go to the salon wall to browse the other movements. */
-  onExplore?: () => void;
   onClose: () => void;
 }
 
 /** A movement's description beside its example paintings, which the player can step through. */
-export function MovementViewer({ movement, lead, eyebrow, compare, onCompare, onExplore, onClose }: Props) {
+export function MovementViewer({ movement, lead, eyebrow, compare, onCompare, onClose }: Props) {
   const leadIds = new Set(lead?.works.map((w) => w.id));
   const slides: Slide[] = [
     ...(lead?.works.map((work) => ({ work, artist: lead.artist, tag: lead.tag })) ?? []),
     ...movement.works.filter((w) => !leadIds.has(w.id)).map((work) => ({ work, artist: work.artist, aspect: work.width / work.height })),
   ];
   const [index, setIndex] = useState(0);
+  // The current painting full screen, to pinch and zoom: landscape works are small on phones.
+  const [full, setFull] = useState(false);
   const slide = slides[index];
   const go = (step: number) => setIndex((i) => (i + step + slides.length) % slides.length);
   const origin = morphOrigin(slide.work.id);
@@ -72,7 +73,11 @@ export function MovementViewer({ movement, lead, eyebrow, compare, onCompare, on
             alt={`${slide.work.title} by ${slide.artist}`}
             morph
             className={classes.painting}
+            onClick={() => setFull(true)}
           />
+          <ActionIcon className={classes.expand} variant="filled" color="dark" radius="xl" size="lg" onClick={() => setFull(true)} aria-label="View full screen">
+            <IconArrowsMaximize size={18} />
+          </ActionIcon>
           {slides.length > 1 && (
             <>
               <ActionIcon className={`${classes.arrow} ${classes.prev}`} variant="filled" color="dark" radius="xl" size="xl" onClick={() => go(-1)} aria-label="Previous painting">
@@ -154,15 +159,20 @@ export function MovementViewer({ movement, lead, eyebrow, compare, onCompare, on
             {compare.label}
           </Button>
         )}
-        {onExplore && (
-          <Button variant="default" mt={compare ? 'xs' : 'lg'} fullWidth leftSection={<IconBuildingBank size={18} />} onClick={onExplore}>
-            Explore more movements in the salon
-          </Button>
-        )}
         <Anchor href={wikipediaUrl(movement.id)} target="_blank" rel="noreferrer" fz="sm" mt="lg" className={classes.wiki}>
           Read more on Wikipedia <IconExternalLink size={14} />
         </Anchor>
       </aside>
+      {full && (
+        <ArtworkViewer
+          work={slide.work}
+          revealed
+          morph={false}
+          low={thumb(slide.work.image, 1280)}
+          aspect={aspect}
+          onClose={() => setFull(false)}
+        />
+      )}
     </Lightbox>
   );
 }

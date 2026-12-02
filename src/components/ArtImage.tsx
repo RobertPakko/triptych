@@ -15,13 +15,14 @@ interface Props {
   morph?: boolean;
   className?: string;
   ref?: Ref<HTMLDivElement>;
+  onClick?: () => void;
 }
 
 /**
  * A painting fitted inside its parent, which must be a size container (`container-type: size`).
  * Never cropped: the box takes the painting's aspect ratio and the largest size that fits.
  */
-export function ArtImage({ src, low, aspect, alt, morph, className, ref }: Props) {
+export function ArtImage({ src, low, aspect, alt, morph, className, ref, onClick }: Props) {
   const [loaded, setLoaded] = useState<string | null>(null);
   const [lowLoaded, setLowLoaded] = useState(false);
   const ready = loaded === src;
@@ -33,7 +34,7 @@ export function ArtImage({ src, low, aspect, alt, morph, className, ref }: Props
   } as CSSProperties;
 
   return (
-    <div ref={ref} className={`${classes.box} ${className ?? ''}`} data-sized={!!aspect || undefined} data-morph-target={morph || undefined} style={style}>
+    <div ref={ref} className={`${classes.box} ${className ?? ''}`} data-sized={!!aspect || undefined} data-morph-target={morph || undefined} style={style} onClick={onClick}>
       {base && (
         <img src={base} alt="" aria-hidden className={classes.img} onLoad={() => setLowLoaded(true)} draggable={false} />
       )}

@@ -54,6 +54,20 @@
 
 .painting {
   box-shadow: 0 18px 50px rgb(0 0 0 / 0.6);
+  cursor: zoom-in;
+}
+
+/* Opens the painting full screen. Bottom right, clear of the close button and the arrows. */
+.expand {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  opacity: 0.8;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.4);
+}
+
+.expand:hover {
+  opacity: 1;
 }
 
 .arrow {
