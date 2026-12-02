@@ -41,7 +41,7 @@ export function LearnPage() {
         movements={movements}
         onOpen={(m, img) => morphOpen(img, m.works[0].id, () => navigate(`/learn/${m.slug}`, { state: { fromWall: true } satisfies NavState }))}
       />
-      {open && <MovementViewer key={open.id} movement={open} onClose={close} onExplore={close} />}
+      {open && <MovementViewer key={open.id} movement={open} onClose={close} />}
     </div>
   );
 }
