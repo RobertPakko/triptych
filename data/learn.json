@@ -1,5 +1,5 @@
 {
-  "$comment": "Hand-written Learn page content, one entry per movement, in rough chronological order (the order of the salon wall). works: 4-6 iconic examples, the first hangs on the wall. Each is a Wikidata QID from candidates.json, or {file, title, artist, year} for a Commons file outside it; add {id, year} to fix a bad year. Run `npm run data:sizes` after adding works, then `npm run data:build`. Same writing rules as fun facts: no em-dashes or en-dashes.",
+  "$comment": "Hand-written Learn page content, one entry per movement, in rough chronological order (the order of the salon wall). mistakes: the movements it is most often confused with (vs) and how to tell them apart. works: 4-6 iconic examples, the first hangs on the wall. Each is a Wikidata QID from candidates.json, or {file, title, artist, year} for a Commons file outside it; add {id, year} to fix a bad year. Run `npm run data:sizes` after adding works, then `npm run data:build`. Same writing rules as fun facts: no em-dashes or en-dashes.",
   "movements": [
     {
       "movement": "Q979160",
@@ -11,7 +11,10 @@
         "Faces that show real grief or tenderness, unlike stiff icons",
         "Tempera on wood or fresco, with flat, matte colour"
       ],
-      "contrast": "Compared with the Early Renaissance, space is still shallow and perspective is guessed rather than measured. Compared with Byzantine icons, the bodies have real volume under their robes.",
+      "mistakes": [
+        { "vs": "Early Renaissance", "text": "Space here is still shallow and perspective is guessed rather than measured, often with gold backgrounds." },
+        { "vs": "Byzantine icons", "text": "Proto-Renaissance bodies have real weight and volume under their robes, and faces show emotion." }
+      ],
       "works": ["Q2016193", "Q23904", "Q3907498", "Q3276171", { "id": "Q3044873", "title": "Lamentation (The Mourning of Christ)", "year": 1305 }]
     },
     {
@@ -24,7 +27,10 @@
         "Slender, slightly stiff figures with solemn faces",
         "Holy scenes in 15th-century Flemish interiors, with tiny landscapes through the windows"
       ],
-      "contrast": "Italian painting of the same years uses measured perspective and idealised bodies, while Netherlandish painters build realism detail by detail. The later Northern Renaissance (Bruegel, Holbein) is looser and often secular.",
+      "mistakes": [
+        { "vs": "Italian Renaissance", "text": "Italians use measured perspective and idealised bodies; Netherlandish painters build realism detail by detail." },
+        { "vs": "Northern Renaissance", "text": "The later Northern painters (Bruegel, Holbein) are looser and often paint secular, everyday subjects." }
+      ],
       "works": ["Q220859", "Q1516449", "Q568847", "Q2439462", "Q321303"]
     },
     {
@@ -37,7 +43,10 @@
         "Graceful but slightly wooden figures, often arranged in a row",
         "Classical arches and columns, and mythology alongside religious subjects"
       ],
-      "contrast": "High Renaissance painting softens these crisp outlines with smoky shading and makes figures more monumental and unified. Proto-Renaissance work still has gold backgrounds and no measured perspective.",
+      "mistakes": [
+        { "vs": "High Renaissance", "text": "Forms melt softly into smoky shadow and figures are more monumental. Crisp outlines point to the Early Renaissance." },
+        { "vs": "Proto-Renaissance", "text": "Gold backgrounds and no measured perspective mean an earlier date." }
+      ],
       "works": ["Q151047", "Q549847", "Q546297", "Q1212920", "Q2632688", "Q2376881"]
     },
     {
@@ -50,7 +59,10 @@
         "Landscapes or architecture in perspective behind the figures",
         "Madonnas, saints and portraits of wealthy patrons"
       ],
-      "contrast": "This label covers both the Early and High Renaissance. Crisp outlines and slightly stiff figures suggest Early; forms that melt softly into shadow suggest High. Northern painters of the same era favour minute surface detail over idealised anatomy.",
+      "mistakes": [
+        { "vs": "Early vs High Renaissance", "text": "This label covers both. Crisp outlines and slightly stiff figures suggest Early; forms melting softly into shadow suggest High." },
+        { "vs": "Northern Renaissance", "text": "Painters north of the Alps favour minute surface detail over idealised anatomy." }
+      ],
       "works": ["Q12418", "Q1217213", "Q23915", "Q3224308", "Q2378567"]
     },
     {
@@ -63,7 +75,10 @@
         "Calm, perfected faces and sculptural, muscular bodies",
         "Hazy blue landscapes fading into the distance"
       ],
-      "contrast": "Early Renaissance figures have harder outlines and less unity. Mannerism, which followed, stretches the same ingredients into elongated, twisting and deliberately unsettling forms.",
+      "mistakes": [
+        { "vs": "Early Renaissance", "text": "Figures have harder outlines and the composition feels less unified." },
+        { "vs": "Mannerism", "text": "The same ingredients stretched into elongated, twisting, deliberately unsettling forms." }
+      ],
       "works": ["Q328079", "Q474338", "Q1473546", "Q2344505", "Q2030685", "Q563727"]
     },
     {
@@ -76,7 +91,10 @@
         "Intense portraits and self-portraits with inscriptions or monograms",
         "Crowded landscapes of jagged rocks and German towns"
       ],
-      "contrast": "Italian Renaissance figures are fuller and softer. Early Netherlandish painting has similar detail but calmer, stiller figures; German work is more linear and restless.",
+      "mistakes": [
+        { "vs": "Italian Renaissance", "text": "Italian figures are fuller and softer, with less emphasis on line." },
+        { "vs": "Early Netherlandish painting", "text": "Similar detail, but calmer, stiller figures; German work is more linear and restless." }
+      ],
       "works": ["Q2546309", "Q2628761", "Q664038", "Q2805058", "Q3235872"]
     },
     {
@@ -89,7 +107,10 @@
         "Lush pastoral landscapes and sensual reclining nudes",
         "Grand feasts and crowded architecture under Venetian skies"
       ],
-      "contrast": "Florentine and Roman painters prized drawing and clear contour (disegno); the Venetians prized colour and atmosphere (colorito). Look for loose, warm handling rather than sculptural line.",
+      "mistakes": [
+        { "vs": "Florentine High Renaissance", "text": "Florence and Rome prized drawing and clear contour; Venice prized colour and atmosphere. Look for loose, warm handling rather than sculptural line." },
+        { "vs": "Mannerism", "text": "Late Venetians like Tintoretto share its drama, but keep the rich colour and painterly brushwork." }
+      ],
       "works": ["Q727875", "Q930137", "Q1206860", "Q185255", "Q2472983", "Q2269343"]
     },
     {
@@ -102,7 +123,10 @@
         "Crowded or illogical space with no clear focal point",
         "Cool, artificial colours such as pinks, lime greens and icy blues"
       ],
-      "contrast": "High Renaissance art aims for calm balance and Mannerism unsettles it. The Baroque, which came next, keeps the drama but returns to believable bodies and uses strong light to guide the eye.",
+      "mistakes": [
+        { "vs": "High Renaissance", "text": "It aims for calm balance; Mannerism unsettles it on purpose." },
+        { "vs": "Baroque", "text": "The Baroque keeps the drama but returns to believable bodies and uses strong light to guide the eye." }
+      ],
       "works": ["Q867403", "Q1430990", "Q94802", "Q1220013", "Q1328065", "Q699319"]
     },
     {
@@ -115,7 +139,10 @@
         "Crisp detail in clear, cool daylight",
         "Unflinching realism in portraits and religious scenes"
       ],
-      "contrast": "Early Netherlandish painting a century earlier is mostly devotional and set in small rooms. Italian Renaissance painting idealises, while Northern painters observe ordinary, sometimes ugly, life.",
+      "mistakes": [
+        { "vs": "Early Netherlandish painting", "text": "A century earlier, mostly devotional and set in small, still rooms." },
+        { "vs": "Italian Renaissance", "text": "Italians idealise, while Northern painters observe ordinary, sometimes ugly, life." }
+      ],
       "works": ["Q500985", "Q533619", "Q603751", "Q776175", "Q4310527", "Q15293656"]
     },
     {
@@ -128,7 +155,10 @@
         "The dramatic peak of a story: martyrdom, struggle, revelation",
         "Deep, rich colour and fleshy, energetic bodies"
       ],
-      "contrast": "Renaissance scenes are balanced and calm; Baroque ones are caught mid-action. Rococo, which followed, keeps the curves but swaps drama for pastel playfulness.",
+      "mistakes": [
+        { "vs": "Renaissance", "text": "Renaissance scenes are balanced and calm; Baroque ones are caught mid-action." },
+        { "vs": "Rococo", "text": "Keeps the curves but swaps drama and dark shadows for pastel playfulness." }
+      ],
       "works": ["Q208758", "Q318947", "Q2470123", "Q2653851", "Q644936", "Q7617092"]
     },
     {
@@ -141,7 +171,10 @@
         "Still lifes of food, silver and glass with moral undertones",
         "Brown and golden tones, low horizons and big skies"
       ],
-      "contrast": "It overlaps with the Baroque in date and shares its dramatic light, but the subjects are secular and modest in scale. Flemish, Spanish and Italian Baroque paintings are grander, more religious and more theatrical.",
+      "mistakes": [
+        { "vs": "Baroque", "text": "Same era and the same dramatic light, but Dutch subjects are secular and modest in scale. Flemish, Spanish and Italian Baroque is grander, more religious and more theatrical." },
+        { "vs": "Early Netherlandish painting", "text": "Shares the love of detail, but is two centuries earlier and almost always religious." }
+      ],
       "works": ["Q185372", "Q219831", "Q167605", "Q523974", "Q764831", "Q17319913"]
     },
     {
@@ -154,7 +187,10 @@
         "Elegant couples courting in gardens",
         "Playful, frivolous, often mildly erotic subjects"
       ],
-      "contrast": "Baroque art is darker and weightier, with religious or heroic themes. Neoclassicism rejected the Rococo as frivolous and replaced it with stern, sharp-edged moral scenes.",
+      "mistakes": [
+        { "vs": "Baroque", "text": "Darker and weightier, with religious or heroic themes." },
+        { "vs": "Neoclassicism", "text": "Rejected the Rococo as frivolous: stern, sharp-edged moral scenes instead of flirtation." }
+      ],
       "works": ["Q2629559", "Q2629423", "Q3556817", "Q3387944", "Q766011", "Q12841555"]
     },
     {
@@ -167,7 +203,11 @@
         "Shallow, stage-like space with columns and plain backgrounds",
         "Stories of sacrifice, duty and patriotism from antiquity"
       ],
-      "contrast": "Rococo is soft, pastel and playful; Neoclassicism is hard-edged and serious. Its rival, Romanticism, favours emotion, wild nature and loose, expressive paint.",
+      "mistakes": [
+        { "vs": "Rococo", "text": "Soft, pastel and playful, where Neoclassicism is hard-edged and serious." },
+        { "vs": "Romanticism", "text": "Its rival favours emotion, wild nature and loose, expressive paint." },
+        { "vs": "Academic art", "text": "Later academic painting keeps the polish but is softer, more sensual and less moralising." }
+      ],
       "works": ["Q476458", "Q1752990", "Q636537", "Q2619037", "Q1282840", "Q5818528"]
     },
     {
@@ -180,7 +220,10 @@
         "Lone figures dwarfed by nature, or heroic and violent struggle",
         "Exotic, nationalist or nightmarish subjects"
       ],
-      "contrast": "Neoclassical paintings are calm, smooth and linear, while Romantic ones are stormy and painterly. Realism later rejected Romantic drama for ordinary, unidealised life.",
+      "mistakes": [
+        { "vs": "Neoclassicism", "text": "Calm, smooth and linear, where Romantic painting is stormy and painterly." },
+        { "vs": "Realism", "text": "Rejected Romantic drama for ordinary, unidealised life." }
+      ],
       "works": ["Q29530", "Q1091086", "Q194137", "Q257580", "Q2366825", "Q1133821"]
     },
     {
@@ -193,7 +236,10 @@
         "Tiny human figures, if any",
         "Highly detailed foreground foliage and a crisp finish"
       ],
-      "contrast": "European Romantic landscapes are moodier and more personal; Hudson River paintings are wider, brighter and more topographical. Tonalism later replaced the crisp detail with hazy, muted atmosphere.",
+      "mistakes": [
+        { "vs": "Romanticism", "text": "European Romantic landscapes are moodier and more personal; Hudson River paintings are wider, brighter and more topographical." },
+        { "vs": "Tonalism", "text": "Replaces the crisp detail with hazy, muted atmosphere." }
+      ],
       "works": ["Q3172259", "Q575573", "Q7761325", "Q56879420", "Q19900509"]
     },
     {
@@ -206,7 +252,10 @@
         "Strong desert light and saturated colour",
         "Polished, near-photographic finish (many were academic painters)"
       ],
-      "contrast": "Orientalism is a choice of subject more than a style, usually painted with academic polish. If the setting is ancient Rome or Greece rather than the Islamic world, think Academic art.",
+      "mistakes": [
+        { "vs": "Academic art", "text": "Orientalism is a choice of subject more than a style, usually painted with academic polish. If the setting is ancient Rome or Greece rather than the Islamic world, think Academic art." },
+        { "vs": "Romanticism", "text": "Delacroix's North African scenes are looser and more vivid than the glassy finish of later Orientalists." }
+      ],
       "works": ["Q18393790", "Q11938897", "Q19861886", "Q2909909", "Q2980775"]
     },
     {
@@ -219,7 +268,10 @@
         "Unidealised bodies and faces",
         "Thick paint, sometimes laid on with a palette knife"
       ],
-      "contrast": "Academic art has the same skill but idealises gods and heroes. Impressionism, which grew out of Realism, lightens the palette and breaks up the brushwork to catch fleeting light.",
+      "mistakes": [
+        { "vs": "Academic art", "text": "Same skill, but academic painters idealise gods and heroes instead of ordinary people." },
+        { "vs": "Impressionism", "text": "Grew out of Realism, then lightened the palette and broke up the brushwork to catch fleeting light." }
+      ],
       "works": ["Q2914912", { "id": "Q540488", "year": 1849 }, { "id": "Q1167178", "year": 1855 }, "Q3642171", "Q737062", "Q1213936"]
     },
     {
@@ -232,7 +284,10 @@
         "Medieval legend, Shakespeare, Tennyson and the Bible",
         "Pale women with long, flowing auburn hair"
       ],
-      "contrast": "Academic art is smoother and more classical; Pre-Raphaelite work is flatter, more intensely detailed and more medieval. Symbolism shares the dreamy mood but is vaguer and more mystical.",
+      "mistakes": [
+        { "vs": "Academic art", "text": "Smoother and more classical; Pre-Raphaelite work is flatter, more intensely detailed and more medieval." },
+        { "vs": "Symbolism", "text": "Shares the dreamy mood but is vaguer and more mystical." }
+      ],
       "works": ["Q1065493", "Q2445726", "Q977777", "Q1757920", "Q4188993", "Q7739744"]
     },
     {
@@ -245,7 +300,11 @@
         "Grand historical or mythological set pieces",
         "Careful drawing and accurate anatomy"
       ],
-      "contrast": "Realism shares the skill but paints ordinary, unidealised people. Impressionism rebelled against the Salon with visible brushstrokes and scenes of modern life.",
+      "mistakes": [
+        { "vs": "Realism", "text": "Shares the skill but paints ordinary, unidealised people." },
+        { "vs": "Neoclassicism", "text": "Earlier, sterner and more moral; academic art is softer and more sensual." },
+        { "vs": "Impressionism", "text": "Rebelled against the Salon with visible brushstrokes and scenes of modern life." }
+      ],
       "works": ["Q1283024", "Q1212861", "Q1237863", "Q2665048", "Q6543739", "Q732011"]
     },
     {
@@ -258,7 +317,10 @@
         "Outdoor scenes, leisure, cafés and modern Paris",
         "A sketchy, unfinished look and casual, cropped compositions"
       ],
-      "contrast": "Post-Impressionists kept the bright colour but added structure, symbolism or emotion (Van Gogh's swirls, Cézanne's blocks). Pointillism replaced the loose strokes with systematic dots.",
+      "mistakes": [
+        { "vs": "Post-Impressionism", "text": "Keeps the bright colour but adds structure, symbolism or emotion (Van Gogh's swirls, Cézanne's blocks)." },
+        { "vs": "Pointillism", "text": "Replaces loose, varied strokes with systematic dots." }
+      ],
       "works": ["Q328523", "Q2395218", "Q1167907", "Q3821820", "Q278722", "Q3204212"]
     },
     {
@@ -271,7 +333,10 @@
         "Soft, blurred edges and simplified forms",
         "A quiet, contemplative mood, often with musical titles like Nocturne or Arrangement"
       ],
-      "contrast": "Hudson River paintings are crisp and brightly lit, while Tonalist ones dissolve into atmosphere. Impressionism uses bright, broken colour; Tonalism blends a few soft tones.",
+      "mistakes": [
+        { "vs": "Hudson River School", "text": "Crisp and brightly lit, where Tonalist paintings dissolve into atmosphere." },
+        { "vs": "Impressionism", "text": "Uses bright, broken colour; Tonalism blends a few soft tones." }
+      ],
       "works": [
         "Q646337",
         "Q687182",
@@ -290,7 +355,10 @@
         "Still, formal figures, often in stiff profile",
         "Calculated, geometric composition"
       ],
-      "contrast": "Impressionist strokes are spontaneous and varied; Pointillist dots are systematic. Fauvism later borrowed the pure colour but used broad, free strokes.",
+      "mistakes": [
+        { "vs": "Impressionism", "text": "Impressionist strokes are spontaneous and varied; Pointillist dots are systematic." },
+        { "vs": "Fauvism", "text": "Borrowed the pure colour but used broad, free strokes." }
+      ],
       "works": ["Q1044742", "Q3835761", "Q2275610", "Q19883434", "Q18744757", "Q3821251"]
     },
     {
@@ -303,7 +371,10 @@
         "Unnatural colour: red grass, a yellow Christ",
         "Religious or symbolic visions in rural settings"
       ],
-      "contrast": "It is a branch of Post-Impressionism; the Breton setting and stained-glass outlines are the giveaway. Impressionism has no outlines and models form with broken colour.",
+      "mistakes": [
+        { "vs": "Post-Impressionism", "text": "Pont-Aven is a branch of it; the Breton setting and stained-glass outlines are the giveaway." },
+        { "vs": "Impressionism", "text": "No outlines, and form is modelled with broken colour." }
+      ],
       "works": ["Q1764395", "Q500951", "Q7617093", "Q5745603"]
     },
     {
@@ -316,7 +387,10 @@
         "Colour used for expression or symbol, not just as observed",
         "Tilted perspective and simplified shapes"
       ],
-      "contrast": "Impressionists record what the eye sees in a moment, with soft, broken strokes. Post-Impressionists add something more: swirling energy, solid geometry or symbolic colour. Fauvism and Expressionism push those ideas further.",
+      "mistakes": [
+        { "vs": "Impressionism", "text": "Records what the eye sees in a moment, with soft, broken strokes. Post-Impressionism adds swirling energy, solid geometry or symbolic colour." },
+        { "vs": "Fauvism and Expressionism", "text": "Push the same ideas further, with colour that abandons nature entirely." }
+      ],
       "works": ["Q45585", "Q1025704", "Q682750", "Q890678", "Q3607521", "Q3873324"]
     },
     {
@@ -329,7 +403,10 @@
         "Femmes fatales, death, sleep and the occult",
         "Otherworldly light and ornamental surfaces"
       ],
-      "contrast": "Academic art paints myths clearly and literally; Symbolism makes them strange and ambiguous. Pre-Raphaelite work shares the themes but is sharper and more naturalistic.",
+      "mistakes": [
+        { "vs": "Academic art", "text": "Paints myths clearly and literally; Symbolism makes them strange and ambiguous." },
+        { "vs": "Pre-Raphaelite Brotherhood", "text": "Shares the themes but is sharper and more naturalistic." }
+      ],
       "works": ["Q6314660", "Q17491572", "Q17491659", "Q5807521"]
     },
     {
@@ -342,7 +419,10 @@
         "Elegant women framed by ornament",
         "Strong graphic outlines, like a poster"
       ],
-      "contrast": "The Vienna Secession is Austria's version and overlaps heavily through Klimt. Symbolism shares the dreamy themes but is less ornamental and more painterly.",
+      "mistakes": [
+        { "vs": "Vienna Secession", "text": "Austria's version, overlapping heavily through Klimt; it is more geometric and heavier on gold." },
+        { "vs": "Symbolism", "text": "Shares the dreamy themes but is less ornamental and more painterly." }
+      ],
       "works": ["Q698487", "Q17001535", "Q28001663", "Q4889277", "Q9018943"]
     },
     {
@@ -355,7 +435,10 @@
         "Square canvases and densely patterned landscapes",
         "Sensual, allegorical subjects"
       ],
-      "contrast": "It is the Austrian branch of Art Nouveau, more geometric and heavier on gold than the flowing French style. Expressionism grew out of it in Vienna (Schiele) and dropped the ornament for raw emotion.",
+      "mistakes": [
+        { "vs": "Art Nouveau", "text": "The French style flows in curves; the Viennese one is more geometric and heavier on gold." },
+        { "vs": "Expressionism", "text": "Grew out of it in Vienna (Schiele) and dropped the ornament for raw emotion." }
+      ],
       "works": ["Q354396", "Q16917809", "Q3879244", "Q19912809", "Q124356656"]
     },
     {
@@ -368,7 +451,10 @@
         "Bright, clear colours and crisp outlines",
         "Stiff, frontal poses and dreamlike settings"
       ],
-      "contrast": "Post-Impressionists simplify forms on purpose, with loose brushwork. Naïve painters work slowly and carefully, with smooth surfaces and earnest detail.",
+      "mistakes": [
+        { "vs": "Post-Impressionism", "text": "Simplifies forms on purpose, with loose brushwork; Naïve painters work slowly, with smooth surfaces and earnest detail." },
+        { "vs": "Surrealism", "text": "Naïve dream scenes are sincere and unplanned, not deliberately uncanny." }
+      ],
       "works": ["Q1219263", "Q960447", "Q548141", "Q3207251", "Q3319184"]
     },
     {
@@ -381,7 +467,10 @@
         "Broad, loose brushstrokes with bare canvas showing",
         "Simplified forms with little shading"
       ],
-      "contrast": "Post-Impressionists use expressive colour but keep some naturalism, while the Fauves abandon it with joy. German Expressionism uses similar colour for harsh, anxious effects rather than delight.",
+      "mistakes": [
+        { "vs": "Post-Impressionism", "text": "Uses expressive colour but keeps some naturalism; the Fauves abandon it with joy." },
+        { "vs": "Expressionism", "text": "Uses similar colour for harsh, anxious effects rather than delight." }
+      ],
       "works": ["Q1437492", "Q921429", "Q2902188", "Q3745698", "Q16937070"]
     },
     {
@@ -394,7 +483,10 @@
         "Raw, rough brushwork",
         "Themes of alienation, the city, sexuality and spirituality"
       ],
-      "contrast": "Fauvism uses similar bold colour for joy and decoration; Expressionism uses it for tension. Post-Impressionists such as Van Gogh and Munch were its forerunners.",
+      "mistakes": [
+        { "vs": "Fauvism", "text": "Uses bold colour for joy and decoration; Expressionism uses it for tension." },
+        { "vs": "Post-Impressionism", "text": "Van Gogh and Munch were forerunners: still observed scenes, less distortion." }
+      ],
       "works": ["Q19883652", "Q1197647", "Q1555137", "Q18208623", "Q2972870", "Q24953623"]
     },
     {
@@ -407,7 +499,10 @@
         "Muted browns, greys and greens early on, flat collage-like shapes later",
         "Still lifes of bottles, guitars, newspapers and pipes"
       ],
-      "contrast": "Futurism borrows the fragmented look but adds motion and speed. Abstract art goes further and drops recognisable objects altogether.",
+      "mistakes": [
+        { "vs": "Futurism", "text": "Borrows the fragmented look but adds motion and speed." },
+        { "vs": "Abstract art", "text": "Goes further and drops recognisable objects altogether." }
+      ],
       "works": ["Q6461080", "Q3399451", "Q19922091", "Q6529190", "Q17003030"]
     },
     {
@@ -420,7 +515,10 @@
         "Cities, trains, crowds and riots",
         "Bright, clashing colour and fragmented shapes"
       ],
-      "contrast": "Cubism is still and analytical; Futurism is all motion and noise.",
+      "mistakes": [
+        { "vs": "Cubism", "text": "Still and analytical, where Futurism is all motion and noise." },
+        { "vs": "Expressionism", "text": "Distorts for emotion rather than to show speed and machines." }
+      ],
       "works": ["Q587514", "Q3937080", "Q3230384", "Q4014789"]
     },
     {
@@ -433,7 +531,10 @@
         "Shapes floating at angles, free of any grid",
         "A limited palette of black, red, yellow and blue"
       ],
-      "contrast": "De Stijl also uses geometry but locks it into a strict grid of horizontal and vertical lines. Suprematist shapes float and tilt.",
+      "mistakes": [
+        { "vs": "De Stijl", "text": "Also geometric, but locked into a strict grid of horizontal and vertical lines. Suprematist shapes float and tilt." },
+        { "vs": "Abstract art", "text": "Kandinsky's abstraction is looser, curvier and more musical." }
+      ],
       "works": ["Q1170315", "Q579455", "Q1523466", "Q28548384", "Q19934450"]
     },
     {
@@ -446,7 +547,10 @@
         "Thick black lines dividing the canvas into rectangles",
         "Asymmetric balance"
       ],
-      "contrast": "Suprematist shapes tilt and float, while De Stijl stays strictly at right angles. Other abstract art, like Kandinsky's, is looser, curvier and more musical.",
+      "mistakes": [
+        { "vs": "Suprematism", "text": "Shapes tilt and float, where De Stijl stays strictly at right angles." },
+        { "vs": "Abstract art", "text": "Kandinsky's abstraction is looser, curvier and more musical." }
+      ],
       "works": ["Q19609193", "Q15965694", "Q18710661", "Q2915406"]
     },
     {
@@ -459,7 +563,10 @@
         "Explosive, overlapping shapes or careful geometry",
         "Titles like Composition or Improvisation"
       ],
-      "contrast": "Suprematism and De Stijl are geometric branches of abstraction with strict rules. Expressionism distorts the visible world but still shows it.",
+      "mistakes": [
+        { "vs": "Suprematism and De Stijl", "text": "Geometric branches of abstraction with strict rules: floating shapes, or a right-angled grid." },
+        { "vs": "Expressionism", "text": "Distorts the visible world but still shows it." }
+      ],
       "works": ["Q2990634", "Q16543389", "Q3609042", "Q4010255", "Q19919146"]
     },
     {
@@ -472,7 +579,10 @@
         "Clear, bright light and simplified, rounded forms",
         "Gentle satire of, or nostalgia for, American life"
       ],
-      "contrast": "American realism (Hopper) shows lonely modern cities in a sober, observed way; Regionalism is rural, stylised and folksy.",
+      "mistakes": [
+        { "vs": "American realism", "text": "Hopper's lonely modern cities are sober and observed; Regionalism is rural, stylised and folksy." },
+        { "vs": "Naïve art", "text": "Regionalists were trained painters; the doll-like smoothness is a deliberate style." }
+      ],
       "works": ["Q464782", "Q5227954", "Q51829816", "Q62066852", "Q37833283"]
     },
     {
@@ -485,7 +595,10 @@
         "Isolated figures who do not interact",
         "The simplified geometry of buildings and windows"
       ],
-      "contrast": "Regionalism is rural and nostalgic, while American realism is urban and quietly lonely. French Realism of the 1850s is darker and focused on labour.",
+      "mistakes": [
+        { "vs": "Regionalism", "text": "Rural and nostalgic, where American realism is urban and quietly lonely." },
+        { "vs": "Realism", "text": "French Realism of the 1850s is darker and focused on labour." }
+      ],
       "works": ["Q83872", "Q3547037", "Q15734146", "Q21655444"]
     }
   ]

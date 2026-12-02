@@ -8,7 +8,7 @@ import { GuessForm, RoundDots, RoundReveal, Summary } from '../components/GamePa
 import { getDay, puzzleNumber, scoreRound, thumb, todayKey } from '../game/puzzles';
 import { loadProgress, saveProgress } from '../game/storage';
 import { communityEnabled, loadCommunity } from '../game/community';
-import { learnById } from '../game/learn';
+import { learnById, withoutUnplayed } from '../game/learn';
 import type { GameProgress, Work } from '../game/types';
 import { morphClose, morphOpen, morphOrigin } from '../morph';
 import { usePageTitle } from '../usePageTitle';
@@ -37,10 +37,12 @@ function tileImage(works: Work[]): { img: HTMLImageElement | null; work: Work } 
   return onScreen ?? tiles[0];
 }
 
-/** The round's works with the one the explainer zoomed from first, so it opens on that painting. */
-function leadWorks(works: Work[]): Work[] {
-  const first = works.find((w) => morphOrigin(w.id));
-  return first ? [first, ...works.filter((w) => w !== first)] : works;
+/**
+ * The one round painting the explainer opens on: the one it zoomed from. The player has
+ * already studied the other two, so it moves straight on to the movement's own examples.
+ */
+function leadWork(works: Work[]): Work[] {
+  return [works.find((w) => morphOrigin(w.id)) ?? works[0]];
 }
 
 export function GamePage() {
@@ -98,7 +100,9 @@ export function GamePage() {
   // The explainer shows the answer's movement, or the player's guess when comparing the two.
   const answerLearn = learnById(round.movement.id);
   const guessLearn = result && !result.movementCorrect ? learnById(result.movementGuess) : undefined;
-  const learning = revealed && nav.learn ? learnById(nav.learn) : undefined;
+  const learnMovement = revealed && nav.learn ? learnById(nav.learn) : undefined;
+  // Without paintings from rounds still to come, so the examples don't give later answers away.
+  const learning = learnMovement && withoutUnplayed(learnMovement);
   const learningGuess = !!learning && learning.id !== answerLearn?.id;
 
   const submit = (artist: string, movement: string) => {
@@ -208,13 +212,14 @@ export function GamePage() {
           key={learning.id}
           movement={learning}
           eyebrow={learningGuess ? 'Your guess' : 'How can you tell?'}
-          lead={learningGuess ? undefined : { tag: 'This round', artist: round.artist.name, works: leadWorks(round.works) }}
+          lead={learningGuess ? undefined : { tag: 'This round', artist: round.artist.name, works: leadWork(round.works) }}
           compare={
             learningGuess
               ? answerLearn && { movement: answerLearn, label: `Back to ${answerLearn.name}, the answer` }
               : guessLearn && { movement: guessLearn, label: `You guessed ${guessLearn.name}. See how it compares` }
           }
           onCompare={(m) => navigate(location.pathname, { state: { ...nav, learn: m.id } satisfies NavState, replace: true })}
+          onExplore={() => navigate('/learn')}
           onClose={() => morphClose(() => navigate(-1))}
         />
       )}

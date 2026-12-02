@@ -1,6 +1,6 @@
 import { type TouchEvent, useRef, useState } from 'react';
 import { ActionIcon, Anchor, Button, CloseButton, Text, Title, UnstyledButton } from '@mantine/core';
-import { IconArrowsLeftRight, IconChevronLeft, IconChevronRight, IconExternalLink } from '@tabler/icons-react';
+import { IconArrowsLeftRight, IconBuildingBank, IconChevronLeft, IconChevronRight, IconExternalLink } from '@tabler/icons-react';
 import { type LearnMovement, wikipediaUrl } from '../game/learn';
 import { thumb } from '../game/puzzles';
 import type { Work } from '../game/types';
@@ -29,11 +29,13 @@ interface Props {
   /** Another movement to jump to, e.g. the player's wrong guess, with the button's text. */
   compare?: { movement: LearnMovement; label: string };
   onCompare?: (movement: LearnMovement) => void;
+  /** Go to the salon wall to browse the other movements. */
+  onExplore?: () => void;
   onClose: () => void;
 }
 
 /** A movement's description beside its example paintings, which the player can step through. */
-export function MovementViewer({ movement, lead, eyebrow, compare, onCompare, onClose }: Props) {
+export function MovementViewer({ movement, lead, eyebrow, compare, onCompare, onExplore, onClose }: Props) {
   const leadIds = new Set(lead?.works.map((w) => w.id));
   const slides: Slide[] = [
     ...(lead?.works.map((work) => ({ work, artist: lead.artist, tag: lead.tag })) ?? []),
@@ -132,8 +134,14 @@ export function MovementViewer({ movement, lead, eyebrow, compare, onCompare, on
             <li key={c}>{c}</li>
           ))}
         </ul>
-        <Text className={classes.heading}>Don’t confuse it with</Text>
-        <Text lh={1.6}>{movement.contrast}</Text>
+        <Text className={classes.heading}>Common mistakes</Text>
+        <ul className={classes.cues}>
+          {movement.mistakes.map((m) => (
+            <li key={m.vs}>
+              <b>{m.vs}:</b> {m.text}
+            </li>
+          ))}
+        </ul>
         {compare && onCompare && (
           <Button
             variant="light"
@@ -144,6 +152,11 @@ export function MovementViewer({ movement, lead, eyebrow, compare, onCompare, on
             styles={{ label: { whiteSpace: 'normal', textAlign: 'left' }, root: { height: 'auto', paddingBlock: 10 } }}
           >
             {compare.label}
+          </Button>
+        )}
+        {onExplore && (
+          <Button variant="default" mt={compare ? 'xs' : 'lg'} fullWidth leftSection={<IconBuildingBank size={18} />} onClick={onExplore}>
+            Explore more movements in the salon
           </Button>
         )}
         <Anchor href={wikipediaUrl(movement.id)} target="_blank" rel="noreferrer" fz="sm" mt="lg" className={classes.wiki}>

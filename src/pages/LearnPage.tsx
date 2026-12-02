@@ -1,9 +1,9 @@
-import { Text } from '@mantine/core';
+import { useMemo } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { SiteHeader } from '../components/PageShell';
 import { MovementViewer } from '../components/MovementViewer';
 import { SalonWall } from '../components/SalonWall';
-import { learnBySlug, learnMovements } from '../game/learn';
+import { learnMovements, unplayed, withoutUnplayed } from '../game/learn';
 import { morphClose, morphOpen } from '../morph';
 import { usePageTitle } from '../usePageTitle';
 import classes from './LearnPage.module.css';
@@ -21,7 +21,12 @@ export function LearnPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const open = slug ? learnBySlug(slug) : undefined;
+  // Leave out paintings from rounds the player hasn't answered yet, in case they're mid-game.
+  const movements = useMemo(() => {
+    const hidden = unplayed();
+    return learnMovements.map((m) => withoutUnplayed(m, hidden)).filter((m) => m !== undefined);
+  }, []);
+  const open = slug ? movements.find((m) => m.slug === slug) : undefined;
   usePageTitle(open ? open.name : 'Learn');
 
   const close = () => {
@@ -32,17 +37,11 @@ export function LearnPage() {
   return (
     <div className={classes.page}>
       <SiteHeader />
-      <div className={classes.intro}>
-        <Text fz="sm" c="gray.3">
-          <b>The Salon.</b> One painting for each of {learnMovements.length} movements. Drag to wander, and tap a painting to
-          learn how to spot its style.
-        </Text>
-      </div>
       <SalonWall
-        movements={learnMovements}
+        movements={movements}
         onOpen={(m, img) => morphOpen(img, m.works[0].id, () => navigate(`/learn/${m.slug}`, { state: { fromWall: true } satisfies NavState }))}
       />
-      {open && <MovementViewer key={open.id} movement={open} onClose={close} />}
+      {open && <MovementViewer key={open.id} movement={open} onClose={close} onExplore={close} />}
     </div>
   );
 }

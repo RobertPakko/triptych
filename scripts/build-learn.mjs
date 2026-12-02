@@ -39,7 +39,8 @@ const out = learn.movements.map((m) => {
   const name = movementName.get(m.movement);
   const where = name ?? m.movement;
   if (!name) errors.push(`${where}: not in the movement list`);
-  for (const text of [m.era, m.summary, m.contrast, ...m.cues])
+  if (!m.mistakes?.length) errors.push(`${where}: needs at least one common mistake`);
+  for (const text of [m.era, m.summary, ...m.cues, ...(m.mistakes ?? []).flatMap((x) => [x.vs, x.text])])
     if (dashes.test(text)) errors.push(`${where}: no em-dashes or en-dashes, please: "${text}"`);
   if (m.works.length < 4 || m.works.length > 6) errors.push(`${where}: has ${m.works.length} works, wants 4 to 6`);
 
@@ -73,7 +74,7 @@ const out = learn.movements.map((m) => {
     era: m.era,
     summary: m.summary,
     cues: m.cues,
-    contrast: m.contrast,
+    mistakes: m.mistakes,
     works,
   };
 });

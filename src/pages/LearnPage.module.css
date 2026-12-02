@@ -4,9 +4,3 @@
   height: 100dvh;
   background: var(--tt-paper);
 }
-
-.intro {
-  padding: 8px 16px;
-  background: #2b1012;
-  border-bottom: 1px solid rgb(0 0 0 / 0.4);
-}
