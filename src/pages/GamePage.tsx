@@ -3,6 +3,7 @@ import { Anchor, Button, Center, Group, Stack, Text, Title } from '@mantine/core
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { ArtworkViewer } from '../components/ArtworkViewer';
 import { MovementViewer } from '../components/MovementViewer';
+import { SalonOverlay } from '../components/SalonOverlay';
 import { WorkGallery } from '../components/WorkGallery';
 import { GuessForm, RoundDots, RoundReveal, Summary } from '../components/GamePanel';
 import { getDay, puzzleNumber, scoreRound, thumb, todayKey } from '../game/puzzles';
@@ -12,7 +13,6 @@ import { learnById, withoutUnplayed } from '../game/learn';
 import type { GameProgress, Work } from '../game/types';
 import { morphClose, morphOpen, morphOrigin } from '../morph';
 import { usePageTitle } from '../usePageTitle';
-import type { SalonReturn } from './LearnPage';
 import classes from './GamePage.module.css';
 
 /**
@@ -26,6 +26,10 @@ interface NavState {
   view?: string;
   /** Id of the movement open in the "How can you tell?" explainer. */
   learn?: string;
+  /** The salon wall is open over the game. */
+  salon?: boolean;
+  /** Id of the movement opened from the salon wall. */
+  salonMovement?: string;
 }
 
 /** The tile showing a work, preferring one the player can see (phones show one at a time). */
@@ -134,6 +138,12 @@ export function GamePage() {
   };
   const explainProps = answerLearn ? { onExplain: explain } : {};
 
+  // The salon opens over the game, so the guess in progress is still there when it closes. It
+  // replaces the explainer (if that's where it was opened from), so Back returns to it.
+  const openSalon = () => navigate(location.pathname, { state: { review: nav.review, salon: true } satisfies NavState });
+  const salonMovement = nav.salon && nav.salonMovement ? learnById(nav.salonMovement) : undefined;
+  const salonLearning = salonMovement && withoutUnplayed(salonMovement);
+
   const review = (i: number) => {
     // From the score screen this pushes an entry, so Back returns to the scores. Hopping between
     // rounds while already reviewing replaces it, so Back still goes straight to the scores.
@@ -191,7 +201,7 @@ export function GamePage() {
                     {...explainProps}
                   />
                 ) : (
-                  <GuessForm key={index} round={index + 1} onSubmit={submit} />
+                  <GuessForm key={index} onSubmit={submit} onSalon={openSalon} />
                 )}
               </Stack>
             </div>
@@ -207,6 +217,19 @@ export function GamePage() {
         </main>
       )}
 
+      {nav.salon && (
+        <SalonOverlay
+          onOpen={(m, img) => morphOpen(img, m.works[0].id, () => navigate(location.pathname, { state: { ...nav, salonMovement: m.id } satisfies NavState }))}
+          onClose={() => navigate(-1)}
+        />
+      )}
+      {salonLearning && (
+        <MovementViewer
+          key={salonLearning.id}
+          movement={salonLearning}
+          onClose={() => morphClose(() => navigate(-1), document.querySelector<HTMLImageElement>(`img[data-work="${salonLearning.works[0].id}"]`))}
+        />
+      )}
       <ArtworkViewer work={viewing} revealed={revealed} onClose={() => morphClose(() => navigate(-1))} />
       {learning && (
         <MovementViewer
@@ -220,11 +243,7 @@ export function GamePage() {
               : guessLearn && { movement: guessLearn, label: `You guessed ${guessLearn.name}. See how it compares` }
           }
           onCompare={(m) => navigate(location.pathname, { state: { ...nav, learn: m.id } satisfies NavState, replace: true })}
-          onExplore={() =>
-            navigate('/learn', {
-              state: { returnTo: location.pathname, returnLabel: finished ? 'Back to your score' : 'Back to the game' } satisfies SalonReturn,
-            })
-          }
+          onExplore={openSalon}
           onClose={() => morphClose(() => navigate(-1))}
         />
       )}
