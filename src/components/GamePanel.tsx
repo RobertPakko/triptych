@@ -1,11 +1,13 @@
-import { type CSSProperties, useEffect, useMemo, useState } from 'react';
-import { Anchor, Badge, Box, Button, Divider, Group, Paper, SegmentedControl, Select, Skeleton, Stack, Text, ThemeIcon, Title, UnstyledButton } from '@mantine/core';
+import { type CSSProperties, type ReactNode, useEffect, useMemo, useState } from 'react';
+import { Anchor, Badge, Box, Button, Collapse, Divider, Group, Paper, SegmentedControl, Select, type SelectProps, Skeleton, Stack, Text, ThemeIcon, Title, UnstyledButton } from '@mantine/core';
 import { useClipboard, useMediaQuery } from '@mantine/hooks';
 import {
   IconArchive,
   IconArrowLeft,
   IconArrowRight,
   IconCheck,
+  IconBulb,
+  IconChevronDown,
   IconChevronRight,
   IconCopy,
   IconShare,
@@ -43,6 +45,54 @@ export function RoundDots({ results, current, onSelect }: { results: RoundResult
   );
 }
 
+/** A searchable select that stays quiet until the player types: no list on focus, only matches. */
+function SearchSelect({ nothingFoundMessage, ...props }: SelectProps) {
+  const [search, setSearch] = useState('');
+  return (
+    <Select
+      {...props}
+      searchable
+      clearable
+      limit={8}
+      searchValue={search}
+      onSearchChange={setSearch}
+      filter={(input) => (input.search.trim() ? foldedFilter(input) : [])}
+      // With no message, an empty list hides the dropdown entirely.
+      nothingFoundMessage={search.trim() ? nothingFoundMessage : undefined}
+    />
+  );
+}
+
+interface ExpandableCardProps {
+  className: string;
+  badge: ReactNode;
+  title: string;
+  children: ReactNode;
+}
+
+/** A card whose header (badge and one line of text) toggles its body. */
+function ExpandableCard({ className, badge, title, children }: ExpandableCardProps) {
+  const [opened, setOpened] = useState(false);
+  return (
+    <Paper className={className} p={0}>
+      <UnstyledButton className={classes.cardHeader} onClick={() => setOpened((o) => !o)} aria-expanded={opened}>
+        <Group gap="xs" wrap="nowrap">
+          {badge}
+          <Text fz="sm" fw={500} style={{ flex: 1 }}>
+            {title}
+          </Text>
+          <IconChevronDown size={16} className={classes.cardChevron} data-opened={opened || undefined} />
+        </Group>
+      </UnstyledButton>
+      <Collapse expanded={opened}>
+        <Box px="sm" pb="sm">
+          {children}
+        </Box>
+      </Collapse>
+    </Paper>
+  );
+}
+
 /** Movement is the main guess; the artist is an optional bonus point (an empty string if skipped). */
 export function GuessForm({ onSubmit }: { onSubmit: (artist: string, movement: string) => void }) {
   const artistData = useMemo(() => toData(artists), []);
@@ -63,39 +113,47 @@ export function GuessForm({ onSubmit }: { onSubmit: (artist: string, movement: s
       }}
     >
       <Stack gap="sm">
-        <Select
+        <SearchSelect
           label="Movement"
           placeholder="Start typing a movement…"
           data={movementData}
           value={movement}
           onChange={setMovement}
-          searchable
-          clearable
-          limit={8}
-          filter={foldedFilter}
           nothingFoundMessage="No movement by that name"
           comboboxProps={comboboxProps}
           maxDropdownHeight={maxDropdownHeight}
         />
-        <Paper className={classes.bonus} p="sm" pt={10}>
-          <Badge variant="light" color="yellow" size="sm" leftSection={<IconStarFilled size={10} />} mb={6}>
-            Bonus
-          </Badge>
-          <Select
-            label="Know the exact artist?"
+        <ExpandableCard
+          className={classes.bonus}
+          title="Know the exact artist?"
+          badge={
+            <Badge variant="light" color="yellow" size="sm" leftSection={<IconStarFilled size={10} />}>
+              Bonus
+            </Badge>
+          }
+        >
+          <SearchSelect
+            aria-label="Artist"
             placeholder="Start typing a name…"
             data={artistData}
             value={artist}
             onChange={setArtist}
-            searchable
-            clearable
-            limit={8}
-            filter={foldedFilter}
             nothingFoundMessage="No artist by that name"
             comboboxProps={comboboxProps}
             maxDropdownHeight={maxDropdownHeight}
           />
-        </Paper>
+        </ExpandableCard>
+        <ExpandableCard
+          className={classes.hint}
+          title="Want some help?"
+          badge={
+            <Badge variant="light" color="blue" size="sm" leftSection={<IconBulb size={10} />}>
+              Hint
+            </Badge>
+          }
+        >
+          <Text fz="sm">Explore movements in the salon</Text>
+        </ExpandableCard>
         <Button type="submit" disabled={!movement} fullWidth mt={4}>
           Submit guess
         </Button>
