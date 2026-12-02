@@ -1,5 +1,5 @@
-import { type CSSProperties, useEffect, useMemo, useState } from 'react';
-import { Anchor, Badge, Box, Button, Divider, Group, Paper, SegmentedControl, Select, Skeleton, Stack, Text, ThemeIcon, Title, UnstyledButton } from '@mantine/core';
+import { type CSSProperties, type ReactNode, useEffect, useMemo, useState } from 'react';
+import { Anchor, Badge, Box, Button, Collapse, Divider, Group, Paper, SegmentedControl, Select, type SelectProps, Skeleton, Stack, Text, ThemeIcon, Title, UnstyledButton } from '@mantine/core';
 import { useClipboard, useMediaQuery } from '@mantine/hooks';
 import {
   IconArchive,
@@ -7,6 +7,7 @@ import {
   IconArrowRight,
   IconBulb,
   IconCheck,
+  IconChevronDown,
   IconChevronRight,
   IconCopy,
   IconShare,
@@ -44,6 +45,54 @@ export function RoundDots({ results, current, onSelect }: { results: RoundResult
   );
 }
 
+/** A searchable select that stays quiet until the player types: no list on focus, only matches. */
+function SearchSelect({ nothingFoundMessage, ...props }: SelectProps) {
+  const [search, setSearch] = useState('');
+  return (
+    <Select
+      {...props}
+      searchable
+      clearable
+      limit={8}
+      searchValue={search}
+      onSearchChange={setSearch}
+      filter={(input) => (input.search.trim() ? foldedFilter(input) : [])}
+      // With no message, an empty list hides the dropdown entirely.
+      nothingFoundMessage={search.trim() ? nothingFoundMessage : undefined}
+    />
+  );
+}
+
+interface ExpandableCardProps {
+  className: string;
+  badge: ReactNode;
+  title: string;
+  children: ReactNode;
+}
+
+/** A card whose header (badge and one line of text) toggles its body. */
+function ExpandableCard({ className, badge, title, children }: ExpandableCardProps) {
+  const [opened, setOpened] = useState(false);
+  return (
+    <Paper className={className} p={0}>
+      <UnstyledButton className={classes.cardHeader} onClick={() => setOpened((o) => !o)} aria-expanded={opened}>
+        <Group gap="xs" wrap="nowrap">
+          {badge}
+          <Text fz="sm" fw={500} style={{ flex: 1 }}>
+            {title}
+          </Text>
+          <IconChevronDown size={16} className={classes.cardChevron} data-opened={opened || undefined} />
+        </Group>
+      </UnstyledButton>
+      <Collapse expanded={opened}>
+        <Box px="sm" pb="sm">
+          {children}
+        </Box>
+      </Collapse>
+    </Paper>
+  );
+}
+
 /** Movement is the main guess; the artist is an optional bonus point (an empty string if skipped). */
 export function GuessForm({ onSubmit }: { onSubmit: (artist: string, movement: string) => void }) {
   const artistData = useMemo(() => toData(artists), []);
@@ -64,39 +113,47 @@ export function GuessForm({ onSubmit }: { onSubmit: (artist: string, movement: s
       }}
     >
       <Stack gap="sm">
-        <Select
+        <SearchSelect
           label="Movement"
           placeholder="Start typing a movement…"
           data={movementData}
           value={movement}
           onChange={setMovement}
-          searchable
-          clearable
-          limit={8}
-          filter={foldedFilter}
           nothingFoundMessage="No movement by that name"
           comboboxProps={comboboxProps}
           maxDropdownHeight={maxDropdownHeight}
         />
-        <Paper className={classes.bonus} p="sm" pt={10}>
-          <Badge variant="light" color="yellow" size="sm" leftSection={<IconStarFilled size={10} />} mb={6}>
-            Bonus
-          </Badge>
-          <Select
-            label="Know the exact artist?"
+        <ExpandableCard
+          className={classes.bonus}
+          title="Know the exact artist?"
+          badge={
+            <Badge variant="light" color="yellow" size="sm" leftSection={<IconStarFilled size={10} />}>
+              Bonus
+            </Badge>
+          }
+        >
+          <SearchSelect
+            aria-label="Artist"
             placeholder="Start typing a name…"
             data={artistData}
             value={artist}
             onChange={setArtist}
-            searchable
-            clearable
-            limit={8}
-            filter={foldedFilter}
             nothingFoundMessage="No artist by that name"
             comboboxProps={comboboxProps}
             maxDropdownHeight={maxDropdownHeight}
           />
-        </Paper>
+        </ExpandableCard>
+        <ExpandableCard
+          className={classes.hint}
+          title="Want some help?"
+          badge={
+            <Badge variant="light" color="blue" size="sm" leftSection={<IconBulb size={10} />}>
+              Hint
+            </Badge>
+          }
+        >
+          <Text fz="sm">Explore movements in the salon</Text>
+        </ExpandableCard>
         <Button type="submit" disabled={!movement} fullWidth mt={4}>
           Submit guess
         </Button>
@@ -232,20 +289,28 @@ function Standing({ community, score }: { community: Community; score: number })
   else if (below > 0) text = `Better than ${Math.round(below * 100)}% of ${players}`;
   else text = players;
   return (
-    <Text fz="sm" fw={600} c="oxblood.8" mt={8}>
+    <Text fz="sm" fw={600} c="oxblood.8" mt={8} lh="22px">
       {text}
     </Text>
   );
 }
 
-/** Everyone's final scores, 0 to MAX_SCORE, with the player's own column highlighted. */
+/** The histogram always shows at least 0 to this score, so a quiet day doesn't look lopsided. */
+const HIST_MIN_TOP = 5;
+
+/**
+ * Everyone's final scores, with the player's own column highlighted. The axis runs from 0 to
+ * the best score anyone has got (at least HIST_MIN_TOP), not all the way to MAX_SCORE.
+ */
 function Histogram({ community, score }: { community: Community; score: number }) {
-  const peak = Math.max(1, ...community.distribution);
-  const columns = { gridTemplateColumns: `repeat(${community.distribution.length}, 1fr)` };
+  const best = community.distribution.reduce((top, n, s) => (n > 0 ? s : top), 0);
+  const distribution = community.distribution.slice(0, Math.max(HIST_MIN_TOP, best, score) + 1);
+  const peak = Math.max(1, ...distribution);
+  const columns = { gridTemplateColumns: `repeat(${distribution.length}, 1fr)` };
   return (
     <Box>
       <div className={classes.histogram} style={columns} role="img" aria-label={`Scores of all ${plural(community.players, 'player')}`}>
-        {community.distribution.map((n, s) => (
+        {distribution.map((n, s) => (
           <div key={s} className={classes.histCol} title={`${plural(s, 'point')}: ${plural(n, 'player')}`}>
             <div
               className={classes.histBar}
@@ -256,7 +321,7 @@ function Histogram({ community, score }: { community: Community; score: number }
         ))}
       </div>
       <div className={classes.histAxis} style={columns} aria-hidden>
-        {community.distribution.map((_, s) => (
+        {distribution.map((_, s) => (
           <span key={s} data-mine={s === score || undefined}>
             {s}
           </span>
@@ -337,13 +402,16 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
         </Title>
         <Rank score={score} />
         {community && <Standing community={community} score={score} />}
-        {loading && <Skeleton height={14} width={160} mx="auto" mt={10} />}
+        {/* Placeholders sized to match what replaces them: one 22px line, then the 77px histogram. */}
+        {loading && <Skeleton height={14} width={160} mx="auto" mt={12} mb={4} />}
       </Box>
       {crowd && <Histogram community={crowd} score={score} />}
-      {loading && <Skeleton height={78} />}
+      {loading && <Skeleton height={77} />}
       <Box>
-        {crowd && (
+        {/* Shown disabled while loading so the rows below don't jump when the numbers arrive. */}
+        {(crowd || loading) && (
           <SegmentedControl
+            disabled={loading}
             fullWidth
             size="xs"
             mb="sm"
