@@ -1,0 +1,56 @@
+/* Unknown shape: the image keeps its own proportions, limited to the parent. */
+.box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.box:not([data-sized]) .img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Known shape: the largest box of that ratio that fits the container, filled exactly. */
+.box[data-sized] {
+  width: min(100cqw, 100cqh * var(--ar));
+  height: auto;
+  aspect-ratio: var(--ar);
+}
+
+.box[data-sized] .img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.img {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.img[data-top] {
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.img[data-top][data-loaded] {
+  opacity: 1;
+}
+
+/* Without a known shape the sharp image is the only one in the box, so it lays out the box. */
+.box:not([data-sized]) .img[data-top] {
+  position: static;
+}
+
+.loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}

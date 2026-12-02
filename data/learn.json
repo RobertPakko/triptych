@@ -1,0 +1,605 @@
+{
+  "$comment": "Hand-written Learn page content, one entry per movement, in rough chronological order (the order of the salon wall). mistakes: the movements it is most often confused with (vs) and how to tell them apart. works: 4-6 iconic examples, the first hangs on the wall. Each is a Wikidata QID from candidates.json, or {file, title, artist, year} for a Commons file outside it; add {id, year} to fix a bad year. Run `npm run data:sizes` after adding works, then `npm run data:build`. Same writing rules as fun facts: no em-dashes or en-dashes.",
+  "movements": [
+    {
+      "movement": "Q979160",
+      "era": "c. 1280 to 1400",
+      "summary": "Italian painters began to break away from flat, gold-ground Byzantine icons, giving figures weight, emotion and a believable space to stand in. Giotto is its towering name.",
+      "cues": [
+        "Gold-leaf backgrounds and halos, but figures that look solid and heavy",
+        "Simple, boxy architecture and rocky, stage-like landscapes",
+        "Faces that show real grief or tenderness, unlike stiff icons",
+        "Tempera on wood or fresco, with flat, matte colour"
+      ],
+      "mistakes": [
+        { "vs": "Early Renaissance", "text": "Space here is still shallow and perspective is guessed rather than measured, often with gold backgrounds." },
+        { "vs": "Byzantine icons", "text": "Proto-Renaissance bodies have real weight and volume under their robes, and faces show emotion." }
+      ],
+      "works": ["Q2016193", "Q23904", "Q3907498", "Q3276171", { "id": "Q3044873", "title": "Lamentation (The Mourning of Christ)", "year": 1305 }]
+    },
+    {
+      "movement": "Q443153",
+      "era": "c. 1420 to 1520",
+      "summary": "Painters in Bruges, Ghent and Brussels perfected oil paint, building up thin glazes to capture every reflection, fabric and hair. Religious scenes are set in contemporary Flemish rooms and towns.",
+      "cues": [
+        "Microscopic detail: jewels, fur, brocade and reflections in metal or mirrors",
+        "Glowing, enamel-like colour from layered oil glazes",
+        "Slender, slightly stiff figures with solemn faces",
+        "Holy scenes in 15th-century Flemish interiors, with tiny landscapes through the windows"
+      ],
+      "mistakes": [
+        { "vs": "Italian Renaissance", "text": "Italians use measured perspective and idealised bodies; Netherlandish painters build realism detail by detail." },
+        { "vs": "Northern Renaissance", "text": "The later Northern painters (Bruegel, Holbein) are looser and often paint secular, everyday subjects." }
+      ],
+      "works": ["Q220859", "Q1516449", "Q568847", "Q2439462", "Q321303"]
+    },
+    {
+      "movement": "Q1472236",
+      "era": "c. 1400 to 1490",
+      "summary": "Florentine artists rediscovered classical antiquity and worked out linear perspective, so a painting became a window onto measured, orderly space.",
+      "cues": [
+        "Floor tiles and buildings that recede to a single vanishing point",
+        "Crisp outlines and clear, even daylight",
+        "Graceful but slightly wooden figures, often arranged in a row",
+        "Classical arches and columns, and mythology alongside religious subjects"
+      ],
+      "mistakes": [
+        { "vs": "High Renaissance", "text": "Forms melt softly into smoky shadow and figures are more monumental. Crisp outlines point to the Early Renaissance." },
+        { "vs": "Proto-Renaissance", "text": "Gold backgrounds and no measured perspective mean an earlier date." }
+      ],
+      "works": ["Q151047", "Q549847", "Q546297", "Q1212920", "Q2632688", "Q2376881"]
+    },
+    {
+      "movement": "Q1404472",
+      "era": "c. 1400 to 1600",
+      "summary": "The broad umbrella for Italian painting from Masaccio to Titian: a revival of classical ideals, convincing space and the dignified human figure.",
+      "cues": [
+        "Balanced, often triangular compositions",
+        "Idealised faces and anatomy modelled with light and shade",
+        "Landscapes or architecture in perspective behind the figures",
+        "Madonnas, saints and portraits of wealthy patrons"
+      ],
+      "mistakes": [
+        { "vs": "Early vs High Renaissance", "text": "This label covers both. Crisp outlines and slightly stiff figures suggest Early; forms melting softly into shadow suggest High." },
+        { "vs": "Northern Renaissance", "text": "Painters north of the Alps favour minute surface detail over idealised anatomy." }
+      ],
+      "works": ["Q12418", "Q1217213", "Q23915", "Q3224308", "Q2378567"]
+    },
+    {
+      "movement": "Q1474884",
+      "era": "c. 1490 to 1527",
+      "summary": "The brief peak of Leonardo, Raphael and Michelangelo in Florence and Rome, when harmony, balance and idealised beauty were pushed as far as they would go.",
+      "cues": [
+        "Stable, pyramid-shaped groups of figures",
+        "Soft, smoky transitions between light and shadow (sfumato)",
+        "Calm, perfected faces and sculptural, muscular bodies",
+        "Hazy blue landscapes fading into the distance"
+      ],
+      "mistakes": [
+        { "vs": "Early Renaissance", "text": "Figures have harder outlines and the composition feels less unified." },
+        { "vs": "Mannerism", "text": "The same ingredients stretched into elongated, twisting, deliberately unsettling forms." }
+      ],
+      "works": ["Q328079", "Q474338", "Q1473546", "Q2344505", "Q2030685", "Q563727"]
+    },
+    {
+      "movement": "Q2455000",
+      "era": "c. 1490 to 1550",
+      "summary": "Dürer, Cranach and their circle fused Italian ideas about proportion with the Northern love of sharp detail, often for Protestant patrons.",
+      "cues": [
+        "Precise, wiry line, as if drawn by an engraver",
+        "Pale, slender nudes against dark backgrounds (Cranach)",
+        "Intense portraits and self-portraits with inscriptions or monograms",
+        "Crowded landscapes of jagged rocks and German towns"
+      ],
+      "mistakes": [
+        { "vs": "Italian Renaissance", "text": "Italian figures are fuller and softer, with less emphasis on line." },
+        { "vs": "Early Netherlandish painting", "text": "Similar detail, but calmer, stiller figures; German work is more linear and restless." }
+      ],
+      "works": ["Q2546309", "Q2628761", "Q664038", "Q2805058", "Q3235872"]
+    },
+    {
+      "movement": "Q610687",
+      "era": "c. 1470 to 1600",
+      "summary": "Venice built its art on colour and light rather than drawing: Bellini, Giorgione, Titian, Tintoretto and Veronese painted in rich oils on canvas.",
+      "cues": [
+        "Warm, glowing colour: deep reds, golds and luminous skin",
+        "Soft, painterly brushwork with blurred edges",
+        "Lush pastoral landscapes and sensual reclining nudes",
+        "Grand feasts and crowded architecture under Venetian skies"
+      ],
+      "mistakes": [
+        { "vs": "Florentine High Renaissance", "text": "Florence and Rome prized drawing and clear contour; Venice prized colour and atmosphere. Look for loose, warm handling rather than sculptural line." },
+        { "vs": "Mannerism", "text": "Late Venetians like Tintoretto share its drama, but keep the rich colour and painterly brushwork." }
+      ],
+      "works": ["Q727875", "Q930137", "Q1206860", "Q185255", "Q2472983", "Q2269343"]
+    },
+    {
+      "movement": "Q131808",
+      "era": "c. 1520 to 1600",
+      "summary": "After the High Renaissance, painters exaggerated its ideals on purpose: elongated bodies, strained poses, odd spaces and acid colours.",
+      "cues": [
+        "Long necks, small heads and stretched limbs",
+        "Twisting, serpentine poses that look uncomfortable",
+        "Crowded or illogical space with no clear focal point",
+        "Cool, artificial colours such as pinks, lime greens and icy blues"
+      ],
+      "mistakes": [
+        { "vs": "High Renaissance", "text": "It aims for calm balance; Mannerism unsettles it on purpose." },
+        { "vs": "Baroque", "text": "The Baroque keeps the drama but returns to believable bodies and uses strong light to guide the eye." }
+      ],
+      "works": ["Q867403", "Q1430990", "Q94802", "Q1220013", "Q1328065", "Q699319"]
+    },
+    {
+      "movement": "Q610877",
+      "era": "c. 1500 to 1600",
+      "summary": "Renaissance ideas reached the Low Countries, Germany and England, where painters paired them with sharp observation of everyday life, landscape and moral satire.",
+      "cues": [
+        "Panoramic landscapes seen from above, full of small figures",
+        "Peasants, villages, seasons and proverbs, not just saints",
+        "Crisp detail in clear, cool daylight",
+        "Unflinching realism in portraits and religious scenes"
+      ],
+      "mistakes": [
+        { "vs": "Early Netherlandish painting", "text": "A century earlier, mostly devotional and set in small, still rooms." },
+        { "vs": "Italian Renaissance", "text": "Italians idealise, while Northern painters observe ordinary, sometimes ugly, life." }
+      ],
+      "works": ["Q500985", "Q533619", "Q603751", "Q776175", "Q4310527", "Q15293656"]
+    },
+    {
+      "movement": "Q37853",
+      "era": "c. 1600 to 1730",
+      "summary": "Counter-Reformation Rome and the royal courts of Europe wanted art that overwhelmed the senses: theatrical light, motion and emotion.",
+      "cues": [
+        "Strong contrast of light and dark, often a spotlight from one side",
+        "Diagonal compositions full of movement",
+        "The dramatic peak of a story: martyrdom, struggle, revelation",
+        "Deep, rich colour and fleshy, energetic bodies"
+      ],
+      "mistakes": [
+        { "vs": "Renaissance", "text": "Renaissance scenes are balanced and calm; Baroque ones are caught mid-action." },
+        { "vs": "Rococo", "text": "Keeps the curves but swaps drama and dark shadows for pastel playfulness." }
+      ],
+      "works": ["Q208758", "Q318947", "Q2470123", "Q2653851", "Q644936", "Q7617092"]
+    },
+    {
+      "movement": "Q2352880",
+      "era": "c. 1600 to 1700",
+      "summary": "In the newly independent, Protestant Dutch Republic, merchants rather than churches bought art, so painters specialised in portraits, interiors, landscapes and still lifes.",
+      "cues": [
+        "Quiet domestic interiors lit by a window, usually on the left",
+        "Ordinary people at work or play, and group portraits of guilds and militias",
+        "Still lifes of food, silver and glass with moral undertones",
+        "Brown and golden tones, low horizons and big skies"
+      ],
+      "mistakes": [
+        { "vs": "Baroque", "text": "Same era and the same dramatic light, but Dutch subjects are secular and modest in scale. Flemish, Spanish and Italian Baroque is grander, more religious and more theatrical." },
+        { "vs": "Early Netherlandish painting", "text": "Shares the love of detail, but is two centuries earlier and almost always religious." }
+      ],
+      "works": ["Q185372", "Q219831", "Q167605", "Q523974", "Q764831", "Q17319913"]
+    },
+    {
+      "movement": "Q122960",
+      "era": "c. 1720 to 1780",
+      "summary": "French aristocrats traded Baroque grandeur for intimacy and pleasure: flirtation, parties in parks and pastel-coloured mythology.",
+      "cues": [
+        "Pastel palette of powder blue, pink, pistachio and cream",
+        "Feathery, light brushwork and frothy foliage",
+        "Elegant couples courting in gardens",
+        "Playful, frivolous, often mildly erotic subjects"
+      ],
+      "mistakes": [
+        { "vs": "Baroque", "text": "Darker and weightier, with religious or heroic themes." },
+        { "vs": "Neoclassicism", "text": "Rejected the Rococo as frivolous: stern, sharp-edged moral scenes instead of flirtation." }
+      ],
+      "works": ["Q2629559", "Q2629423", "Q3556817", "Q3387944", "Q766011", "Q12841555"]
+    },
+    {
+      "movement": "Q14378",
+      "era": "c. 1760 to 1830",
+      "summary": "Inspired by the excavations at Pompeii and by Enlightenment ideals, painters returned to the clarity and virtue of ancient Greece and Rome.",
+      "cues": [
+        "Smooth, invisible brushwork with a polished finish",
+        "Crisp contours, and figures posed like classical sculpture",
+        "Shallow, stage-like space with columns and plain backgrounds",
+        "Stories of sacrifice, duty and patriotism from antiquity"
+      ],
+      "mistakes": [
+        { "vs": "Rococo", "text": "Soft, pastel and playful, where Neoclassicism is hard-edged and serious." },
+        { "vs": "Romanticism", "text": "Its rival favours emotion, wild nature and loose, expressive paint." },
+        { "vs": "Academic art", "text": "Later academic painting keeps the polish but is softer, more sensual and less moralising." }
+      ],
+      "works": ["Q476458", "Q1752990", "Q636537", "Q2619037", "Q1282840", "Q5818528"]
+    },
+    {
+      "movement": "Q37068",
+      "era": "c. 1790 to 1850",
+      "summary": "A reaction against Enlightenment reason, Romanticism celebrated emotion, the individual and the overwhelming power of nature.",
+      "cues": [
+        "Turbulent skies, storms, shipwrecks and vast landscapes",
+        "Loose, expressive brushwork and dramatic colour",
+        "Lone figures dwarfed by nature, or heroic and violent struggle",
+        "Exotic, nationalist or nightmarish subjects"
+      ],
+      "mistakes": [
+        { "vs": "Neoclassicism", "text": "Calm, smooth and linear, where Romantic painting is stormy and painterly." },
+        { "vs": "Realism", "text": "Rejected Romantic drama for ordinary, unidealised life." }
+      ],
+      "works": ["Q29530", "Q1091086", "Q194137", "Q257580", "Q2366825", "Q1133821"]
+    },
+    {
+      "movement": "Q943853",
+      "era": "c. 1825 to 1875",
+      "summary": "America's first homegrown landscape movement painted the Catskills, the Rockies and beyond as a sublime, God-given wilderness.",
+      "cues": [
+        "Huge panoramas of mountains, waterfalls and lakes",
+        "Luminous golden or glowing skies",
+        "Tiny human figures, if any",
+        "Highly detailed foreground foliage and a crisp finish"
+      ],
+      "mistakes": [
+        { "vs": "Romanticism", "text": "European Romantic landscapes are moodier and more personal; Hudson River paintings are wider, brighter and more topographical." },
+        { "vs": "Tonalism", "text": "Replaces the crisp detail with hazy, muted atmosphere." }
+      ],
+      "works": ["Q3172259", "Q575573", "Q7761325", "Q56879420", "Q19900509"]
+    },
+    {
+      "movement": "Q42865",
+      "era": "c. 1800 to 1900",
+      "summary": "European painters depicted North Africa and the Middle East as exotic and sensual, often from imagination or brief travels.",
+      "cues": [
+        "Harems, baths, bazaars and snake charmers",
+        "Tiled walls, carpets, turbans and glittering costumes",
+        "Strong desert light and saturated colour",
+        "Polished, near-photographic finish (many were academic painters)"
+      ],
+      "mistakes": [
+        { "vs": "Academic art", "text": "Orientalism is a choice of subject more than a style, usually painted with academic polish. If the setting is ancient Rome or Greece rather than the Islamic world, think Academic art." },
+        { "vs": "Romanticism", "text": "Delacroix's North African scenes are looser and more vivid than the glassy finish of later Orientalists." }
+      ],
+      "works": ["Q18393790", "Q11938897", "Q19861886", "Q2909909", "Q2980775"]
+    },
+    {
+      "movement": "Q10857409",
+      "era": "c. 1840 to 1880",
+      "summary": "Led by Courbet, the Realists painted ordinary people and everyday life truthfully, rejecting idealised history and Romantic drama.",
+      "cues": [
+        "Workers, peasants and provincial townsfolk, sometimes at life size",
+        "Earthy, sombre palette of browns, greys and blacks",
+        "Unidealised bodies and faces",
+        "Thick paint, sometimes laid on with a palette knife"
+      ],
+      "mistakes": [
+        { "vs": "Academic art", "text": "Same skill, but academic painters idealise gods and heroes instead of ordinary people." },
+        { "vs": "Impressionism", "text": "Grew out of Realism, then lightened the palette and broke up the brushwork to catch fleeting light." }
+      ],
+      "works": ["Q2914912", { "id": "Q540488", "year": 1849 }, { "id": "Q1167178", "year": 1855 }, "Q3642171", "Q737062", "Q1213936"]
+    },
+    {
+      "movement": "Q184814",
+      "era": "c. 1848 to 1900",
+      "summary": "Young British artists rejected the Royal Academy's taste and looked back to art before Raphael: sharp detail, bright colour and moral or literary themes.",
+      "cues": [
+        "Jewel-bright colour, often painted over a wet white ground",
+        "Every leaf and flower in botanical detail",
+        "Medieval legend, Shakespeare, Tennyson and the Bible",
+        "Pale women with long, flowing auburn hair"
+      ],
+      "mistakes": [
+        { "vs": "Academic art", "text": "Smoother and more classical; Pre-Raphaelite work is flatter, more intensely detailed and more medieval." },
+        { "vs": "Symbolism", "text": "Shares the dreamy mood but is vaguer and more mystical." }
+      ],
+      "works": ["Q1065493", "Q2445726", "Q977777", "Q1757920", "Q4188993", "Q7739744"]
+    },
+    {
+      "movement": "Q189458",
+      "era": "c. 1830 to 1900",
+      "summary": "The official art of the European academies and the Paris Salon: technically flawless paintings of mythology, history and idealised nudes.",
+      "cues": [
+        "Glassy, invisible brushwork and porcelain-smooth skin",
+        "Idealised nudes, goddesses and nymphs",
+        "Grand historical or mythological set pieces",
+        "Careful drawing and accurate anatomy"
+      ],
+      "mistakes": [
+        { "vs": "Realism", "text": "Shares the skill but paints ordinary, unidealised people." },
+        { "vs": "Neoclassicism", "text": "Earlier, sterner and more moral; academic art is softer and more sensual." },
+        { "vs": "Impressionism", "text": "Rebelled against the Salon with visible brushstrokes and scenes of modern life." }
+      ],
+      "works": ["Q1283024", "Q1212861", "Q1237863", "Q2665048", "Q6543739", "Q732011"]
+    },
+    {
+      "movement": "Q40415",
+      "era": "c. 1867 to 1886",
+      "summary": "Parisian painters shut out of the official Salon set out to capture fleeting effects of light and modern life, often painting outdoors.",
+      "cues": [
+        "Short, visible, broken brushstrokes",
+        "Bright, light palette, with shadows made of colour rather than black",
+        "Outdoor scenes, leisure, cafés and modern Paris",
+        "A sketchy, unfinished look and casual, cropped compositions"
+      ],
+      "mistakes": [
+        { "vs": "Post-Impressionism", "text": "Keeps the bright colour but adds structure, symbolism or emotion (Van Gogh's swirls, Cézanne's blocks)." },
+        { "vs": "Pointillism", "text": "Replaces loose, varied strokes with systematic dots." }
+      ],
+      "works": ["Q328523", "Q2395218", "Q1167907", "Q3821820", "Q278722", "Q3204212"]
+    },
+    {
+      "movement": "Q1786363",
+      "era": "c. 1870 to 1915",
+      "summary": "A mostly American approach to landscape and portraiture built on mood: soft harmonies of one dominant colour, seen through mist or twilight.",
+      "cues": [
+        "A narrow range of muted tones: greys, blues, greens or browns",
+        "Twilight, night, fog and haze",
+        "Soft, blurred edges and simplified forms",
+        "A quiet, contemplative mood, often with musical titles like Nocturne or Arrangement"
+      ],
+      "mistakes": [
+        { "vs": "Hudson River School", "text": "Crisp and brightly lit, where Tonalist paintings dissolve into atmosphere." },
+        { "vs": "Impressionism", "text": "Uses bright, broken colour; Tonalism blends a few soft tones." }
+      ],
+      "works": [
+        "Q646337",
+        "Q687182",
+        "Q720602",
+        { "file": "Chicago art inst innes heron.JPG", "title": "The Home of the Heron", "artist": "George Inness", "year": 1893 },
+        { "file": "'Moonrise Near the Shore' by Dwight William Tryon, 1887.jpg", "title": "Moonrise Near the Shore", "artist": "Dwight William Tryon", "year": 1887 }
+      ]
+    },
+    {
+      "movement": "Q200034",
+      "era": "c. 1884 to 1905",
+      "summary": "Seurat and Signac applied colour theory scientifically, placing small dots of pure colour side by side so they blend in the viewer's eye.",
+      "cues": [
+        "A surface made of even dots or small dabs",
+        "Pure, unmixed colours placed beside their complements",
+        "Still, formal figures, often in stiff profile",
+        "Calculated, geometric composition"
+      ],
+      "mistakes": [
+        { "vs": "Impressionism", "text": "Impressionist strokes are spontaneous and varied; Pointillist dots are systematic." },
+        { "vs": "Fauvism", "text": "Borrowed the pure colour but used broad, free strokes." }
+      ],
+      "works": ["Q1044742", "Q3835761", "Q2275610", "Q19883434", "Q18744757", "Q3821251"]
+    },
+    {
+      "movement": "Q382056",
+      "era": "c. 1886 to 1896",
+      "summary": "Gauguin and his circle in Brittany abandoned Impressionist naturalism for flat areas of bold colour outlined in dark lines, inspired by stained glass and folk art.",
+      "cues": [
+        "Flat fields of unshaded colour with dark outlines",
+        "Breton peasant women in white headdresses",
+        "Unnatural colour: red grass, a yellow Christ",
+        "Religious or symbolic visions in rural settings"
+      ],
+      "mistakes": [
+        { "vs": "Post-Impressionism", "text": "Pont-Aven is a branch of it; the Breton setting and stained-glass outlines are the giveaway." },
+        { "vs": "Impressionism", "text": "No outlines, and form is modelled with broken colour." }
+      ],
+      "works": ["Q1764395", "Q500951", "Q7617093", "Q5745603"]
+    },
+    {
+      "movement": "Q166713",
+      "era": "c. 1886 to 1905",
+      "summary": "A loose label for painters who kept Impressionism's bright colour but pushed beyond capturing light: towards structure (Cézanne), emotion (Van Gogh) or symbol (Gauguin).",
+      "cues": [
+        "Thick, directional brushstrokes or blocks of colour",
+        "Bold outlines and flattened forms",
+        "Colour used for expression or symbol, not just as observed",
+        "Tilted perspective and simplified shapes"
+      ],
+      "mistakes": [
+        { "vs": "Impressionism", "text": "Records what the eye sees in a moment, with soft, broken strokes. Post-Impressionism adds swirling energy, solid geometry or symbolic colour." },
+        { "vs": "Fauvism and Expressionism", "text": "Push the same ideas further, with colour that abandons nature entirely." }
+      ],
+      "works": ["Q45585", "Q1025704", "Q682750", "Q890678", "Q3607521", "Q3873324"]
+    },
+    {
+      "movement": "Q164800",
+      "era": "c. 1880 to 1910",
+      "summary": "Symbolists turned away from realism to paint dreams, myths and states of the soul, steeped in mystery.",
+      "cues": [
+        "Mythological and biblical subjects charged with mystery",
+        "Jewel-like, encrusted detail or a dreamlike haze",
+        "Femmes fatales, death, sleep and the occult",
+        "Otherworldly light and ornamental surfaces"
+      ],
+      "mistakes": [
+        { "vs": "Academic art", "text": "Paints myths clearly and literally; Symbolism makes them strange and ambiguous." },
+        { "vs": "Pre-Raphaelite Brotherhood", "text": "Shares the themes but is sharper and more naturalistic." }
+      ],
+      "works": ["Q6314660", "Q17491572", "Q17491659", "Q5807521"]
+    },
+    {
+      "movement": "Q34636",
+      "era": "c. 1890 to 1910",
+      "summary": "An international decorative style based on the flowing lines of plants, flowers and hair, used in posters, buildings and paintings alike.",
+      "cues": [
+        "Long, sinuous whiplash curves",
+        "Flat decorative patterns and gold leaf",
+        "Elegant women framed by ornament",
+        "Strong graphic outlines, like a poster"
+      ],
+      "mistakes": [
+        { "vs": "Vienna Secession", "text": "Austria's version, overlapping heavily through Klimt; it is more geometric and heavier on gold." },
+        { "vs": "Symbolism", "text": "Shares the dreamy themes but is less ornamental and more painterly." }
+      ],
+      "works": ["Q698487", "Q17001535", "Q28001663", "Q4889277", "Q9018943"]
+    },
+    {
+      "movement": "Q208208",
+      "era": "c. 1897 to 1910",
+      "summary": "In 1897 Klimt and other Viennese artists broke from the conservative academy to found an exhibition society devoted to modern art and design.",
+      "cues": [
+        "Gold and silver leaf combined with oil paint",
+        "Figures merging into flat, mosaic-like patterns",
+        "Square canvases and densely patterned landscapes",
+        "Sensual, allegorical subjects"
+      ],
+      "mistakes": [
+        { "vs": "Art Nouveau", "text": "The French style flows in curves; the Viennese one is more geometric and heavier on gold." },
+        { "vs": "Expressionism", "text": "Grew out of it in Vienna (Schiele) and dropped the ornament for raw emotion." }
+      ],
+      "works": ["Q354396", "Q16917809", "Q3879244", "Q19912809", "Q124356656"]
+    },
+    {
+      "movement": "Q281108",
+      "era": "c. 1885 onwards",
+      "summary": "Art by self-taught painters without academic training, admired by the avant-garde for its directness and invention.",
+      "cues": [
+        "Flat perspective, with figures that do not quite sit in their space",
+        "Patient, repetitive detail, such as every leaf in a jungle",
+        "Bright, clear colours and crisp outlines",
+        "Stiff, frontal poses and dreamlike settings"
+      ],
+      "mistakes": [
+        { "vs": "Post-Impressionism", "text": "Simplifies forms on purpose, with loose brushwork; Naïve painters work slowly, with smooth surfaces and earnest detail." },
+        { "vs": "Surrealism", "text": "Naïve dream scenes are sincere and unplanned, not deliberately uncanny." }
+      ],
+      "works": ["Q1219263", "Q960447", "Q548141", "Q3207251", "Q3319184"]
+    },
+    {
+      "movement": "Q166593",
+      "era": "c. 1905 to 1910",
+      "summary": "Matisse, Derain and friends shocked the 1905 Salon d'Automne with colour so wild that a critic called them les fauves, the wild beasts.",
+      "cues": [
+        "Pure, unmixed colour straight from the tube",
+        "Arbitrary colour: green faces, red trees, orange shadows",
+        "Broad, loose brushstrokes with bare canvas showing",
+        "Simplified forms with little shading"
+      ],
+      "mistakes": [
+        { "vs": "Post-Impressionism", "text": "Uses expressive colour but keeps some naturalism; the Fauves abandon it with joy." },
+        { "vs": "Expressionism", "text": "Uses similar colour for harsh, anxious effects rather than delight." }
+      ],
+      "works": ["Q1437492", "Q921429", "Q2902188", "Q3745698", "Q16937070"]
+    },
+    {
+      "movement": "Q80113",
+      "era": "c. 1905 to 1925",
+      "summary": "Mainly in Germany and Austria, Expressionists distorted form and colour to express inner feeling, often anxiety, rather than outward appearance.",
+      "cues": [
+        "Harsh, clashing colours and jagged lines",
+        "Distorted, angular or mask-like figures",
+        "Raw, rough brushwork",
+        "Themes of alienation, the city, sexuality and spirituality"
+      ],
+      "mistakes": [
+        { "vs": "Fauvism", "text": "Uses bold colour for joy and decoration; Expressionism uses it for tension." },
+        { "vs": "Post-Impressionism", "text": "Van Gogh and Munch were forerunners: still observed scenes, less distortion." }
+      ],
+      "works": ["Q19883652", "Q1197647", "Q1555137", "Q18208623", "Q2972870", "Q24953623"]
+    },
+    {
+      "movement": "Q42934",
+      "era": "c. 1907 to 1920",
+      "summary": "Picasso and Braque broke objects into geometric facets seen from several viewpoints at once, overturning five centuries of perspective.",
+      "cues": [
+        "Objects fractured into flat planes and angular facets",
+        "Several viewpoints combined in one image",
+        "Muted browns, greys and greens early on, flat collage-like shapes later",
+        "Still lifes of bottles, guitars, newspapers and pipes"
+      ],
+      "mistakes": [
+        { "vs": "Futurism", "text": "Borrows the fragmented look but adds motion and speed." },
+        { "vs": "Abstract art", "text": "Goes further and drops recognisable objects altogether." }
+      ],
+      "works": ["Q6461080", "Q3399451", "Q19922091", "Q6529190", "Q17003030"]
+    },
+    {
+      "movement": "Q131221",
+      "era": "c. 1909 to 1918",
+      "summary": "Italian artists who worshipped speed, machines and the modern city, and tried to paint movement itself.",
+      "cues": [
+        "Repeated, blurred forms that show motion over time",
+        "Lines of force and dynamic diagonals",
+        "Cities, trains, crowds and riots",
+        "Bright, clashing colour and fragmented shapes"
+      ],
+      "mistakes": [
+        { "vs": "Cubism", "text": "Still and analytical, where Futurism is all motion and noise." },
+        { "vs": "Expressionism", "text": "Distorts for emotion rather than to show speed and machines." }
+      ],
+      "works": ["Q587514", "Q3937080", "Q3230384", "Q4014789"]
+    },
+    {
+      "movement": "Q191970",
+      "era": "c. 1915 to 1925",
+      "summary": "Kazimir Malevich's radical abstraction: simple geometric shapes floating on white, in search of what he called the supremacy of pure feeling.",
+      "cues": [
+        "Squares, rectangles, circles and crosses",
+        "A white or off-white background, like empty space",
+        "Shapes floating at angles, free of any grid",
+        "A limited palette of black, red, yellow and blue"
+      ],
+      "mistakes": [
+        { "vs": "De Stijl", "text": "Also geometric, but locked into a strict grid of horizontal and vertical lines. Suprematist shapes float and tilt." },
+        { "vs": "Abstract art", "text": "Kandinsky's abstraction is looser, curvier and more musical." }
+      ],
+      "works": ["Q1170315", "Q579455", "Q1523466", "Q28548384", "Q19934450"]
+    },
+    {
+      "movement": "Q207445",
+      "era": "c. 1917 to 1931",
+      "summary": "A Dutch movement led by Piet Mondrian and Theo van Doesburg that sought universal harmony through pure abstraction.",
+      "cues": [
+        "Only horizontal and vertical lines",
+        "Primary colours (red, yellow, blue) plus black, white and grey",
+        "Thick black lines dividing the canvas into rectangles",
+        "Asymmetric balance"
+      ],
+      "mistakes": [
+        { "vs": "Suprematism", "text": "Shapes tilt and float, where De Stijl stays strictly at right angles." },
+        { "vs": "Abstract art", "text": "Kandinsky's abstraction is looser, curvier and more musical." }
+      ],
+      "works": ["Q19609193", "Q15965694", "Q18710661", "Q2915406"]
+    },
+    {
+      "movement": "Q128115",
+      "era": "c. 1910 onwards",
+      "summary": "Art that does not depict recognisable things and relies on colour, line and shape alone. Kandinsky is often called its pioneer.",
+      "cues": [
+        "No recognisable subject, or only faint traces of one",
+        "Colour and line treated like music",
+        "Explosive, overlapping shapes or careful geometry",
+        "Titles like Composition or Improvisation"
+      ],
+      "mistakes": [
+        { "vs": "Suprematism and De Stijl", "text": "Geometric branches of abstraction with strict rules: floating shapes, or a right-angled grid." },
+        { "vs": "Expressionism", "text": "Distorts the visible world but still shows it." }
+      ],
+      "works": ["Q2990634", "Q16543389", "Q3609042", "Q4010255", "Q19919146"]
+    },
+    {
+      "movement": "Q15838173",
+      "era": "c. 1928 to 1945",
+      "summary": "Midwestern American painters rejected European modernism to celebrate rural and small-town America.",
+      "cues": [
+        "Farmers, farmhouses and rolling cultivated hills",
+        "Smooth, crisp, almost doll-like stylisation",
+        "Clear, bright light and simplified, rounded forms",
+        "Gentle satire of, or nostalgia for, American life"
+      ],
+      "mistakes": [
+        { "vs": "American realism", "text": "Hopper's lonely modern cities are sober and observed; Regionalism is rural, stylised and folksy." },
+        { "vs": "Naïve art", "text": "Regionalists were trained painters; the doll-like smoothness is a deliberate style." }
+      ],
+      "works": ["Q464782", "Q5227954", "Q51829816", "Q62066852", "Q37833283"]
+    },
+    {
+      "movement": "Q4745527",
+      "era": "c. 1900 to 1950",
+      "summary": "American painters depicted contemporary life as they found it: cities, diners, gas stations and empty streets.",
+      "cues": [
+        "Ordinary urban or roadside settings",
+        "Strong, raking light and long shadows",
+        "Isolated figures who do not interact",
+        "The simplified geometry of buildings and windows"
+      ],
+      "mistakes": [
+        { "vs": "Regionalism", "text": "Rural and nostalgic, where American realism is urban and quietly lonely." },
+        { "vs": "Realism", "text": "French Realism of the 1850s is darker and focused on labour." }
+      ],
+      "works": ["Q83872", "Q3547037", "Q15734146", "Q21655444"]
+    }
+  ]
+}

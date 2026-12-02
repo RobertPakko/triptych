@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "data:fetch": "node scripts/fetch-candidates.mjs",
-    "data:build": "node scripts/build-puzzles.mjs"
+    "data:build": "node scripts/build-puzzles.mjs && node scripts/build-learn.mjs",
+    "data:sizes": "node scripts/fetch-learn-sizes.mjs"
   },
   "dependencies": {
     "@mantine/core": "^9.8.2",
@@ -24,6 +25,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "image-size": "^2.3.0",
     "postcss": "^8.5.34",
     "postcss-preset-mantine": "^1.18.0",
     "postcss-simple-vars": "^7.0.1",

@@ -1,0 +1,170 @@
+.viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  /* Deep red gallery paint, lit from above. */
+  background:
+    radial-gradient(ellipse 120% 70% at 50% 0%, rgb(255 220 180 / 0.1), transparent 70%),
+    #4a1a1e;
+}
+
+.wrapper {
+  width: 100% !important;
+  height: 100% !important;
+  cursor: grab;
+}
+
+.wrapper:active {
+  cursor: grabbing;
+}
+
+/* A faint damask pattern on the wall itself, so it pans with the paintings. */
+.wall {
+  position: relative;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgb(0 0 0 / 0.1) 0 18%, transparent 19%),
+    radial-gradient(circle at 0 0, rgb(255 255 255 / 0.03) 0 22%, transparent 23%),
+    radial-gradient(circle at 100% 100%, rgb(255 255 255 / 0.03) 0 22%, transparent 23%),
+    radial-gradient(circle at 100% 0, rgb(255 255 255 / 0.03) 0 22%, transparent 23%),
+    radial-gradient(circle at 0 100%, rgb(255 255 255 / 0.03) 0 22%, transparent 23%);
+  background-size: 64px 64px;
+}
+
+/*
+ * A frame: the painting sits inside a moulding of `--frame` thickness. The style is picked
+ * per frame (gilt, walnut, ebony), as on a real salon wall.
+ */
+.frame {
+  all: unset;
+  position: absolute;
+  box-sizing: border-box;
+  padding: var(--frame);
+  cursor: pointer;
+  box-shadow:
+    0 2px 3px rgb(0 0 0 / 0.45),
+    0 16px 34px rgb(0 0 0 / 0.5);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.frame:hover {
+  transform: translateY(-3px);
+}
+
+.frame:focus-visible {
+  outline: 3px solid #f3dc95;
+  outline-offset: 6px;
+}
+
+.frame[data-frame='gilt'] {
+  background:
+    linear-gradient(135deg, #f6e3a1 0%, #b68a3c 22%, #f1d483 45%, #94692a 70%, #e0bf6c 100%);
+  box-shadow:
+    inset 0 0 0 2px rgb(110 75 20 / 0.7),
+    inset 0 0 0 5px rgb(250 230 160 / 0.35),
+    inset 0 0 10px 6px rgb(90 60 10 / 0.35),
+    0 2px 3px rgb(0 0 0 / 0.45),
+    0 16px 34px rgb(0 0 0 / 0.5);
+}
+
+.frame[data-frame='walnut'] {
+  background:
+    repeating-linear-gradient(100deg, rgb(255 255 255 / 0.04) 0 3px, transparent 3px 9px),
+    linear-gradient(135deg, #7a4a2a, #4a2a16 40%, #6b3f22 70%, #3a1f10);
+  box-shadow:
+    inset 0 0 0 2px rgb(20 10 4 / 0.7),
+    inset 0 0 0 5px rgb(200 150 90 / 0.25),
+    0 2px 3px rgb(0 0 0 / 0.45),
+    0 16px 34px rgb(0 0 0 / 0.5);
+}
+
+.frame[data-frame='ebony'] {
+  background: linear-gradient(135deg, #3a3633, #121110 45%, #2a2725);
+  box-shadow:
+    inset 0 0 0 2px #000,
+    inset 0 0 0 4px rgb(255 255 255 / 0.08),
+    0 2px 3px rgb(0 0 0 / 0.45),
+    0 16px 34px rgb(0 0 0 / 0.5);
+}
+
+/* The painting, with a thin gold lip where it meets the frame. */
+.canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #2a2420;
+  box-shadow: 0 0 0 2px #c9a24f;
+}
+
+.frame[data-frame='gilt'] .canvas {
+  box-shadow: 0 0 0 2px #6e4b14;
+}
+
+.canvas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 8px rgb(0 0 0 / 0.5);
+  pointer-events: none;
+}
+
+.canvas img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * A brass plate screwed to the bottom rail, the movement engraved into it. Aged, brushed
+ * brass rather than a mirror shine: flat colour, a faint grain, a slight bevel at the edges,
+ * and letters cut in and filled dark, catching a hairline of light on their lower edge.
+ */
+.plaque {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--frame) / 2);
+  translate: -50% 50%;
+  max-width: calc(100% - 10px);
+  padding: 3px 13px 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #2a1f0e;
+  text-shadow:
+    0 1px 0 rgb(240 220 170 / 0.35),
+    0 -0.5px 0 rgb(40 28 8 / 0.4);
+  background:
+    /* Slotted screw heads. */
+    linear-gradient(60deg, transparent 45%, rgb(50 36 12 / 0.7) 46% 54%, transparent 55%) 3px 50% / 5px 5px no-repeat,
+    linear-gradient(60deg, transparent 45%, rgb(50 36 12 / 0.7) 46% 54%, transparent 55%) calc(100% - 3px) 50% / 5px 5px no-repeat,
+    radial-gradient(circle, #9c8452 0 1.8px, #5a4520 2.1px 2.5px, transparent 2.7px) 3px 50% / 5px 5px no-repeat,
+    radial-gradient(circle, #9c8452 0 1.8px, #5a4520 2.1px 2.5px, transparent 2.7px) calc(100% - 3px) 50% / 5px 5px no-repeat,
+    /* Brushed grain. */
+    repeating-linear-gradient(90deg, rgb(255 245 220 / 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(60 40 10 / 0.05) 0 2px, transparent 2px 7px),
+    /* Patinated brass, a touch lighter where the gallery lights fall. */
+    linear-gradient(180deg, #c4a771 0%, #b39660 50%, #a1864f 100%);
+  border-radius: 1px;
+  box-shadow:
+    inset 0 1px 0 rgb(245 228 185 / 0.45),
+    inset 0 -1px 0 rgb(60 42 12 / 0.5),
+    inset 1px 0 0 rgb(245 228 185 / 0.2),
+    inset -1px 0 0 rgb(60 42 12 / 0.3),
+    0 1px 1.5px rgb(0 0 0 / 0.55);
+}
+
+.tools {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 1;
+}

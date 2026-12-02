@@ -5,8 +5,8 @@ import {
   IconArchive,
   IconArrowLeft,
   IconArrowRight,
-  IconCheck,
   IconBulb,
+  IconCheck,
   IconChevronDown,
   IconChevronRight,
   IconCopy,
@@ -200,12 +200,19 @@ interface RevealProps {
   onNext: () => void;
   /** Icon for the button; defaults to a forward arrow on the right. */
   backIcon?: boolean;
+  /** Opens the movement's explainer; offered when the movement guess was wrong. */
+  onExplain?: () => void;
 }
 
-export function RoundReveal({ round, result, nextLabel, onNext, backIcon }: RevealProps) {
+export function RoundReveal({ round, result, nextLabel, onNext, backIcon, onExplain }: RevealProps) {
   return (
     <Stack gap="md">
       <Verdict label="Movement" correct={result.movementCorrect} answer={round.movement.name} guess={nameOf(movements, result.movementGuess)} />
+      {!result.movementCorrect && onExplain && (
+        <Button variant="light" leftSection={<IconBulb size={18} />} onClick={onExplain} className={classes.explain}>
+          How can you tell?
+        </Button>
+      )}
       <Verdict
         label={result.artistCorrect ? 'Artist · bonus star!' : 'Artist · bonus'}
         correct={result.artistCorrect}

@@ -1,9 +1,12 @@
-import { useRef, useState, type MouseEvent, type PointerEvent } from 'react';
-import { ActionIcon, Anchor, Group, Loader, Modal, Text } from '@mantine/core';
+import { useRef, type MouseEvent, type PointerEvent } from 'react';
+import { ActionIcon, Anchor, CloseButton, Group, Text } from '@mantine/core';
 import { IconZoomIn, IconZoomOut, IconZoomReset } from '@tabler/icons-react';
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
 import { thumb } from '../game/puzzles';
 import type { Work } from '../game/types';
+import { morphOrigin } from '../morph';
+import { ArtImage } from './ArtImage';
+import { Lightbox } from './Lightbox';
 import classes from './ArtworkViewer.module.css';
 
 interface Props {
@@ -12,13 +15,17 @@ interface Props {
   onClose: () => void;
 }
 
-/** Full-screen pan/zoom viewer. Loads a large Commons thumbnail, never the (possibly huge) original. */
+/**
+ * Full-screen pan/zoom viewer. It opens on the thumbnail the player clicked (zooming up from
+ * it, see morph.ts) and sharpens to a large Commons thumbnail, never the possibly huge original.
+ */
 export function ArtworkViewer({ work, revealed, onClose }: Props) {
-  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
-  const src = work ? thumb(work.image, 2560) : '';
   // Where the last press started, so a click on the backdrop closes but a pan that ends there doesn't.
   const pressAt = useRef<{ x: number; y: number } | null>(null);
-  const imageRef = useRef<HTMLImageElement>(null);
+  const imageRef = useRef<HTMLDivElement>(null);
+  if (!work) return null;
+
+  const origin = morphOrigin(work.id);
   const stageProps = {
     onPointerDown: (e: PointerEvent) => (pressAt.current = { x: e.clientX, y: e.clientY }),
     onClick: (e: MouseEvent) => {
@@ -32,48 +39,44 @@ export function ArtworkViewer({ work, revealed, onClose }: Props) {
   };
 
   return (
-    <Modal
-      opened={!!work}
-      onClose={onClose}
-      fullScreen
-      padding={0}
-      withCloseButton={false}
-      classNames={{ content: classes.content, body: classes.body }}
-      transitionProps={{ transition: 'fade', duration: 150 }}
-    >
-      {work && (
-        <TransformWrapper key={work.id} minScale={1} maxScale={8} doubleClick={{ mode: 'toggle', step: 2.5 }} centerOnInit>
-          {({ zoomIn, zoomOut, resetTransform }) => (
-            <>
-              <div className={classes.toolbar}>
-                <Text c="gray.3" fz="sm" lineClamp={1} style={{ flex: 1 }}>
-                  {work.title}
-                  {work.year && `, ${work.year}`}
-                  {/* Commons file names often name the artist, so the link waits for the reveal. */}
-                  {revealed && (
-                    <>
-                      {' · '}
-                      <Anchor href={work.source} target="_blank" rel="noreferrer" c="gray.4" fz="sm">
-                        Wikimedia Commons
-                      </Anchor>
-                    </>
-                  )}
-                </Text>
-                <Group gap={6} wrap="nowrap">
-                  <ActionIcon variant="subtle" color="gray" c="gray.3" className={classes.tool} onClick={() => zoomOut()} aria-label="Zoom out"><IconZoomOut /></ActionIcon>
-                  <ActionIcon variant="subtle" color="gray" c="gray.3" className={classes.tool} onClick={() => resetTransform()} aria-label="Reset zoom"><IconZoomReset /></ActionIcon>
-                  <ActionIcon variant="subtle" color="gray" c="gray.3" className={classes.tool} onClick={() => zoomIn()} aria-label="Zoom in"><IconZoomIn /></ActionIcon>
-                  <Modal.CloseButton className={classes.tool} c="gray.3" variant="subtle" size="lg" aria-label="Close" />
-                </Group>
-              </div>
-              {loadedSrc !== src && <Loader color="gray.5" className={classes.loader} />}
-              <TransformComponent wrapperClass={classes.stage} contentClass={classes.stageContent} wrapperProps={stageProps}>
-                <img ref={imageRef} src={src} alt={work.title} className={classes.image} onLoad={() => setLoadedSrc(src)} />
-              </TransformComponent>
-            </>
-          )}
-        </TransformWrapper>
-      )}
-    </Modal>
+    <Lightbox label={work.title} onClose={onClose} className={classes.root}>
+      <TransformWrapper key={work.id} minScale={1} maxScale={8} doubleClick={{ mode: 'toggle', step: 2.5 }} centerOnInit>
+        {({ zoomIn, zoomOut, resetTransform }) => (
+          <>
+            <div className={classes.toolbar}>
+              <Text c="gray.3" fz="sm" lineClamp={1} style={{ flex: 1 }}>
+                {work.title}
+                {work.year && `, ${work.year}`}
+                {/* Commons file names often name the artist, so the link waits for the reveal. */}
+                {revealed && (
+                  <>
+                    {' · '}
+                    <Anchor href={work.source} target="_blank" rel="noreferrer" c="gray.4" fz="sm">
+                      Wikimedia Commons
+                    </Anchor>
+                  </>
+                )}
+              </Text>
+              <Group gap={6} wrap="nowrap">
+                <ActionIcon variant="subtle" color="gray" c="gray.3" className={classes.tool} onClick={() => zoomOut()} aria-label="Zoom out"><IconZoomOut /></ActionIcon>
+                <ActionIcon variant="subtle" color="gray" c="gray.3" className={classes.tool} onClick={() => resetTransform()} aria-label="Reset zoom"><IconZoomReset /></ActionIcon>
+                <ActionIcon variant="subtle" color="gray" c="gray.3" className={classes.tool} onClick={() => zoomIn()} aria-label="Zoom in"><IconZoomIn /></ActionIcon>
+                <CloseButton className={classes.tool} c="gray.3" variant="subtle" size="lg" aria-label="Close" onClick={onClose} />
+              </Group>
+            </div>
+            <TransformComponent wrapperClass={classes.stage} contentClass={classes.stageContent} wrapperProps={stageProps}>
+              <ArtImage
+                ref={imageRef}
+                src={thumb(work.image, 2560)}
+                low={origin?.src}
+                aspect={origin?.aspect || undefined}
+                alt={work.title}
+                morph
+              />
+            </TransformComponent>
+          </>
+        )}
+      </TransformWrapper>
+    </Lightbox>
   );
 }
