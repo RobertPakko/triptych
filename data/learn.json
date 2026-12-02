@@ -420,10 +420,16 @@
         "Strong graphic outlines, like a poster"
       ],
       "mistakes": [
-        { "vs": "Vienna Secession", "text": "Austria's version, overlapping heavily through Klimt; it is more geometric and heavier on gold." },
+        { "vs": "Vienna Secession", "text": "Austria's version, best known through Klimt's golden paintings; it is more geometric and heavier on gold." },
         { "vs": "Symbolism", "text": "Shares the dreamy themes but is less ornamental and more painterly." }
       ],
-      "works": ["Q698487", "Q17001535", "Q28001663", "Q4889277", "Q9018943"]
+      "works": [
+        { "file": "Mucha-job.jpg", "title": "Job", "artist": "Alphonse Mucha", "year": 1896 },
+        { "file": "Alfons Mucha - The Seasons, 1896.jpg", "title": "The Seasons", "artist": "Alphonse Mucha", "year": 1896 },
+        { "file": "Amsterdam - Stedelijk Museum - Jan Toorop (1858-1928) - Delft Salad Oil ('Delftsche Slaolie') (C N-3) 1894.jpg", "title": "Delftsche Slaolie", "artist": "Jan Toorop", "year": 1894 },
+        "Q9018943",
+        "Q4889277"
+      ]
     },
     {
       "movement": "Q208208",
@@ -439,7 +445,13 @@
         { "vs": "Art Nouveau", "text": "The French style flows in curves; the Viennese one is more geometric and heavier on gold." },
         { "vs": "Expressionism", "text": "Grew out of it in Vienna (Schiele) and dropped the ornament for raw emotion." }
       ],
-      "works": ["Q354396", "Q16917809", "Q3879244", "Q19912809", "Q124356656"]
+      "works": [
+        "Q354396",
+        "Q698487",
+        "Q3879244",
+        "Q19912809",
+        { "file": "Kolo Moser - Plakat - 1902.jpeg", "title": "Poster for the 13th Secession Exhibition", "artist": "Koloman Moser", "year": 1902 }
+      ]
     },
     {
       "movement": "Q281108",

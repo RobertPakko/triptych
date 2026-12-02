@@ -15,7 +15,7 @@ const NAV = [
 /** Links to the secondary pages; shared by the home page and the shell's header. */
 export function SiteNav() {
   return (
-    <Group gap={4} component="nav" aria-label="Pages">
+    <Group gap={4} justify="center" component="nav" aria-label="Pages">
       {NAV.map(({ to, label, icon: Icon }) => (
         <NavLink key={to} to={to} className={classes.navLink}>
           <Icon size={16} />

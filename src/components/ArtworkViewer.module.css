@@ -44,3 +44,10 @@
 .tool:hover {
   background: rgb(255 255 255 / 0.12);
 }
+
+/* Touch screens pinch to zoom, so only the reset button is worth the space there. */
+@media (hover: none) and (pointer: coarse) {
+  .zoomStep {
+    display: none !important;
+  }
+}

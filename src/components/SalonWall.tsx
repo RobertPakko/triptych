@@ -123,9 +123,9 @@ export function SalonWall({ movements, onOpen }: Props) {
                 </div>
               </TransformComponent>
               <div className={classes.tools}>
-                <ActionIcon variant="filled" color="dark" radius="xl" size="lg" onClick={() => zoomOut()} aria-label="Zoom out"><IconZoomOut size={18} /></ActionIcon>
+                <ActionIcon variant="filled" color="dark" radius="xl" size="lg" className={classes.zoomStep} onClick={() => zoomOut()} aria-label="Zoom out"><IconZoomOut size={18} /></ActionIcon>
                 <ActionIcon variant="filled" color="dark" radius="xl" size="lg" onClick={() => resetTransform()} aria-label="Reset view"><IconZoomReset size={18} /></ActionIcon>
-                <ActionIcon variant="filled" color="dark" radius="xl" size="lg" onClick={() => zoomIn()} aria-label="Zoom in"><IconZoomIn size={18} /></ActionIcon>
+                <ActionIcon variant="filled" color="dark" radius="xl" size="lg" className={classes.zoomStep} onClick={() => zoomIn()} aria-label="Zoom in"><IconZoomIn size={18} /></ActionIcon>
               </div>
             </>
           )}

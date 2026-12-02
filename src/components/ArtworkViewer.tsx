@@ -58,9 +58,9 @@ export function ArtworkViewer({ work, revealed, onClose }: Props) {
                 )}
               </Text>
               <Group gap={6} wrap="nowrap">
-                <ActionIcon variant="subtle" color="gray" c="gray.3" className={classes.tool} onClick={() => zoomOut()} aria-label="Zoom out"><IconZoomOut /></ActionIcon>
+                <ActionIcon variant="subtle" color="gray" c="gray.3" className={`${classes.tool} ${classes.zoomStep}`} onClick={() => zoomOut()} aria-label="Zoom out"><IconZoomOut /></ActionIcon>
                 <ActionIcon variant="subtle" color="gray" c="gray.3" className={classes.tool} onClick={() => resetTransform()} aria-label="Reset zoom"><IconZoomReset /></ActionIcon>
-                <ActionIcon variant="subtle" color="gray" c="gray.3" className={classes.tool} onClick={() => zoomIn()} aria-label="Zoom in"><IconZoomIn /></ActionIcon>
+                <ActionIcon variant="subtle" color="gray" c="gray.3" className={`${classes.tool} ${classes.zoomStep}`} onClick={() => zoomIn()} aria-label="Zoom in"><IconZoomIn /></ActionIcon>
                 <CloseButton className={classes.tool} c="gray.3" variant="subtle" size="lg" aria-label="Close" onClick={onClose} />
               </Group>
             </div>
