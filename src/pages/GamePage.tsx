@@ -12,6 +12,7 @@ import { learnById, withoutUnplayed } from '../game/learn';
 import type { GameProgress, Work } from '../game/types';
 import { morphClose, morphOpen, morphOrigin } from '../morph';
 import { usePageTitle } from '../usePageTitle';
+import type { SalonReturn } from './LearnPage';
 import classes from './GamePage.module.css';
 
 /**
@@ -190,7 +191,7 @@ export function GamePage() {
                     {...explainProps}
                   />
                 ) : (
-                  <GuessForm key={index} onSubmit={submit} />
+                  <GuessForm key={index} round={index + 1} onSubmit={submit} />
                 )}
               </Stack>
             </div>
@@ -219,7 +220,11 @@ export function GamePage() {
               : guessLearn && { movement: guessLearn, label: `You guessed ${guessLearn.name}. See how it compares` }
           }
           onCompare={(m) => navigate(location.pathname, { state: { ...nav, learn: m.id } satisfies NavState, replace: true })}
-          onExplore={() => navigate('/learn')}
+          onExplore={() =>
+            navigate('/learn', {
+              state: { returnTo: location.pathname, returnLabel: finished ? 'Back to your score' : 'Back to the game' } satisfies SalonReturn,
+            })
+          }
           onClose={() => morphClose(() => navigate(-1))}
         />
       )}

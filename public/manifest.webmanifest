@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Triptych",
   "short_name": "Triptych",
-  "description": "A daily art guessing game. Three works, one artist, one movement.",
+  "description": "A daily art guessing game. Name the movement behind three works of art, five rounds a day.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
