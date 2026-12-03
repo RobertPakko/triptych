@@ -30,6 +30,44 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <script>
+      // The installed app behaves like an app: no pinch-zoom of the whole page (almost always a
+      // slip). A browser tab keeps it. This marks the root `data-installed`, and global.css turns
+      // zoom off from that mark with touch-action, which every engine honours; the viewport tag and
+      // WebKit's gesture events are belt and braces for older engines. The paintings' own zoom
+      // (react-zoom-pan-pinch) runs on touch events, so it is unaffected. Asked at the time rather
+      // than once, since Chromium's "Open in app" moves a live tab into an app window.
+      try {
+        var standaloneQuery = window.matchMedia('(display-mode: standalone)');
+        var installed = function () {
+          return standaloneQuery.matches || window.navigator.standalone === true;
+        };
+        var viewport = document.querySelector('meta[name="viewport"]');
+        var browserViewport = viewport.getAttribute('content');
+        var fitViewport = function () {
+          document.documentElement.toggleAttribute('data-installed', installed());
+          viewport.setAttribute(
+            'content',
+            installed() ? browserViewport + ', maximum-scale=1.0, user-scalable=no' : browserViewport,
+          );
+        };
+        fitViewport();
+        standaloneQuery.addEventListener('change', fitViewport);
+        var refuse = function (event) {
+          if (installed()) event.preventDefault();
+        };
+        document.addEventListener('gesturestart', refuse, { passive: false });
+        document.addEventListener(
+          'touchmove',
+          function (event) {
+            // `scale` is WebKit's: anything but 1 is a pinch under way.
+            if (event.scale !== undefined && event.scale !== 1) refuse(event);
+          },
+          { passive: false },
+        );
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

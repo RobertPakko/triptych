@@ -10,6 +10,13 @@ body,
   min-height: 100%;
 }
 
+/* The installed app is an app: no pinch-zoom of the page. The inline script in index.html sets
+ * `data-installed` only in an installed window; a browser tab keeps it. touch-action is intersected
+ * down the tree, so the painting viewers (touch-action: none, zoomed by their own JS) still pinch. */
+:root[data-installed] {
+  touch-action: pan-x pan-y;
+}
+
 body {
   background: var(--tt-paper);
   color: var(--tt-ink);
