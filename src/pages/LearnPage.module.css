@@ -1,16 +1,7 @@
 .page {
   display: flex;
   flex-direction: column;
-  position: relative;
   height: 100dvh;
   background: var(--tt-paper);
 }
 
-/* Back to the game, opposite the wall's zoom controls. */
-.back {
-  position: absolute;
-  left: 16px;
-  bottom: 16px;
-  z-index: 2;
-  box-shadow: 0 4px 16px rgb(0 0 0 / 0.35);
-}

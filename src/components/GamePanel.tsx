@@ -15,8 +15,7 @@ import {
   IconStarFilled,
   IconX,
 } from '@tabler/icons-react';
-import { Link, useLocation } from 'react-router';
-import type { SalonReturn } from '../pages/LearnPage';
+import { Link } from 'react-router';
 import { artists, bonusScore, MAX_SCORE, movements, movementScore, ROUNDS_PER_DAY, shareText, totalScore } from '../game/puzzles';
 import { type Community, communityEnabled, loadCommunity, standing } from '../game/community';
 import { ChoiceLabCard } from './ChoiceLabCard';
@@ -96,9 +95,7 @@ function ExpandableCard({ className, badge, title, children }: ExpandableCardPro
 }
 
 /** Movement is the main guess; the artist is an optional bonus point (an empty string if skipped). */
-export function GuessForm({ round, onSubmit }: { round: number; onSubmit: (artist: string, movement: string) => void }) {
-  const location = useLocation();
-  const salonState: SalonReturn = { returnTo: location.pathname, returnLabel: `Back to round ${round}` };
+export function GuessForm({ onSubmit, onSalon }: { onSubmit: (artist: string, movement: string) => void; onSalon: () => void }) {
   const artistData = useMemo(() => toData(artists), []);
   const movementData = useMemo(() => toData(movements), []);
   const [artist, setArtist] = useState<string | null>(null);
@@ -136,7 +133,7 @@ export function GuessForm({ round, onSubmit }: { round: number; onSubmit: (artis
             </Badge>
           }
         >
-          <Button component={Link} to="/learn" state={salonState} variant="default" fullWidth leftSection={<IconBuildingBank size={18} />}>
+          <Button onClick={onSalon} variant="default" fullWidth leftSection={<IconBuildingBank size={18} />}>
             Explore movements in the salon
           </Button>
         </ExpandableCard>
