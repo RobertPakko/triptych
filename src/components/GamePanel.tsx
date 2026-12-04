@@ -20,11 +20,21 @@ import { artists, bonusScore, MAX_SCORE, movements, movementScore, ROUNDS_PER_DA
 import { type Community, communityEnabled, loadCommunity, standing } from '../game/community';
 import { ChoiceLabCard } from './ChoiceLabCard';
 import { foldedFilter } from '../game/search';
+import { learnMovements } from '../game/learn';
 import type { Option, Round, RoundResult } from '../game/types';
 import classes from './GamePanel.module.css';
 
 const toData = (opts: Option[]) => opts.map((o) => ({ value: o.id, label: o.name }));
 const nameOf = (opts: Option[], id: string) => opts.find((o) => o.id === id)?.name ?? id;
+
+/**
+ * The movement suggestions are the salon's movements, so every option has a page to learn from
+ * (and every answer is one of them: data:build checks it). The fuller `movements` list stays for
+ * naming guesses made before the suggestions were trimmed.
+ */
+const salonOptions: Option[] = learnMovements
+  .map(({ id, name }) => ({ id, name }))
+  .sort((a, b) => a.name.localeCompare(b.name));
 
 /** One dot per round, coloured by points. With `onSelect` (a finished game) each dot opens its round. */
 export function RoundDots({ results, current, onSelect }: { results: RoundResult[]; current: number; onSelect?: (i: number) => void }) {
@@ -97,7 +107,7 @@ function ExpandableCard({ className, badge, title, children }: ExpandableCardPro
 /** Movement is the main guess; the artist is an optional bonus point (an empty string if skipped). */
 export function GuessForm({ onSubmit, onSalon }: { onSubmit: (artist: string, movement: string) => void; onSalon: () => void }) {
   const artistData = useMemo(() => toData(artists), []);
-  const movementData = useMemo(() => toData(movements), []);
+  const movementData = useMemo(() => toData(salonOptions), []);
   const [artist, setArtist] = useState<string | null>(null);
   const [movement, setMovement] = useState<string | null>(null);
   // Desktop: the panel is the bottom-right quadrant, so open upward. Phones: the form is at the
