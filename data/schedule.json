@@ -6,6 +6,9 @@
     "Q500812"
   ],
   "workOverrides": {
+    "Q45585": {
+      "image": "Vincent van Gogh Starry Night.jpg"
+    },
     "Q3208135": {
       "year": 1899
     },

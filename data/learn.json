@@ -67,6 +67,29 @@
       "works": ["Q4501499", { "id": "Q110561954", "title": "Pope John VII Presenting His Church" }, { "id": "Q110491618", "title": "Annunciation to Anne" }, "Q1810000", { "id": "Q60745622", "title": "Icon of the Virgin and Child (tapestry)" }]
     },
     {
+      "movement": "Q612118",
+      "era": "c. 600 to 900",
+      "room": "before-1400",
+      "summary": "In the monasteries of Ireland, Scotland and northern England, monks made Gospel books whose pages are among the most intricate designs ever drawn. Celtic spirals, Germanic knotwork and Roman letters weave together into whole pages of pure ornament.",
+      "cues": [
+        "Endless interlace: knots, spirals and ribbons that never end",
+        "Animals and birds stretched and tangled into the pattern",
+        "Carpet pages: a whole page of ornament with no picture or text",
+        "Flat, stylised Evangelists and symbols with staring eyes"
+      ],
+      "mistakes": [
+        { "vs": "Gothic art", "text": "Gothic manuscripts come centuries later, with graceful figures, gold leaf and little scenes. Insular pages are about pattern, with flat, abstract figures." },
+        { "vs": "Byzantine art", "text": "Byzantine books are full of solemn saints on gold. Insular books are almost abstract, made of knots and spirals in earthy reds, yellows and greens." }
+      ],
+      "works": [
+        { "file": "Book of Kells ChiRho Folio 34R.png", "title": "Chi Rho Page, Book of Kells", "artist": "", "year": 800 },
+        { "file": "Meister des Book of Lindisfarne 002 2.jpg", "title": "Carpet Page, Lindisfarne Gospels", "artist": "", "year": 700 },
+        { "file": "BookDurrowEagle.jpg", "title": "Eagle, Symbol of Mark, Book of Durrow", "artist": "", "year": 680 },
+        { "id": "Q80935", "file": "LindisfarneFol27rIncipitMatt.jpg", "title": "Opening of Matthew, Lindisfarne Gospels", "artist": "", "year": 700 },
+        { "file": "BookDurrowCarpetPage2.png", "title": "Carpet Page, Book of Durrow", "artist": "", "year": 680 }
+      ]
+    },
+    {
       "movement": "Q7462",
       "era": "960 to 1279",
       "room": "before-1400",
@@ -87,6 +110,29 @@
         { "id": "Q60466028", "file": "Clevelandart 1961.421.1.jpg", "title": "Scholar Reclining and Watching Rising Clouds", "artist": "Ma Lin", "year": 1225 },
         { "id": "Q15931105", "file": "Li Tang - Wind in Pines Among a Myriad Valleys.jpg", "title": "Wind in Pines Among a Myriad Valleys", "artist": "Li Tang", "year": 1124 },
         { "id": "Q28090964", "file": "Immortal in Splashed Ink.jpg", "title": "Immortal in Splashed Ink", "artist": "Liang Kai", "year": 1250 }
+      ]
+    },
+    {
+      "movement": "Q597365",
+      "era": "c. 900 to 1400",
+      "room": "before-1400",
+      "summary": "\"Japanese-style painting\": the court art of Heian and Kamakura Japan, made as Japan stepped away from Chinese models. Long handscrolls unroll stories of courtiers, monks, battles and miracles, read right to left.",
+      "cues": [
+        "Long horizontal handscrolls that unroll scene by scene",
+        "Roofs left off so you look down into rooms from above",
+        "Courtiers with tiny line eyes and hook noses in heaps of patterned robes",
+        "Bands of golden mist dividing scenes, in bright mineral colour"
+      ],
+      "mistakes": [
+        { "vs": "Song dynasty painting", "text": "Song painters favoured ink landscapes on hanging scrolls. Yamato-e tells Japanese stories in bright colour, with crowds and architecture." },
+        { "vs": "Rinpa", "text": "Rinpa borrowed Yamato-e's colour and gold, but turned nature into bold, flat pattern on screens. Yamato-e is narrative, with many small figures." }
+      ],
+      "works": [
+        { "id": "Q3131044", "file": "Genji emaki Yadorigi.JPG", "title": "The Tale of Genji Scroll", "artist": "", "year": 1130 },
+        { "id": "Q28803778", "file": "Hatano Chitei - Illustrated Biography of Prince Shotoku - Google Art Project.jpg", "title": "Illustrated Biography of Prince Shōtoku", "artist": "Hata no Chitei", "year": 1069 },
+        { "id": "Q2904124", "file": "Ippen Biography 3.jpg", "title": "Illustrated Biography of the Monk Ippen", "artist": "En'i", "year": 1299 },
+        { "id": "Q6374869", "file": "Kasuga gongen genki-e, Takashina Takakane, 1-3 (part 1).JPG", "title": "Miracles of the Kasuga Deity", "artist": "Takashina Takakane", "year": 1309 },
+        { "id": "Q50439427", "file": "Zuishin Teiki handscroll.jpg", "title": "Imperial Guard Cavalry", "artist": "Fujiwara Nobuzane", "year": 1300 }
       ]
     },
     {
@@ -132,6 +178,29 @@
         { "file": "Bonampak, Temple of the Murals, musicians.jpg", "title": "Musicians, Bonampak Murals", "artist": "", "year": 790 },
         { "file": "Lintel 15, Maya, AD 770 - British Museum.jpg", "title": "Lintel 15, Yaxchilán", "artist": "", "year": 770 },
         { "file": "Dresden Codex p09.jpg", "title": "Page 9, Dresden Codex", "artist": "", "year": 1250 }
+      ]
+    },
+    {
+      "movement": "Q46825",
+      "era": "c. 1150 to 1450",
+      "room": "before-1400",
+      "summary": "The age of cathedrals also gave Europe a courtly, elegant painting. Around 1400, the International Gothic spread the same refined style from Paris to Prague and Siena: swaying figures, flowing gold-edged robes, tiny flowers and calendar scenes in jewel-like colour.",
+      "cues": [
+        "Slender, swaying figures in long, flowing robes",
+        "Gold leaf backgrounds, halos and decorated pointed arches",
+        "Bright blues and reds with fine, decorative detail",
+        "Courtly life, flowers and animals painted with loving precision"
+      ],
+      "mistakes": [
+        { "vs": "Proto-Renaissance", "text": "Giotto's figures are heavy and solid. Gothic figures are slender and elegant, more decorative than weighty." },
+        { "vs": "Early Netherlandish painting", "text": "Van Eyck's generation painted in oil, with real light and texture. Gothic panels use gold grounds and flatter tempera colour." }
+      ],
+      "works": [
+        { "id": "Q979440", "file": "Simone Martini — Annunciation with St. Margaret and St. Ansanus.jpg", "title": "Annunciation with Saints Margaret and Ansanus", "artist": "Simone Martini", "year": 1333 },
+        { "id": "Q16941171", "file": "Les Très Riches Heures du duc de Berry octobre.jpg", "title": "October, Très Riches Heures du duc de Berry", "artist": "Limbourg brothers", "year": 1416 },
+        { "id": "Q1813497", "file": "Wilton Diptych.jpg", "title": "The Wilton Diptych", "artist": "", "year": 1397 },
+        { "id": "Q1055117", "file": "Gentile da Fabriano - Adorazione dei Magi - Google Art Project.jpg", "title": "Adoration of the Magi", "artist": "Gentile da Fabriano", "year": 1423 },
+        { "id": "Q2478403", "file": "Portrait d'une princesse de la Maison d'Este - Pisanello - Musée du Louvre Peintures RF 766.jpg", "title": "Portrait of a Princess", "artist": "Pisanello", "year": 1437 }
       ]
     },
     {
@@ -481,6 +550,29 @@
       "works": ["Q105086910", "Q28154824", "Q31892412", "Q43603464", "Q48389039"]
     },
     {
+      "movement": "Q2928221",
+      "era": "c. 1700 to 1850",
+      "room": "1600-1800",
+      "summary": "\"Southern painting\", also called bunjinga, was Japan's literati art. Doctors, poets and merchants who had never been to China painted dreamy versions of Chinese scholar landscapes, freer and more personal than the official schools.",
+      "cues": [
+        "Ink and soft colour on paper, in hanging scrolls and fans",
+        "Chinese-style mountains, scholars' huts and fishermen",
+        "Loose, dotted or scribbled brushwork, sometimes almost playful",
+        "Poems and seals written onto the picture"
+      ],
+      "mistakes": [
+        { "vs": "Wu School", "text": "Nanga painters copied the Wu School's ideals, but their brushwork is looser and quirkier, with Japanese seals and signatures." },
+        { "vs": "Kanō school", "text": "Kanō painters were official, trained in strict workshop models, often on gold. Nanga painters were amateurs by choice, working small and personal." }
+      ],
+      "works": [
+        { "id": "Q60477436", "file": "Ike Taiga - Spring Landscape - 1997.114 - Cleveland Museum of Art.jpg", "title": "Spring Landscape", "artist": "Ike no Taiga", "year": 1758 },
+        { "id": "Q60477428", "file": "Yosa Buson - Snow Landscape - 1997.111 - Cleveland Museum of Art.tif", "title": "Snow Landscape", "artist": "Yosa Buson", "year": 1774 },
+        { "id": "Q60469288", "file": "Gyokudo Uragami - Forbidden to the Vulgar - 1964.367 - Cleveland Museum of Art.tif", "title": "Forbidden to the Vulgar", "artist": "Uragami Gyokudō", "year": 1792 },
+        { "id": "Q60466041", "file": "Ike Taiga - Fishing in Springtime - 1961.47 - Cleveland Museum of Art.tiff", "title": "Fishing in Springtime", "artist": "Ike no Taiga", "year": 1749 },
+        { "id": "Q42195679", "file": "浦上玉堂《東雲篩雪図》19世紀、川端康成記念会.jpg", "title": "Snow Sifted Through Frozen Clouds", "artist": "Uragami Gyokudō" }
+      ]
+    },
+    {
       "movement": "Q1049336",
       "era": "c. 1560 to 1720",
       "room": "1600-1800",
@@ -547,6 +639,29 @@
         { "file": "Procesión del Corpus Christi en el Cuzco.jpg", "title": "Corpus Christi Procession in Cusco", "artist": "", "year": 1760 },
         { "id": "Q136029633", "file": "Zapata-última cena.jpg", "title": "The Last Supper", "artist": "Marcos Zapata", "year": 1748 },
         { "id": "Q18689327", "file": "Basilio de Santa Cruz Pumacallao - Immaculate Virgin Victorious over the Serpent of Heresy - Google Art Project.jpg", "title": "Immaculate Virgin Victorious over the Serpent of Heresy", "artist": "Basilio Santa Cruz Pumacallao", "year": 1680 }
+      ]
+    },
+    {
+      "movement": "Q1187814",
+      "era": "c. 1400 to 1900",
+      "room": "1600-1800",
+      "summary": "Korean painting came into its own in the 1700s, when Jeong Seon painted Korea's real mountains instead of imagined Chinese ones, and Kim Hong-do and Shin Yun-bok sketched everyday life: wrestlers, schoolboys, washerwomen and flirting nobles.",
+      "cues": [
+        "Ink on paper with light washes of colour",
+        "Real Korean mountains drawn with bold, vertical strokes",
+        "Lively genre scenes of ordinary people, often with no background at all",
+        "Men in wide-brimmed black horsehair hats and women in full skirts and short jackets"
+      ],
+      "mistakes": [
+        { "vs": "Wu School", "text": "Chinese scholar painting shows idealised landscapes. Joseon painters drew real Korean places and people, often with humour." },
+        { "vs": "Ukiyo-e", "text": "Ukiyo-e scenes of daily life are colour woodblock prints with crisp outlines. Joseon genre scenes are painted by hand, in loose ink with pale colour." }
+      ],
+      "works": [
+        { "file": "Inwangjesaekdo.jpg", "title": "Clearing After Rain on Mount Inwang", "artist": "Jeong Seon", "year": 1751 },
+        { "file": "Danwon Seodang.jpg", "title": "The Village School", "artist": "Kim Hong-do" },
+        { "file": "Shin Yun-bok - A Beautiful Woman - Google Art Project.jpg", "title": "A Beautiful Woman", "artist": "Shin Yun-bok" },
+        { "file": "Jeong Seon-Geumgangjeondo.jpg", "title": "General View of the Diamond Mountains", "artist": "Jeong Seon", "year": 1734 },
+        { "file": "Hyewon-Ssanggeomdaemu.jpg", "title": "Sword Dance", "artist": "Shin Yun-bok" }
       ]
     },
     {
@@ -750,6 +865,52 @@
       ]
     },
     {
+      "movement": "Q6352595",
+      "era": "c. 1830 to 1930",
+      "room": "1860-1900",
+      "summary": "Painters (patuas) working by the Kali temple in Calcutta sold cheap, quick watercolours to pilgrims. With a few sweeping brushstrokes they painted gods and goddesses, and satirised the city's dandies and courtesans. Their bold simplicity later inspired Indian modernists.",
+      "cues": [
+        "Big, bold figures on plain paper with no background",
+        "Thick, sweeping outlines and rounded, swelling limbs",
+        "Bright colour with silver highlights and soft shading at the edges",
+        "Hindu gods and goddesses, or cats, dandies and courtesans"
+      ],
+      "mistakes": [
+        { "vs": "Rajput painting", "text": "Rajput court painters filled whole scenes with landscape and detail. Kalighat painters isolate one or two big figures on blank paper." },
+        { "vs": "Bengal School", "text": "Bengal School painters were trained artists using misty washes. Kalighat paintings are fast, bold bazaar pictures with thick outlines." }
+      ],
+      "works": [
+        { "file": "Kalighat pictures sep sheets 4.jpg", "title": "Cat with a Prawn", "artist": "", "year": 1875 },
+        { "file": "Kalighat pictures sep sheets 27.jpg", "title": "Krishna and Balarama", "artist": "", "year": 1875 },
+        { "file": "Kalighat pictures sep sheets 81.jpg", "title": "The Goddess Kali in Her Shrine", "artist": "", "year": 1875 },
+        { "file": "Kalighat pictures sep sheets 70.jpg", "title": "Shiva and Parvati", "artist": "", "year": 1875 },
+        { "file": "India, Calcutta, Kalighat painting, 19th century - Shiva Bearing Aloft the Body of His Sati - 2003.131 - Cleveland Museum of Art.tif", "title": "Shiva Bearing the Body of Sati", "artist": "" }
+      ]
+    },
+    {
+      "movement": "Q1811620",
+      "era": "c. 1860 to 1900",
+      "room": "1860-1900",
+      "summary": "On the Great Plains, warriors had long painted their deeds on buffalo-hide robes. When the herds vanished and their nations were confined to reservations, Cheyenne, Kiowa and Lakota artists drew the same stories in pencil and crayon on the pages of ledger books.",
+      "cues": [
+        "Ruled account-book pages, sometimes with old writing showing through",
+        "Horses and riders in profile, often charging in a line",
+        "Bright crayon and ink with flat colour and no background or horizon",
+        "Battles, hunts, courtship and ceremonies, with shields and feathered headdresses"
+      ],
+      "mistakes": [
+        { "vs": "Naïve art", "text": "Naïve painters had no training. Ledger artists followed an old Plains tradition of picture-writing with strict conventions for horses, people and deeds." },
+        { "vs": "Hudson River School", "text": "Hudson River painters showed the American West as grand, empty scenery in oil. Ledger drawings show Native life from the inside, on paper and with no landscape." }
+      ],
+      "works": [
+        { "file": "Ute and Cheyenne battle ledger drawing.jpg", "title": "Ute and Cheyenne Battle", "artist": "", "year": 1880 },
+        { "file": "Kiowa mounted warfare ledger drawing.jpg", "title": "Kiowa Mounted Warfare", "artist": "", "year": 1875 },
+        { "file": "Ledger Drawing MET page100.jpg", "title": "Ledger Drawing, page 100", "artist": "", "year": 1884 },
+        { "file": "Ledger Drawing - Cheyenne warriors fighting Mexican Lancers.jpg", "title": "Cheyenne Warriors Fighting Mexican Lancers", "artist": "Hubble Big Horse", "year": 1903 },
+        { "file": "Ledger Drawing MET page110detail2.jpg", "title": "Ledger Drawing, page 110 (detail)", "artist": "", "year": 1884 }
+      ]
+    },
+    {
       "movement": "Q40415",
       "era": "c. 1867 to 1886",
       "room": "1860-1900",
@@ -838,7 +999,7 @@
         { "vs": "Impressionism", "text": "Records what the eye sees in a moment, with soft, broken strokes. Post-Impressionism adds swirling energy, solid geometry or symbolic colour." },
         { "vs": "Fauvism and Expressionism", "text": "Push the same ideas further, with colour that abandons nature entirely." }
       ],
-      "works": ["Q45585", "Q1025704", "Q682750", "Q890678", "Q3607521", "Q3873324"]
+      "works": [{ "id": "Q45585", "file": "Vincent van Gogh Starry Night.jpg", "title": "The Starry Night", "artist": "Vincent van Gogh", "year": 1889 }, "Q1025704", "Q682750", "Q890678", "Q3607521", "Q3873324"]
     },
     {
       "movement": "Q164800",
@@ -959,6 +1120,29 @@
         { "id": "Q62477384", "file": "Gaganendranath Tagore - River View - Google Art Project.jpg", "title": "River View", "artist": "Gaganendranath Tagore", "year": 1900 },
         { "id": "Q44596902", "file": "Asoka's Queen.jpg", "title": "Tissarakshita, Queen of Asoka", "artist": "Abanindranath Tagore", "year": 1911 },
         { "id": "Q44608284", "file": "Ganesh Janani.jpg", "title": "Ganesh Janani", "artist": "Abanindranath Tagore", "year": 1908 }
+      ]
+    },
+    {
+      "movement": "Q17108881",
+      "era": "c. 1700 to today",
+      "room": "1900-on",
+      "summary": "In the Kuba kingdom of central Congo, men weave squares of raffia palm fibre and women embroider them with cut-pile and stitched patterns. Every panel improvises on hundreds of named motifs, so that no two are alike. Picasso and Matisse collected them.",
+      "cues": [
+        "Square panels of soft, natural raffia in tan, brown and black",
+        "Maze-like geometry: zigzags, interlocking lines and diamonds",
+        "Patterns that shift or break partway through the cloth",
+        "A velvety cut-pile surface, like a short carpet"
+      ],
+      "mistakes": [
+        { "vs": "Tapa (barkcloth)", "text": "Tapa is beaten bark with stencilled patterns. Kuba cloth is woven raffia with embroidered, often velvety patterns." },
+        { "vs": "Abstract art", "text": "The bold geometry looks modern, and modern painters admired it, but Kuba cloth is embroidered palm fibre, a royal tradition centuries old." }
+      ],
+      "works": [
+        { "file": "Brooklyn Museum 1989.11.5 Raffia Cloth Panel Marked D51.jpg", "title": "Raffia Cloth Panel", "artist": "" },
+        { "file": "Raffia cloth, Kuba kingdom, c. 1909, HMA.JPG", "title": "Raffia Cloth", "artist": "", "year": 1909 },
+        { "file": "Brooklyn Museum 1989.11.2 Raffia Cloth Panel Marked K313.jpg", "title": "Raffia Cloth Panel with Maze Pattern", "artist": "" },
+        { "file": "Man's status cloth, Shoowa people, early 20th century, raffia palm fiber, plain weave, cut-pile embroidery, HMA.jpg", "title": "Man's Status Cloth (Shoowa)", "artist": "" },
+        { "file": "Brooklyn Museum 1989.11.3 Raffia Cloth Panel Marked D56.jpg", "title": "Raffia Cloth Panel with Zigzags", "artist": "" }
       ]
     },
     {
