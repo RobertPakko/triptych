@@ -67,26 +67,71 @@
       "works": ["Q4501499", { "id": "Q110561954", "title": "Pope John VII Presenting His Church" }, { "id": "Q110491618", "title": "Annunciation to Anne" }, "Q1810000", { "id": "Q60745622", "title": "Icon of the Virgin and Child (tapestry)" }]
     },
     {
-      "movement": "Q1091532",
-      "era": "c. 900 BC to AD 1530",
+      "movement": "Q7462",
+      "era": "960 to 1279",
       "room": "before-1400",
-      "summary": "The art of the Americas before European conquest. In the Andes the most prized art was cloth: Paracas, Wari, Chimú and Inka weavers made tapestries finer than any in Europe. In Mexico and Central America, painters filled folding books with gods and calendars.",
+      "summary": "Under the Song emperors, Chinese painters made landscape the highest subject in art. Towering mountains, mist and tiny travellers express the order of nature and the smallness of people within it. Later Southern Song painters pushed scenery into one corner and left the rest to empty silk.",
       "cues": [
-        "Woven textiles in red, gold and brown, with stepped, geometric patterns",
-        "Birds, cats, fish and figures turned into angular, repeating shapes",
-        "Bold, flat colour with no shading or perspective",
-        "Folding bark-paper codices with strongly outlined figures and glyphs"
+        "Ink and pale colour on silk, now darkened to a warm brown",
+        "Huge mountains rising over tiny figures, temples and paths",
+        "Mist and empty space separating near, middle and far",
+        "Round fans and album leaves with one corner of scenery and a wide blank sky"
       ],
       "mistakes": [
-        { "vs": "Ancient Egyptian art", "text": "Both use flat profile figures and written signs, but Egyptian figures are naturally proportioned. Maya and Aztec figures are compact and crowded with ornament, and Andean ones dissolve into geometry." },
-        { "vs": "Abstract art", "text": "A grid of stepped colour can look modern, but Andean tapestries are woven wool and cotton, often with tiny birds or faces hidden in the pattern." }
+        { "vs": "Wu School", "text": "Wu School scholars, centuries later, painted on paper with dry, personal brushwork and long poems. Song painting is on silk, more polished and atmospheric, with few or no inscriptions." },
+        { "vs": "Kanō school", "text": "Kanō painters borrowed Song models, but on big Japanese screens and sliding doors, often with gold. Song works are hanging scrolls, handscrolls and small fans on silk." }
+      ],
+      "works": [
+        { "id": "Q15907822", "file": "谿山行旅图轴.溪山行旅图.宋.范宽.绢本浅设色.台北故宫博物院藏.jpg", "title": "Travelers Among Mountains and Streams", "artist": "Fan Kuan", "year": 1000 },
+        { "id": "Q5136665", "file": "早春图轴.北宋.郭熙绘.绢本浅设色.宋神宗熙宁五年.台北故宫博物院藏.tif", "title": "Early Spring", "artist": "Guo Xi", "year": 1072 },
+        { "id": "Q60466028", "file": "Clevelandart 1961.421.1.jpg", "title": "Scholar Reclining and Watching Rising Clouds", "artist": "Ma Lin", "year": 1225 },
+        { "id": "Q15931105", "file": "Li Tang - Wind in Pines Among a Myriad Valleys.jpg", "title": "Wind in Pines Among a Myriad Valleys", "artist": "Li Tang", "year": 1124 },
+        { "id": "Q28090964", "file": "Immortal in Splashed Ink.jpg", "title": "Immortal in Splashed Ink", "artist": "Liang Kai", "year": 1250 }
+      ]
+    },
+    {
+      "movement": "Q3122657",
+      "era": "c. 900 BC to AD 1530",
+      "room": "before-1400",
+      "summary": "In the Andes the most prized art was cloth, valued above gold. From Paracas burial mantles to the tunics of Wari and Inka officials, weavers made tapestries finer than any in Europe, packing their designs with birds, cats, fish and gods turned into geometry.",
+      "cues": [
+        "Woven or embroidered cloth: tunics, ponchos, mantles and panels",
+        "Stepped, interlocking patterns in red, gold, brown and blue",
+        "Birds, felines and figures squared off into angular, repeating shapes",
+        "Designs that stretch, flip or repeat across a strict grid"
+      ],
+      "mistakes": [
+        { "vs": "Aztec art", "text": "Aztec codices are painted on deerskin or bark paper with outlined gods and day signs. Andean art is mostly woven, and its figures dissolve into pattern." },
+        { "vs": "Abstract art", "text": "A grid of stepped colour can look modern, but Andean tapestries are wool and cotton, often with tiny birds or faces hidden in the pattern." }
       ],
       "works": [
         { "id": "Q60753301", "title": "Tapestry Square Panel (Wari)" },
         { "id": "Q60758878", "title": "Two Tapestry-Woven Panel Fragments (Chimú)" },
         { "id": "Q60778475", "title": "Tunic (Paracas)" },
         { "id": "Q140161942", "title": "Inka Poncho", "year": 1500 },
-        "Q200944"
+        { "id": "Q140161929", "title": "Cloth with Animal Pattern (Chancay)" }
+      ]
+    },
+    {
+      "movement": "Q1626940",
+      "era": "c. 250 to 900",
+      "room": "before-1400",
+      "summary": "In the rainforest cities of southern Mexico and Guatemala, Maya artists carved and painted kings, queens and gods alongside the only fully developed writing system of the ancient Americas. Their figures are graceful and lifelike, wrapped in feathers, jade and long hieroglyphic texts.",
+      "cues": [
+        "Square blocks of rounded hieroglyphs set beside or around the figures",
+        "Rulers in profile wearing towering feathered headdresses",
+        "Natural, flowing poses and hands, more lifelike than Aztec figures",
+        "Carved limestone panels, murals and bark-paper books in red, black and Maya blue"
+      ],
+      "mistakes": [
+        { "vs": "Aztec art", "text": "Aztec figures are flatter and more diagrammatic, with thick outlines, bright flat colour and day signs in little boxes. Maya figures move naturally and come with blocks of rounded glyphs." },
+        { "vs": "Ancient Egyptian art", "text": "Both show rulers in profile with writing around them, but Egyptian figures are slim and spare. Maya figures are heavily ornamented, with huge headdresses and dense, rounded glyphs." }
+      ],
+      "works": [
+        { "file": "Yaxchilan Lintel 24.jpg", "title": "Lintel 24, Yaxchilán (Lady Xoc's Bloodletting)", "artist": "", "year": 725 },
+        { "file": "Bonampak, Temple of the Murals, musicians.jpg", "title": "Musicians, Bonampak Murals", "artist": "", "year": 790 },
+        { "file": "Lintel 15, Maya, AD 770 - British Museum.jpg", "title": "Lintel 15, Yaxchilán", "artist": "", "year": 770 },
+        { "file": "Dresden Codex p09.jpg", "title": "Page 9, Dresden Codex", "artist": "", "year": 1250 }
       ]
     },
     {
@@ -139,6 +184,97 @@
         { "vs": "Proto-Renaissance", "text": "Gold backgrounds and no measured perspective mean an earlier date." }
       ],
       "works": ["Q151047", "Q549847", "Q546297", "Q1212920", "Q2632688", "Q2376881"]
+    },
+    {
+      "movement": "Q678664",
+      "era": "c. 1300 to 1650",
+      "room": "1400-1600",
+      "summary": "Painted for the shahs' libraries in Herat, Tabriz and Isfahan, Persian miniatures illustrate poems and epics such as the Shahnameh. Every inch is patterned: tiled palaces, flowering meadows, jewel-coloured robes, all seen from a high, floating viewpoint. Later, Reza Abbasi's generation turned to single figures of elegant young courtiers.",
+      "cues": [
+        "Small book pages with blocks of Persian text in neat panels",
+        "Jewel-bright blues, greens and gold, with no shadows",
+        "A tilted-up world: buildings, gardens and hills stacked to the top of the page",
+        "Slender figures with round faces and turbans wound around a red baton"
+      ],
+      "mistakes": [
+        { "vs": "Mughal painting", "text": "Mughal artists trained with Persian masters but added shading, real portraits and Indian subjects. Persian pages are flatter and more patterned, with fairytale landscapes." },
+        { "vs": "Ottoman miniature", "text": "Ottoman painters favoured history: sieges, parades and sultans, in plainer, bolder colour with fewer patterns and simpler landscapes." }
+      ],
+      "works": [
+        { "id": "Q123686434", "file": "Yusuf fleeing the Advances of Zulaikha.jpg", "title": "The Seduction of Yusuf", "artist": "Kamāl ud-Dīn Behzād", "year": 1488 },
+        { "id": "Q29385199", "file": "\"Tahmuras Defeats the Divs\", Folio 23v from the Shahnama (Book of Kings) of Shah Tahmasp MET DP107119.jpg", "title": "Tahmuras Defeats the Divs, from the Shahnameh of Shah Tahmasp", "artist": "Sultan Muhammad", "year": 1525 },
+        { "id": "Q105046199", "file": "Kamal-ud-din Bihzad - Construction of the fort of Kharnaq.jpg", "title": "The Building of the Palace of Khavarnaq", "artist": "Kamāl ud-Dīn Behzād", "year": 1494 },
+        { "id": "Q55198278", "file": "Хосров слушает музыку Барбада.Хамсе, Низами. 1539-43. Брит.библ..jpg", "title": "Khusraw Listens to Barbad Playing the Lute", "artist": "Mirza Ali", "year": 1540 },
+        { "id": "Q105321720", "file": "Shah Abbas I and his Page.jpg", "title": "Shah Abbas and His Page", "artist": "Muhammad Qasim", "year": 1627 }
+      ]
+    },
+    {
+      "movement": "Q2864582",
+      "era": "c. 1325 to 1550",
+      "room": "1400-1600",
+      "summary": "From their island capital Tenochtitlan, the Aztecs ruled much of Mexico until the Spanish conquest in 1521. Their painter-scribes recorded calendars, rituals, tribute and history in screenfold books, in a crisp picture language that Aztec painters kept using for the Spanish in the decades after.",
+      "cues": [
+        "Bright, flat colour inside thick, even black outlines",
+        "Gods in profile, loaded with masks, feathers and symbols",
+        "Day signs (crocodile, wind, house, rabbit) laid out in rows of little boxes",
+        "No shading, no horizon: figures float on a white or cream ground"
+      ],
+      "mistakes": [
+        { "vs": "Maya art", "text": "Maya art is older and more lifelike, with flowing poses and blocks of rounded hieroglyphs. Aztec painting is flatter and more diagrammatic, built from standard signs." },
+        { "vs": "Andean art", "text": "Andean art is mostly woven cloth with geometric repeats. Aztec art is painted, with recognisable gods, people and calendar signs." }
+      ],
+      "works": [
+        { "file": "Codex Borbonicus (p. 13).jpg", "title": "Page 13, Codex Borbonicus", "artist": "", "year": 1520 },
+        { "file": "Codex Mendoza folio 2r.jpg", "title": "The Founding of Tenochtitlan, Codex Mendoza", "artist": "", "year": 1541 },
+        { "file": "Codex Borbonicus(p. 16).jpg", "title": "Page 16, Codex Borbonicus", "artist": "", "year": 1520 },
+        { "file": "Tonalámatl de Aubin (folio 3).jpg", "title": "Folio 3, Tonalamatl Aubin", "artist": "", "year": 1520 }
+      ]
+    },
+    {
+      "movement": "Q268639",
+      "era": "c. 1450 to 1750",
+      "room": "1400-1600",
+      "summary": "The court painters of Istanbul recorded the Ottoman Empire's own history: sultans' portraits, campaigns, sieges, city maps and the great festival parades. Their style is bold and documentary, with clear outlines and flat colour, less dreamlike than the Persian painting it grew from.",
+      "cues": [
+        "Crowds of soldiers, janissaries and guilds in tall white or red hats",
+        "Bold, flat colour and clear outlines with little shading",
+        "Real places and events: sieges, parades, maps of cities seen from above",
+        "Sultans in huge turbans, drawn larger than anyone around them"
+      ],
+      "mistakes": [
+        { "vs": "Persian miniature", "text": "Persian painters illustrate poems, with lush patterned gardens and tiled palaces. Ottoman painters illustrate history, plainer and more matter of fact." },
+        { "vs": "Mughal painting", "text": "Mughal painting has softer shading and realistic faces, with Indian dress and landscapes. Ottoman figures are flatter and more schematic." }
+      ],
+      "works": [
+        { "id": "Q7646467", "file": "Mock battle from the 1582 festivities from the Surname‑i Hümayun.jpg", "title": "Mock Battle, from the Surname-i Hümayun", "artist": "Nakkaş Osman", "year": 1583 },
+        { "id": "Q135454548", "file": "Map of Aleppo from Menazilname.jpg", "title": "Map of Aleppo, from the Menazilname", "artist": "Matrakçı Nasuh", "year": 1537 },
+        { "id": "Q16642927", "file": "Hünername II, 103b.jpg", "title": "Page from the Hünername", "artist": "Nakkaş Osman", "year": 1588 },
+        { "id": "Q12803690", "file": "Surname 51b.jpg", "title": "Page from the Surname-i Vehbi", "artist": "Levni", "year": 1720 },
+        { "id": "Q110637856", "file": "Mustafa II dressed in full armour.JPG", "title": "Sultan Mustafa II in Armour", "artist": "Levni", "year": 1715 }
+      ]
+    },
+    {
+      "movement": "Q2688661",
+      "era": "c. 1400 to 1800",
+      "room": "1400-1600",
+      "summary": "Ethiopia has been Christian since the 300s, and its monasteries kept a painting tradition of their own for over a thousand years. Icons, folding diptychs and illuminated Gospels show saints and the Virgin with huge almond eyes, in strong reds, yellows and greens.",
+      "cues": [
+        "Large almond-shaped eyes and frontal faces, outlined in black",
+        "Strong, flat reds, yellows and greens with patterned robes",
+        "Saint George on horseback and the Virgin and Child flanked by archangels",
+        "Folding wooden diptychs and triptychs, and Gospel pages with Ge'ez script"
+      ],
+      "mistakes": [
+        { "vs": "Byzantine art", "text": "Both come from Eastern Christianity, but Byzantine icons use gold grounds and modelled faces. Ethiopian figures are flatter, with bold colour and large almond eyes." },
+        { "vs": "Cretan school", "text": "Cretan icons blend Byzantine gold with Italian depth. Ethiopian icons have no gold, no perspective, and their own Ge'ez inscriptions." }
+      ],
+      "works": [
+        { "file": "Ethiopian - Diptych Icon with Saint George, and Mary and the Infant Christ - Walters 3616 - Open.jpg", "title": "Diptych with Saint George and the Virgin and Child", "artist": "", "year": 1420 },
+        { "file": "Ethiopian - Leaf from Gunda Gunde Gospels - Walters W8503R - Open Obverse.jpg", "title": "Leaf from the Gunda Gunde Gospels", "artist": "", "year": 1540 },
+        { "file": "Ethiopian - Right Diptych Panel with Virgin and Child Flanked by Archangels - Walters 363 - Open.jpg", "title": "Virgin and Child Flanked by Archangels", "artist": "", "year": 1700 },
+        { "file": "Ethiopian - John the Evangelist - Walters W850153V - Open Reverse.jpg", "title": "John the Evangelist, from the Gunda Gunde Gospels", "artist": "", "year": 1540 },
+        { "id": "Q109413870", "file": "The Crucifixion. From an Ethiopian prayer book (CBL W 942, f.2r).jpg", "title": "The Crucifixion, from an Ethiopian Prayer Book", "artist": "", "year": 1700 }
+      ]
     },
     {
       "movement": "Q1378978",
@@ -368,6 +504,52 @@
       ]
     },
     {
+      "movement": "Q2988788",
+      "era": "c. 1600 to 1850",
+      "room": "1600-1800",
+      "summary": "In the courts of Rajasthan and the Himalayan hill states, painters illustrated love poems, Hindu epics and their rulers' daily lives. Krishna and Radha meet in glowing groves under fiery skies. Each court had its own look, from the hot flat colour of Mewar to the cool, delicate hill painting of Nainsukh.",
+      "cues": [
+        "Blazing flat colour: orange, red, saffron and deep green",
+        "Krishna, blue-skinned, with Radha in groves, pavilions and moonlit landscapes",
+        "Profile faces with huge lotus-shaped eyes",
+        "Rows of stylised trees and a strip of sky along the top"
+      ],
+      "mistakes": [
+        { "vs": "Mughal painting", "text": "Mughal court painting is more naturalistic, with shading, portraits of real courtiers and histories. Rajput painting is flatter and bolder, devoted to Krishna, poetry and music." },
+        { "vs": "Persian miniature", "text": "Persian pages are crowded with patterns and gold. Rajput painting uses broad fields of colour and Hindu subjects." }
+      ],
+      "works": [
+        { "id": "Q4855724", "file": "4 Radha (Bani Thani), Kishangarh, ca. 1750, National Museum New Delhi.jpg", "title": "Bani Thani", "artist": "Nihâl Chand", "year": 1750 },
+        { "id": "Q78875393", "file": "MET DP259542.jpg", "title": "Krishna and Radha in a Bower, from a Gita Govinda", "artist": "Sahibdin", "year": 1665 },
+        { "id": "Q100289312", "file": "Delhi-National Museum-Jayadeva worshipping Radha and Krishna-20131006.jpg", "title": "Jayadeva Worshipping Radha and Krishna", "artist": "Manaku", "year": 1730 },
+        { "id": "Q78876516", "file": "Raja Balwant Singh’s Vision of Krishna and Radha MET DT3740.jpg", "title": "Raja Balwant Singh's Vision of Krishna and Radha", "artist": "Nainsukh", "year": 1747 },
+        { "id": "Q50813698", "file": "Maharana Bhim Singh of Mewar (r. 1778-1828) with a Hawk, Udaipur (Mewar) Rajasthan.jpg", "title": "Maharana Bhim Singh with a Hawk", "artist": "Chokha", "year": 1805 }
+      ]
+    },
+    {
+      "movement": "Q3108623",
+      "era": "c. 1650 to 1800",
+      "room": "1600-1800",
+      "summary": "In the old Inca capital of Cusco, Indigenous and mestizo painters made Catholic images their own. Virgins stand stiff as statues in triangular gowns brocaded with gold, and Andean birds, fruits and even guinea pigs appear in Bible scenes.",
+      "cues": [
+        "Gold patterns stamped all over robes, laid on top of the paint",
+        "Virgins in wide, triangular gowns like dressed church statues",
+        "Flat, decorative space with bright birds, flowers and Andean details",
+        "Dark backgrounds with swags of curtain, angels and painted inscriptions"
+      ],
+      "mistakes": [
+        { "vs": "Baroque", "text": "European Baroque uses dramatic light and real-looking space. Cusco painters flatten the figures and cover them in gold patterns, more like icons than stage scenes." },
+        { "vs": "Andean art", "text": "Andean textiles are older Indigenous art, geometric and woven. Cusco paintings are oil on canvas with Christian subjects, made after the Spanish conquest." }
+      ],
+      "works": [
+        { "id": "Q26270176", "file": "Virgin of the Rosary with Saints Dominic and Francis by Francisco Chihuantito Inka.jpg", "title": "The Virgin of the Rosary with Saints Dominic and Francis", "artist": "Francisco Chihuantito", "year": 1690 },
+        { "file": "Anonymous Cusco School - Virgin of Bethlehem - Google Art Project.jpg", "title": "Virgin of Bethlehem", "artist": "", "year": 1755 },
+        { "file": "Procesión del Corpus Christi en el Cuzco.jpg", "title": "Corpus Christi Procession in Cusco", "artist": "", "year": 1760 },
+        { "id": "Q136029633", "file": "Zapata-última cena.jpg", "title": "The Last Supper", "artist": "Marcos Zapata", "year": 1748 },
+        { "id": "Q18689327", "file": "Basilio de Santa Cruz Pumacallao - Immaculate Virgin Victorious over the Serpent of Heresy - Google Art Project.jpg", "title": "Immaculate Virgin Victorious over the Serpent of Heresy", "artist": "Basilio Santa Cruz Pumacallao", "year": 1680 }
+      ]
+    },
+    {
       "movement": "Q122960",
       "era": "c. 1720 to 1780",
       "room": "1600-1800",
@@ -418,6 +600,28 @@
         { "vs": "Nihonga", "text": "Nihonga is painted by hand in soft mineral colours, often with blurred edges and no outlines. Ukiyo-e prints are hard-edged." }
       ],
       "works": ["Q252485", "Q5826309", "Q18210019", "Q59915220", "Q7678417"]
+    },
+    {
+      "movement": "Q972724",
+      "era": "c. 1750 to today",
+      "room": "1800-1860",
+      "summary": "Across the Pacific, from Fiji and Tonga to Samoa and Hawai'i, women beat the inner bark of the paper mulberry into wide sheets of cloth and decorated them with stencils, rubbing boards and freehand painting. Tapa was given at weddings, funerals and the meetings of chiefs.",
+      "cues": [
+        "Soft, papery cloth in brown, black and rust on a cream ground",
+        "Bold geometric grids, stars, triangles and stripes",
+        "Patterns stencilled or rubbed on, with slightly uneven edges",
+        "Large sheets joined from smaller pieces, sometimes with visible seams"
+      ],
+      "mistakes": [
+        { "vs": "Andean art", "text": "Andean textiles are woven from wool and cotton in bright reds and golds. Tapa is beaten bark, not woven, and coloured in earthy browns and blacks." },
+        { "vs": "Abstract art", "text": "A grid of brown and black can look modern, but tapa is soft cloth with stencilled, slightly irregular patterns made for ceremonies." }
+      ],
+      "works": [
+        { "file": "Wedding Tapa (Gatu Vakaviti) LACMA M.2010.160.jpg", "title": "Wedding Tapa (Gatu Vakaviti), Fiji", "artist": "", "year": 1850 },
+        { "file": "Siapo mamanu (tapa cloth) - Google Art Project.jpg", "title": "Siapo Mamanu, Samoa", "artist": "", "year": 1895 },
+        { "file": "Barkcloth (Kapa moe) LACMA M.2010.106.jpg", "title": "Kapa Moe, Hawai'i", "artist": "", "year": 1880 },
+        { "file": "Masi (barkcloth) from Fiji, Honolulu Museum of Art.JPG", "title": "Masi, Fiji", "artist": "" }
+      ]
     },
     {
       "movement": "Q37068",
@@ -733,6 +937,29 @@
         { "vs": "Rinpa", "text": "Nihonga painters admired Rinpa, but their colour is softer and more atmospheric, with Western-style light and shadow." }
       ],
       "works": ["Q109365291", "Q110263240", "Q112062935", "Q106864406", "Q49274295"]
+    },
+    {
+      "movement": "Q948504",
+      "era": "c. 1900 to 1940",
+      "room": "1900-on",
+      "summary": "In Calcutta, Abanindranath Tagore and his pupils turned away from British academic oil painting to find an Indian modern art. They borrowed from Mughal and Rajput miniatures, the Ajanta cave murals and Japanese wash painting, and made it part of the movement for independence.",
+      "cues": [
+        "Soft, misty watercolour washes in muted earth tones",
+        "Indian subjects: goddesses, Mughal emperors, Buddhist legends",
+        "Slender, elongated figures with a quiet, dreamy mood",
+        "Small paintings on paper rather than large oils"
+      ],
+      "mistakes": [
+        { "vs": "Nihonga", "text": "The two were friends: Bengal painters learned the wash technique from Japanese Nihonga artists. Bengal School subjects are Indian, and the colour is earthier." },
+        { "vs": "Mughal painting", "text": "Bengal painters quoted Mughal miniatures, but with blurred, misty washes instead of crisp detail and bright opaque colour." }
+      ],
+      "works": [
+        { "id": "Q4901133", "file": "Bharat Mata by Abanindranath Tagore.jpg", "title": "Bharat Mata", "artist": "Abanindranath Tagore", "year": 1905 },
+        { "id": "Q48734985", "file": "Abanindranath Tagore - The Passing of Shah Jahan, 1902.jpg", "title": "The Passing of Shah Jahan", "artist": "Abanindranath Tagore", "year": 1902 },
+        { "id": "Q62477384", "file": "Gaganendranath Tagore - River View - Google Art Project.jpg", "title": "River View", "artist": "Gaganendranath Tagore", "year": 1900 },
+        { "id": "Q44596902", "file": "Asoka's Queen.jpg", "title": "Tissarakshita, Queen of Asoka", "artist": "Abanindranath Tagore", "year": 1911 },
+        { "id": "Q44608284", "file": "Ganesh Janani.jpg", "title": "Ganesh Janani", "artist": "Abanindranath Tagore", "year": 1908 }
+      ]
     },
     {
       "movement": "Q166593",
