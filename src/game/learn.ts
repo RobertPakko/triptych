@@ -10,24 +10,45 @@ export interface LearnWork extends Work {
   height: number;
 }
 
+/** The museum's wall colours, one per room (see MuseumMap.module.css and SalonWall.module.css). */
+export type Wall = 'stone' | 'green' | 'crimson' | 'blue' | 'ochre' | 'white';
+
+/** A room of the museum: a span of dates, with the movements that flourished then. */
+export interface MuseumRoom {
+  id: string;
+  /** Dates only ("1500 to 1600"), so the map doesn't give away which movements are inside. */
+  label: string;
+  wall: Wall;
+}
+
 export interface LearnMovement {
   id: string;
   name: string;
   slug: string;
   era: string;
+  /** Id of the museum room it hangs in. */
+  room: string;
   summary: string;
   /** Things to look for, one short phrase each. */
   cues: string[];
   /** The movements it is most often mistaken for, and how to tell them apart. */
   mistakes: { vs: string; text: string }[];
-  /** 4 to 6 iconic examples; the first hangs on the salon wall. */
+  /** 4 to 6 iconic examples; the first hangs on the museum wall. */
   works: LearnWork[];
 }
 
-/** Every movement on the Learn page, in rough chronological order. */
-export const learnMovements = learnData as LearnMovement[];
+/** The museum's rooms, in date order. */
+export const museumRooms = learnData.rooms as MuseumRoom[];
+
+/** Every movement in the museum, in rough chronological order. */
+export const learnMovements = learnData.movements as LearnMovement[];
 
 export const learnById = (id: string) => learnMovements.find((m) => m.id === id);
+
+export const roomById = (id: string | undefined) => museumRooms.find((r) => r.id === id);
+
+/** The room's number on the map, counting from 1 at the entrance. */
+export const roomNumber = (room: MuseumRoom) => museumRooms.indexOf(room) + 1;
 
 /** The movement's English Wikipedia article, found through its Wikidata item. */
 export const wikipediaUrl = (id: string) => `https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/${id}`;
@@ -44,7 +65,7 @@ export function unplayed(today = todayKey()): { works: Set<string>; artists: Set
     if (answered >= day.rounds.length || (answered === 0 && day.date !== today)) continue;
     for (const round of day.rounds.slice(answered)) {
       round.works.forEach((w) => works.add(w.id));
-      artists.add(round.artist.name);
+      if (round.artist) artists.add(round.artist.name);
     }
   }
   return { works, artists };

@@ -9,7 +9,8 @@ export interface Work {
 }
 
 export interface Round {
-  artist: { id: string; name: string };
+  /** Null for anonymous, ancient or folk work: the round has no bonus question. */
+  artist: { id: string; name: string } | null;
   movement: { id: string; name: string };
   /** Movement QIDs counted as a correct guess. */
   accept: string[];
@@ -37,6 +38,8 @@ export interface RoundResult {
   movementGuess: string;
   artistCorrect: boolean;
   movementCorrect: boolean;
+  /** The round had no artist to guess, so no bonus star was on offer. */
+  noArtist?: boolean;
 }
 
 export interface GameProgress {

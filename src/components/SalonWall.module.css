@@ -3,10 +3,15 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  /* Deep red gallery paint, lit from above. */
+  /* Gallery paint, lit from above. Each museum room has its own colour (see global.css). */
   background:
     radial-gradient(ellipse 120% 70% at 50% 0%, rgb(255 220 180 / 0.1), transparent 70%),
-    #4a1a1e;
+    var(--wall, #4a1a1e);
+}
+
+/* The modern room: a plain white cube, no damask. */
+.viewport[data-wall='white'] .wall {
+  background-image: none;
 }
 
 .wrapper {

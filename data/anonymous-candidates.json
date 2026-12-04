@@ -1,0 +1,3018 @@
+[
+  {
+    "style": "Q11768",
+    "styleName": "Ancient Egypt",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q834302",
+        "title": "Boundary Stelae of Akhenaten",
+        "type": "stele",
+        "image": "Amarna (cropped).JPG",
+        "year": null,
+        "sitelinks": 11
+      },
+      {
+        "id": "Q15788627",
+        "title": "Painting of Lady Tjepu",
+        "type": "painting",
+        "image": "Lady Tjepu - Google Art Project.jpg",
+        "year": 1390,
+        "sitelinks": 6
+      },
+      {
+        "id": "Q2035903",
+        "title": "Figured ostracon showing a dancer in an acrobatic position",
+        "type": "drawing",
+        "image": "Ostrakon figurato con rappresentazione di una ballerina in posizione acrobatica - Museo Egizio Cat 7052 f01.jpg",
+        "year": -1292,
+        "sitelinks": 4
+      },
+      {
+        "id": "Q20108599",
+        "title": "The so-called “Strike Papyrus” written by Amunnakht",
+        "type": "manuscript",
+        "image": "Il cosiddetto 'Papiro dello sciopero' scritto da Amunnakht Recto.tif",
+        "year": -1187,
+        "sitelinks": 3
+      },
+      {
+        "id": "Q117398404",
+        "title": "Illustrated ostracon with a hieroglyphic text dedicated to Meretseger by Amenkhau",
+        "type": "drawing",
+        "image": "Ostrakon figurato con testo geroglifico dedicato a Meretseger da Amenkhau MED8383.tif",
+        "year": -1187,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117398405",
+        "title": "Ostracon with Meretseger snake before an offering",
+        "type": "drawing",
+        "image": "Ostrakon raffigurante la dea Meretseger SST4968.tif",
+        "year": -1539,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424240",
+        "title": "Illustrated ostracon showing a ram before a bouquet and a hieroglyphic inscription above",
+        "type": "drawing",
+        "image": "Ostrakon figurato con rappresentazione di un ariete davanti ad un bouquet accompagnato da iscrizione geroglifica - Museo Egizio Cat 7359 f01.jpg",
+        "year": -1292,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424317",
+        "title": "Figured and inscribed ostracon depicting Amenhotep I worshipping the Elephantine triad (Khnum, Satis and Anukis)",
+        "type": "drawing",
+        "image": "Ostrakon figurato e iscritto SA63675.tif",
+        "year": -1539,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424318",
+        "title": "Figured ostracon showing a female figure",
+        "type": "drawing",
+        "image": "Ostrakon figurato SA64165.tif",
+        "year": -1539,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424319",
+        "title": "Figured ostrakon showing a queen and the god Thot as a baboon on one side and an uraeus on another side, and carrying a literary text on a third side",
+        "type": "drawing",
+        "image": "Ostrakon figurato UU60S5692.tif",
+        "year": -1292,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424337",
+        "title": "Ostracon with a ram's head",
+        "type": "drawing",
+        "image": "Ostrakon con protome di ariete AC5682S6268.tif",
+        "year": -1539,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424338",
+        "title": "Ostracon decorated with two figures",
+        "type": "drawing",
+        "image": "Ostrakon figurato CON8250.tif",
+        "year": -1539,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424339",
+        "title": "Ostracon figured with a scene of Ramesses III smiting an enemy",
+        "type": "drawing",
+        "image": "Ostrakon figurato con rappresentazione di Ramesse III SA64162.tif",
+        "year": -1190,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424340",
+        "title": "Ostracon depicting a breastfeeding woman and a duck",
+        "type": "drawing",
+        "image": "Ostrakon figurato con donna che allatta e anatra CNN9043.tif",
+        "year": -1539,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424341",
+        "title": "Painted ostracon with the head of an African man with short curly hair and an earring",
+        "type": "drawing",
+        "image": "Ostrakon dipinto ELJ9754.tif",
+        "year": -1190,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424342",
+        "title": "Illustrated ostracon showing a cat serving food to a mouse holding a lotus flower",
+        "type": "drawing",
+        "image": "Ostrakon figurato SA64198.tif",
+        "year": -1292,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424343",
+        "title": "Ostracon with sketch in black of a sarcophagus. Hieratic text on the verso",
+        "type": "drawing",
+        "image": "Ostrakon figurato con disegni tecnici di un sarcofago SA64181.tif",
+        "year": -1292,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424345",
+        "title": "Illustrated ostracon showing animals performing the parody of a religious procession",
+        "type": "drawing",
+        "image": "Ostrakon figurato con rappresentazione di animali SA64187.tif",
+        "year": -1292,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424454",
+        "title": "Figured ostracon depicting the god Bes",
+        "type": "drawing",
+        "image": "Ostrakon figurato con rappresentazione di un personaggio maschile SA63874.tif",
+        "year": -1539,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424455",
+        "title": "Figured ostracon depicting a man sitting on a chair holding a lotus flower",
+        "type": "drawing",
+        "image": "Ostrakon figurato con rappresentazione di un personaggio maschile SA63879.tif",
+        "year": -1539,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424457",
+        "title": "Figured ostracon showing a cat",
+        "type": "drawing",
+        "image": "Ostrakon figurato con rappresentazione di un gatto SA64190.tif",
+        "year": -1539,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q134527941",
+        "title": "Ostracon with the name of Amun-Re",
+        "type": "drawing",
+        "image": "Ostracon with the name of Amun-Re, clay - Museo Egizio, Turin S 7388 p01.jpg",
+        "year": -1539,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q134528310",
+        "title": "Ostracon depicting two women in a grooming scene",
+        "type": "drawing",
+        "image": "Ostracon depicting two women in a grooming scene, limestone - Museo Egizio, Turin S 6305 p01.jpg",
+        "year": -1292,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q134774546",
+        "title": "Ostracon with a sketch of a male profile",
+        "type": "drawing",
+        "image": "Ostracon with a sketch of a male profile, clay - Museo Egizio, Turin S 7400 p01.jpg",
+        "year": -1539,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q139309424",
+        "title": "Book of the Dead of Kha",
+        "type": "illuminated manuscript",
+        "image": "Book of the Dead of Kha, papyrus - Museo Egizio, Turin S 8316-03 S8438 p01.jpg",
+        "year": -1425,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424335",
+        "title": "Limestone slab with male head in relief",
+        "type": "relief",
+        "image": "Limestone slab with male head in relief, limestone - Museo Egizio Turin S 6265 p01.jpg",
+        "year": -1539,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424336",
+        "title": "Fragmentary relief with the profile of the god Re-Harakhty",
+        "type": "relief",
+        "image": "Fragmentary relief with the profile of the god Re-Harakhty, limestone - Museo Egizio Turin S 6267 p01.jpg",
+        "year": -1292,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424480",
+        "title": "Fragment of wall relief showing a striding pharaoh",
+        "type": "relief",
+        "image": "Frammento di rilievo parietale con faraone incedente S025547.tif",
+        "year": -3060,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117424756",
+        "title": "Relief of the “king's acquaintance” Kai and his wife seated around an offering table",
+        "type": "relief",
+        "image": "Relief of the 'king's acquaintance' Kai and his wife seated around an offering table, limestone - Museo Egizio Turin S 1850 1 p06.jpg",
+        "year": -2543,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q117591627",
+        "title": "Fragments of a relief from a cult building of king Djoser",
+        "type": "relief",
+        "image": "Frammenti di rilievo provenienti da un edificio cultuale del re Djoser S025506.tif",
+        "year": -2592,
+        "sitelinks": 1
+      }
+    ],
+    "total": 145
+  },
+  {
+    "style": "Q1747689",
+    "styleName": "Ancient Rome",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q89184558",
+        "title": "Circus of Carthage mosaic",
+        "type": "mosaic",
+        "image": "The Carthage Circus Design.jpg",
+        "year": 200,
+        "sitelinks": 3
+      },
+      {
+        "id": "Q52532167",
+        "title": "Triumph of Neptune",
+        "type": "mosaic",
+        "image": "Neptune Roman mosaic Bardo Museum Tunis.jpg",
+        "year": 101,
+        "sitelinks": 2
+      },
+      {
+        "id": "Q89681991",
+        "title": "Winning auriga of Dougga mosaic",
+        "type": "mosaic",
+        "image": "Mosaique aurige dougga.jpg",
+        "year": 301,
+        "sitelinks": 2
+      },
+      {
+        "id": "Q90574958",
+        "title": "Coronation of Venus",
+        "type": "mosaic",
+        "image": "Roman mosaic panel of Venus on a boat crowning herself accompanied by six female dwarves on boats, dated to the late 4th century AD, from Carthage, National Museum of Bardo, Tunisia (54424162905).jpg",
+        "year": 301,
+        "sitelinks": 2
+      },
+      {
+        "id": "Q24662753",
+        "title": "Musée Saint-Raymond, D 70 1 1",
+        "type": "mosaic",
+        "image": "MSR-D-70-1-1-JFP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q24662801",
+        "title": "Musée Saint-Raymond, Ra 20c - Le triton Nymphogénès",
+        "type": "mosaic",
+        "image": "(Toulouse) Musée Saint-Raymond, Ra 20c - Le triton Nymphogénès.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q28913067",
+        "title": "Pugilists from Thuburbo Majus",
+        "type": "mosaic",
+        "image": "Bardo pugilistes Thuburbo Majus.JPG",
+        "year": 250,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q48040619",
+        "title": "Musée Saint-Raymond, Ra 190 b",
+        "type": "mosaic",
+        "image": "(Toulouse) Villa romaine de Chiragan - Mosaïque - Musée Saint-Raymond.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137719761",
+        "title": "Dionysus the child riding a tiger",
+        "type": "mosaic",
+        "image": "Dionysos-enfant chevauchant un tigre.jpg",
+        "year": 200,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137760004",
+        "title": "Fountain basin from the House of Neptune in Thuburbo Majus",
+        "type": "mosaic",
+        "image": "Fountain basin from the House of Neptune in Thuburbo Majus with a scene showing Oceanus surrounded by sea monsters carrying Nereids, National Museum of Bardo, Tunisia (54428738072).jpg",
+        "year": 300,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137760052",
+        "title": "Hare and wild boar hunting",
+        "type": "mosaic",
+        "image": "GiorcesBardo40 - Chasse au lièvre et au sanglier de Sousse.jpg",
+        "year": 300,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137760123",
+        "title": "Hunting mosaic from Henchir Toungar",
+        "type": "mosaic",
+        "image": "15 mosaïque de chasse de Henchir Toungar.jpg",
+        "year": 300,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137761883",
+        "title": "mosaic of the unswept room from Oudna",
+        "type": "mosaic",
+        "image": "Xenia bardo.jpg",
+        "year": 200,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137762146",
+        "title": "Panther skin mosaic from Carthage",
+        "type": "mosaic",
+        "image": "Dépouille panthere Bardo National Museum, inv2750.jpg",
+        "year": 300,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137770334",
+        "title": "Nicadi mosaic",
+        "type": "mosaic",
+        "image": "Mosaïque de Nicadi de Ras-Jbel A347 - Bardo(js)085.jpg",
+        "year": 500,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137770388",
+        "title": "Theseus and the Minotaur from Thuburbo Majus",
+        "type": "mosaic",
+        "image": "Thésée et minotaure bardo.jpg",
+        "year": 300,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137770476",
+        "title": "Hare hunting from El Jem",
+        "type": "mosaic",
+        "image": "Chasse aux lièvres El Jem.jpg",
+        "year": 300,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137770508",
+        "title": "mosaic of the Vandal Horseman",
+        "type": "mosaic",
+        "image": "Mosaique du cavalier vandale.jpg",
+        "year": 500,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137770629",
+        "title": "mosaic of the ostriches from El Kef",
+        "type": "mosaic",
+        "image": "(21) mosaique des autruches du Kef.jpg",
+        "year": 400,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137772916",
+        "title": "mosaic of Venus at her toilet from Carthage",
+        "type": "mosaic",
+        "image": "Mosaique de Vénus à sa toilette de Carthage - Bardo Museum(107).jpg",
+        "year": 400,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137772993",
+        "title": "Orpheus taming the animals from Oudna",
+        "type": "mosaic",
+        "image": "Orphee Bardo National Museum.jpg",
+        "year": 300,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137773069",
+        "title": "Putti mosaic from Dougga",
+        "type": "mosaic",
+        "image": "Mosaïque des amours de Dougga - Tunis Bardo Mosaique 4.jpg",
+        "year": 400,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137787226",
+        "title": "mosaic of Diana the Huntress from Thuburbo Majus",
+        "type": "mosaic",
+        "image": "Diane chasseresse de Thuburbo Majus - Bardo Museum(120).jpg",
+        "year": 300,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137787246",
+        "title": "mosaic of Dionysos donating the vine to Ikarios",
+        "type": "mosaic",
+        "image": "Mosaique de Dionysos faisant don de la vigne à Ikarios.jpg",
+        "year": 200,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q120326609",
+        "title": "Mosaïque de l'ivresse de Bacchus (Narbo Via)",
+        "type": "mosaic",
+        "image": "Narbo Via - Mosaïque de l'ivresse de Bacchus 02.jpg",
+        "year": 1000,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q120328314",
+        "title": "Mosaïque aux Griffons (Narbo Via)",
+        "type": "mosaic",
+        "image": "Narbo Via - Mosaïque aux Griffons 02.jpg",
+        "year": -100,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137593696",
+        "title": "Loano mosaic",
+        "type": "mosaic",
+        "image": "Palàçio Döia (Lêua) - mozàico romàn (8).jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137701386",
+        "title": "Apollo's Victory in the Musical Struggle from El Jem",
+        "type": "mosaic",
+        "image": "Bardo(js)017(js) - mosaïque de la victoire d’Apollon dans la lutte musicale d’El Jem.jpg",
+        "year": 200,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137704251",
+        "title": "Bacchus mosaic in the Bardo National Museum",
+        "type": "mosaic",
+        "image": "Dionysos châtiant les pirates (Musée du Bardo, Tunis) (49816882412).jpg",
+        "year": 300,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q137704751",
+        "title": "Crown of Venus by two Centaurides from Elles",
+        "type": "mosaic",
+        "image": "Tunisia-4735 - Crowning of Venus (7864165316).jpg",
+        "year": 400,
+        "sitelinks": 1
+      }
+    ],
+    "total": 35
+  },
+  {
+    "style": "Q1061632",
+    "styleName": "Chancay culture",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q140161909",
+        "title": "MRZ Inv.Nr. 2025.928, Wirkerei",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.928-Wirkerei.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161911",
+        "title": "MRZ Inv.Nr. 2025.930, Zwei Fragmente einer Bordüre mit Katzenmuster und Fransen",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.930-Zwei-Fragmente-einer-Bordüre-mit-Katzenmuster-und-Fransen.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161915",
+        "title": "MRZ Inv.Nr. 2025.934, Chancay-Puppe",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.934-Chancay-Puppe.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161917",
+        "title": "MRZ Inv.Nr. 2025.935, Wirkerei mit Vogelpaar-Motiven",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.935-Wirkerei-mit-Vogelpaar-Motiven.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161920",
+        "title": "MRZ Inv.Nr. 2025.1163, Bordüre / Gürtel",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1163-Bordüre-Gürtel.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161923",
+        "title": "MRZ Inv.Nr. 2025.1166, Chumpi (Schärpe) mit Medaillons und Quasten",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1166-Chumpi-(Schärpe)-mit-Medaillons-und-Quasten.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161924",
+        "title": "MRZ Inv.Nr. 2025.1167, Textiler Kopf eines Bestattungsbündels",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1167-Textiler-Kopf-eines-Bestattungsbündels.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161927",
+        "title": "MRZ Inv.Nr. 2025.1170, Poncho",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1170-Poncho.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161928",
+        "title": "MRZ Inv.Nr. 2025.1171, Vier zusammengenähte Textilstücke",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1171-Vier-zusammengenähte-Textilstücke.jpg",
+        "year": 1001,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161929",
+        "title": "MRZ Inv.Nr. 2025.1172, Gewebe mit Tiermuster",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1172-Gewebe-mit-Tiermuster.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161933",
+        "title": "MRZ Inv.Nr. 2025.1176, Wirkerei mit Vogelmuster",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1176-Wirkerei-mit-Vogelmuster.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161937",
+        "title": "MRZ Inv.Nr. 2025.1180, Gewebe mit Vogelmuster",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1180-Gewebe-mit-Vogelmuster.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161938",
+        "title": "MRZ Inv.Nr. 2025.1181, Gewebe",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1181-Gewebe.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161940",
+        "title": "MRZ Inv.Nr. 2025.1183, Wirkerei mit Vogelmuster",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1183-Wirkerei-mit-Vogelmuster.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161941",
+        "title": "MRZ Inv.Nr. 2025.1184, Bemaltes Gewebe",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1184-Bemaltes-Gewebe.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161943",
+        "title": "MRZ Inv.Nr. 2025.1186, Poncho/ grosses Tuch",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1186-Poncho-grosses-Tuch.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161944",
+        "title": "MRZ Inv.Nr. 2025.1187, Hemdornament",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1187-Hemdornament.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161945",
+        "title": "MRZ Inv.Nr. 2025.1188, Gurt mit Fransen und Quaste",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1188-Gurt-mit-Fransen-und-Quaste.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161947",
+        "title": "MRZ Inv.Nr. 2025.1190, Netzgewebe",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1190-Netzgewebe.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161950",
+        "title": "MRZ Inv.Nr. 2025.1193, Gesticktes Gewebe mit Vogelmuster",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1193-Gesticktes-Gewebe-mit-Vogelmuster.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161953",
+        "title": "MRZ Inv.Nr. 2025.1195, Chumpi (Schärpe) mit Medaillons und Quasten",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1195-Chumpi-(Schärpe)-mit-Medaillons-und-Quasten.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161960",
+        "title": "MRZ Inv.Nr. 2025.1201, Bemaltes Gewebe",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1201-Bemaltes-Gewebe.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161961",
+        "title": "MRZ Inv.Nr. 2025.1202, Gestreiftes, gewebtes Textilobjekt",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1202-Gestreiftes-gewebtes-Textilobjekt.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161962",
+        "title": "MRZ Inv.Nr. 2025.1203, Netzgewebe",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1203-Netzgewebe.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161968",
+        "title": "MRZ Inv.Nr. 2025.1209.1, Gewebe",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1209.1-Gewebe.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161969",
+        "title": "MRZ Inv.Nr. 2025.1209.2, Gewebe",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1209.2-Gewebe.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60746494",
+        "title": "Sleeved Tunic",
+        "type": "textile",
+        "image": "Central Andes, central coast, Chancay people - Sleeved Tunic - 2017.193 - Cleveland Museum of Art.tif",
+        "year": 1500,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60746956",
+        "title": "Head Cloth",
+        "type": "textile",
+        "image": "Central Andes, central coast, Chancay people - Head Cloth - 2017.60 - Cleveland Museum of Art.tif",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161980",
+        "title": "MRZ Inv.Nr. 2025.1227, Wirkerei mit Fransen",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1227-Wirkerei-mit-Fransen.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161981",
+        "title": "MRZ Inv.Nr. 2025.1228, Gewirkter Poncho (Unku)",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1228-Gewirkter-Poncho-(Unku).jpg",
+        "year": null,
+        "sitelinks": 0
+      }
+    ],
+    "total": 35
+  },
+  {
+    "style": "Q2164653",
+    "styleName": "ancient Roman mural painting",
+    "property": "movement",
+    "works": [
+      {
+        "id": "Q1238926",
+        "title": "Villa di Livia - Underground garden room",
+        "type": "fresco",
+        "image": "Fresque du nymphée souterrain de la villa Livia - Musée national romain - vue large.jpg",
+        "year": -40,
+        "sitelinks": 4
+      },
+      {
+        "id": "Q12901148",
+        "title": "Initiation mystery ritual fresco",
+        "type": "fresco",
+        "image": "Roman fresco Villa dei Misteri Pompeii 006.jpg",
+        "year": -59,
+        "sitelinks": 2
+      },
+      {
+        "id": "Q12899457",
+        "title": "Q12899457",
+        "type": "fresco",
+        "image": "Arte romana, affresco frammentario con scena di preparazione della carne, 50-75 ca..JPG",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q12899526",
+        "title": "Q12899526",
+        "type": "fresco",
+        "image": "Boscoreale cubiculum H left side painting MMA.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q12899911",
+        "title": "Figues",
+        "type": "fresco",
+        "image": "Oplontis-Pintures-5643.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q12899986",
+        "title": "Three vignettes of fruit.",
+        "type": "fresco",
+        "image": "Frescos of three vignettes of fruit, Casa dei Cervi, Herculaneum (before 79 CE).jpg",
+        "year": 50,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q12900679",
+        "title": "Q12900679",
+        "type": "fresco",
+        "image": "Pompei - House of Julia Felix - 2 - MAN.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q12900897",
+        "title": "Glass bowl of pomegranates and apples",
+        "type": "fresco",
+        "image": "Oplontis Pomegranate bowl.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q12901410",
+        "title": "Peacock",
+        "type": "fresco",
+        "image": "Getty 00760901.jpg",
+        "year": 100,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q12901797",
+        "title": "Q12901797",
+        "type": "fresco",
+        "image": "Pompei - House of Julia Felix - MAN.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q12902387",
+        "title": "Pompeii family feast",
+        "type": "fresco",
+        "image": "Pompeii family feast painting Naples.jpg",
+        "year": 100,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q26068156",
+        "title": "Admetus and Alcestis, Apollo and Diane",
+        "type": "fresco",
+        "image": "Admetus receiving the oracle, from Herculaneum 'Basilica'. Naples, Archaeological Museum 9027 - 01.jpg",
+        "year": 100,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q26076182",
+        "title": "Uranie",
+        "type": "fresco",
+        "image": "Françoise Foliot - Uranie.jpg",
+        "year": 100,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q25340786",
+        "title": "Endymion et Séléné",
+        "type": "fresco",
+        "image": "Endymion et Séléné - Herculanum.jpg",
+        "year": 100,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q25340845",
+        "title": "Cupids riding dolphins",
+        "type": "fresco",
+        "image": "Fresco depicting Cupids riding dolphins, from the cryptoporticus of the House of the Deer in Herculaneum, Empire of colour. From Pompeii to Southern Gaul, Musée Saint-Raymond Toulouse (15660056863).jpg",
+        "year": 100,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q25340861",
+        "title": "Amour à la chasse",
+        "type": "fresco",
+        "image": "Fresco depicting a Cupid hunting, from the cryptoporticus of the House of the Deer in Herculaneum, Empire of colour. From Pompeii to Southern Gaul, Musée Saint-Raymond Toulouse (16278133531).jpg",
+        "year": 100,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q25403505",
+        "title": "Dancing Cupids",
+        "type": "fresco",
+        "image": "Fresco depicting a Cupid in a chariot being pulled by two other Cupids, from the cryptoporticus of the House of the Deer in Herculaneum, Empire of colour. From Pompeii to Southern Gaul, Musée Saint-Raymond Toulouse (16093787299).jpg",
+        "year": 100,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q26037264",
+        "title": "Mars and Venus on a blue background",
+        "type": "fresco",
+        "image": "Fresco in the Fourth Pompeian Style depicting Mars and Venus with on a blue background, from Herculaneum, 50-79 AD, Empire of colour. From Pompeii to Southern Gaul, Musée Saint-Raymond Toulouse (15659159503).jpg",
+        "year": 100,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q26071658",
+        "title": "Apollo",
+        "type": "fresco",
+        "image": "Fresco fragment depicting Apollo, from the House of Julia Felix in Pompeii, 62-79 AD, Empire of colour. From Pompeii to Southern Gaul, Musée Saint-Raymond Toulouse (15660025053).jpg",
+        "year": 100,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q26074384",
+        "title": "Melpomene",
+        "type": "fresco",
+        "image": "Fresco fragment depicting Melpomene (muse of tragedy), from the House of Julia Felix in Pompeii, 62-79 AD, Empire of colour. From Pompeii to Southern Gaul, Musée Saint-Raymond Toulouse (15657473614).jpg",
+        "year": 100,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q26079926",
+        "title": "Bacchus on blue background",
+        "type": "fresco",
+        "image": "Fresco in the Fourth Pompeian Style depicting Bacchus on blue background, from the House of the Mosaic Atrium in Herculaneum, 50-79 AD, Empire of colour. From Pompeii to Southern Gaul, Musée Saint-Raymond Toulouse (16279065592).jpg",
+        "year": 100,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q26081028",
+        "title": "Polyphemus and Galatea",
+        "type": "fresco",
+        "image": "Empire of colour. From Pompeii to Southern Gaul, Musée Saint-Raymond Toulouse (16094004377).jpg",
+        "year": 100,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q26085648",
+        "title": "Amour ailé",
+        "type": "fresco",
+        "image": "Fresco in the Third Pompeian Syle depicting a winged cupid, from Vaison-la-Romaine (France), 30-40 AD, Empire of colour. From Pompeii to Southern Gaul, Musée Saint-Raymond Toulouse (16093878139).jpg",
+        "year": 100,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q26085698",
+        "title": "winged cupid",
+        "type": "fresco",
+        "image": "Fresco in the Third Pompeian Syle depicting a winged cupid, from Vaison-la-Romaine (France), 30-40 AD, Empire of colour. From Pompeii to Southern Gaul, Musée Saint-Raymond Toulouse (16093875709).jpg",
+        "year": 100,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q26086576",
+        "title": "trompe-l'oeil architectural composition",
+        "type": "fresco",
+        "image": "Fresco fragment in the Third Pompeian Style with trompe-l'oeil architetural composition, from the Oppidum of Ruscino in Perpignan, Empire of colour. From Pompeii to Southern Gaul, Musée Saint-Raymond Toulouse (16271689452).jpg",
+        "year": 100,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q26086645",
+        "title": "omphalos",
+        "type": "fresco",
+        "image": "Fresco fragment in the Third Pompeian Style with omphalos, from the Oppidum of Ruscino in Perpignan, Empire of colour. From Pompeii to Southern Gaul, Musée Saint-Raymond Toulouse (16086641537).jpg",
+        "year": 100,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q26086689",
+        "title": "Fragment de peinture murale : effets de perspective architecturale",
+        "type": "fresco",
+        "image": "Fresco in the Fourth Pompeian Syle from Pompeii or Herculaneum, 62-79 AD, Empire of colour. From Pompeii to Southern Gaul, Musée Saint-Raymond Toulouse (16095143697).jpg",
+        "year": 100,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q26132352",
+        "title": "Félin au bord d'une corniche",
+        "type": "fresco",
+        "image": "Fresco fragment depicting a feline on the edge of a cornice, from Nemausus (Nimes), 2nd century AD, Empire of colour. From Pompeii to Southern Gaul, Musée Saint-Raymond Toulouse (16255118906).jpg",
+        "year": 200,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q26132446",
+        "title": "Fresco depicting a menead carrying a thyrsus",
+        "type": "fresco",
+        "image": "Fresco depicting a menead carrying a thyrsus, from a ceiling of a domus in Colonia Narbo Martius (Narbonne), end of 1st century AD, Empire of colour. From Pompeii to Southern Gaul, Musée Saint-Raymond Toulouse (16279044212).jpg",
+        "year": 100,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q26132733",
+        "title": "Pinakes with Dionysian scenes",
+        "type": "fresco",
+        "image": "Pinakes with Dionysian scenes, from Herculaneum, ca. 60-80 AD, Empire of colour. From Pompeii to Southern Gaul, Musée Saint-Raymond Toulouse (16279904225).jpg",
+        "year": 100,
+        "sitelinks": 0
+      }
+    ],
+    "total": 32
+  },
+  {
+    "style": "Q901198",
+    "styleName": "Chimú culture",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q60758878",
+        "title": "Two Tapestry-woven Panel Fragments",
+        "type": "textile",
+        "image": "Central Andes, North Coast, Chimu people - Two Tapestry-woven Panel Fragments - 1985.7 - Cleveland Museum of Art.tif",
+        "year": 1200,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161909",
+        "title": "MRZ Inv.Nr. 2025.928, Wirkerei",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.928-Wirkerei.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161911",
+        "title": "MRZ Inv.Nr. 2025.930, Zwei Fragmente einer Bordüre mit Katzenmuster und Fransen",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.930-Zwei-Fragmente-einer-Bordüre-mit-Katzenmuster-und-Fransen.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161923",
+        "title": "MRZ Inv.Nr. 2025.1166, Chumpi (Schärpe) mit Medaillons und Quasten",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1166-Chumpi-(Schärpe)-mit-Medaillons-und-Quasten.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161930",
+        "title": "MRZ Inv.Nr. 2025.1173, Schärpe/ Gürtel",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1173-Schärpe-Gürtel.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161935",
+        "title": "MRZ Inv.Nr. 2025.1178, Gewebe mit zwei Figuren",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1178-Gewebe-mit-zwei-Figuren.jpg",
+        "year": 1001,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161936",
+        "title": "MRZ Inv.Nr. 2025.1179, Gewebe",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1179-Gewebe.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161940",
+        "title": "MRZ Inv.Nr. 2025.1183, Wirkerei mit Vogelmuster",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1183-Wirkerei-mit-Vogelmuster.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161941",
+        "title": "MRZ Inv.Nr. 2025.1184, Bemaltes Gewebe",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1184-Bemaltes-Gewebe.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161945",
+        "title": "MRZ Inv.Nr. 2025.1188, Gurt mit Fransen und Quaste",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1188-Gurt-mit-Fransen-und-Quaste.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161953",
+        "title": "MRZ Inv.Nr. 2025.1195, Chumpi (Schärpe) mit Medaillons und Quasten",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1195-Chumpi-(Schärpe)-mit-Medaillons-und-Quasten.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161955",
+        "title": "MRZ Inv.Nr. 2025.1197, Wirkerei mit Streifen und zoomorphischen Figuren",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1197-Wirkerei-mit-Streifen-und-zoomorphischen-Figuren.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161957",
+        "title": "MRZ Inv.Nr. 2025.1198, Gewebe mit vier menschlichen Figuren",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1198-Gewebe-mit-vier-menschlichen-Figuren.jpg",
+        "year": 1001,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161966",
+        "title": "MRZ Inv.Nr. 2025.1207, Fragment einer Miniatur-Männertunika mit Federn (?)",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1207-Fragment-einer-Miniatur-Männertunika-mit-Federn-(?).jpg",
+        "year": 1001,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161968",
+        "title": "MRZ Inv.Nr. 2025.1209.1, Gewebe",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1209.1-Gewebe.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161969",
+        "title": "MRZ Inv.Nr. 2025.1209.2, Gewebe",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1209.2-Gewebe.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60745967",
+        "title": "Lower Border of a Garment",
+        "type": "textile",
+        "image": "Central Andes, North Coast, Chimu or Lambayeque (Sican) People - Lower Border of a Garment - 1954.68 - Cleveland Museum of Art.tif",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161980",
+        "title": "MRZ Inv.Nr. 2025.1227, Wirkerei mit Fransen",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1227-Wirkerei-mit-Fransen.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161987",
+        "title": "MRZ Inv.Nr. 2025.1234, Wirkerei mit Figuren",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1234-Wirkerei-mit-Figuren.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q80076127",
+        "title": "Tunic and Band",
+        "type": "textile",
+        "image": "Peru, Chimú or Chimú-Inka, 12th-16th century - Tunic and Band - 2011.111 - Cleveland Museum of Art.tif",
+        "year": null,
+        "sitelinks": 0
+      }
+    ],
+    "total": 20
+  },
+  {
+    "style": "Q1200427",
+    "styleName": "culture of ancient Rome",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q12901148",
+        "title": "Initiation mystery ritual fresco",
+        "type": "fresco",
+        "image": "Roman fresco Villa dei Misteri Pompeii 006.jpg",
+        "year": -59,
+        "sitelinks": 2
+      },
+      {
+        "id": "Q131355764",
+        "title": "Fragment sculpté 2000.312.17",
+        "type": "relief",
+        "image": "MSR-2000-312-17-01-FLP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q131355765",
+        "title": "Fragment sculpté 2000.312.18",
+        "type": "relief",
+        "image": "MSR-2000-312-18-01-FLP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q131355766",
+        "title": "Fragment sculpté 2000.312.19",
+        "type": "relief",
+        "image": "MSR-2000-312-19-01-FLP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q131355748",
+        "title": "Fragment sculpté 2000.312.2",
+        "type": "relief",
+        "image": "MSR-2000-312-2-FLP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q131355749",
+        "title": "Fragment sculpté 2000.312.3",
+        "type": "relief",
+        "image": "MSR-2000-312-3-FLP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q131355750",
+        "title": "Fragment sculpté 2000.312.4",
+        "type": "relief",
+        "image": "MSR-2000-312-4-01-FLP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q131355751",
+        "title": "Fragment sculpté 2000.312.5",
+        "type": "relief",
+        "image": "MSR-2000-312-5-FLP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q131355752",
+        "title": "Fragment sculpté 2000.312.6",
+        "type": "relief",
+        "image": "MSR-2000-312-6-FLP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q131355753",
+        "title": "Fragment sculpté 2000.312.7",
+        "type": "relief",
+        "image": "MSR-2000-312-7-FLP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q131355754",
+        "title": "Fragment sculpté 2000.312.8",
+        "type": "relief",
+        "image": "MSR-2000-312-8-FLP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q131355756",
+        "title": "Fragment sculpté 2000.312.9",
+        "type": "relief",
+        "image": "MSR-2000-312-9-FLP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q131355757",
+        "title": "Fragment sculpté 2000.312.10",
+        "type": "relief",
+        "image": "2000-312-10-FLP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q131355758",
+        "title": "Fragment sculpté 2000.312.11",
+        "type": "relief",
+        "image": "MSR-2000-312-11-02-FLP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q131355759",
+        "title": "Fragment sculpté 2000.312.12",
+        "type": "relief",
+        "image": "MSR-2000-312-12-01-FLP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q131355760",
+        "title": "Fragment sculpté 2000.312.13",
+        "type": "relief",
+        "image": "MSR-2000-312-13-FLP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q131355761",
+        "title": "Fragment sculpté 2000.312.14",
+        "type": "relief",
+        "image": "MSR-2000-312-14-FLP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q131355762",
+        "title": "Fragment sculpté 2000.312.15",
+        "type": "relief",
+        "image": "MSR-2000-312-15-FLP.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q97375434",
+        "title": "Frescoes, Villa of Agrippa Postumus",
+        "type": "fresco",
+        "image": "Villa von Boscotrecase1.jpg",
+        "year": -10,
+        "sitelinks": 0
+      }
+    ],
+    "total": 19
+  },
+  {
+    "style": "Q443153",
+    "styleName": "Early Netherlandish painting",
+    "property": "movement",
+    "works": [
+      {
+        "id": "Q285392",
+        "title": "Mérode Altarpiece",
+        "type": "painting",
+        "image": "Robert Campin - Triptych with the Annunciation, known as the \"Merode Altarpiece\" - Google Art Project.jpg",
+        "year": 1500,
+        "sitelinks": 19
+      },
+      {
+        "id": "Q2155289",
+        "title": "The Conjurer",
+        "type": "painting",
+        "image": "Hieronymus Bosch 051.jpg",
+        "year": 1502,
+        "sitelinks": 15
+      },
+      {
+        "id": "Q2512728",
+        "title": "The Temptation of St Anthony",
+        "type": "painting",
+        "image": "The Temptation of St Anthony (Bosch).jpg",
+        "year": 1510,
+        "sitelinks": 12
+      },
+      {
+        "id": "Q837829",
+        "title": "The Virgin and Child",
+        "type": "painting",
+        "image": "Manner of van Eyck - The Virgin and Child (National Gallery of Victoria).jpg",
+        "year": 1441,
+        "sitelinks": 11
+      },
+      {
+        "id": "Q2346030",
+        "title": "Adoration of the Child",
+        "type": "painting",
+        "image": "BoschAdorationOfTheChildPainting.jpg",
+        "year": 1568,
+        "sitelinks": 9
+      },
+      {
+        "id": "Q19897960",
+        "title": "The Fountain of Life",
+        "type": "painting",
+        "image": "The Fountain of Life after van Eyck 2.jpg",
+        "year": 1440,
+        "sitelinks": 9
+      },
+      {
+        "id": "Q2329843",
+        "title": "The Marriage Feast at Cana",
+        "type": "painting",
+        "image": "Bosch The marriage-feast at Cana (Boijmans Van Beuningen).jpg",
+        "year": 1560,
+        "sitelinks": 8
+      },
+      {
+        "id": "Q20808455",
+        "title": "Ecce Homo",
+        "type": "painting",
+        "image": "Bosch - Follower of - Ecce Homo, After 1557, Cat. 352.jpg",
+        "year": 1557,
+        "sitelinks": 5
+      },
+      {
+        "id": "Q2422003",
+        "title": "Job Triptych",
+        "type": "painting",
+        "image": "Triptych of Job Bosch Groeningemuseum 01052015 1.jpg",
+        "year": 1500,
+        "sitelinks": 3
+      },
+      {
+        "id": "Q3213795",
+        "title": "The Virgin and Child Before a Firescreen",
+        "type": "painting",
+        "image": "Robert Campin - The Virgin and Child before a Firescreen (National Gallery London).jpg",
+        "year": 1425,
+        "sitelinks": 3
+      },
+      {
+        "id": "Q7934004",
+        "title": "Virgin and Child",
+        "type": "painting",
+        "image": "Circle of Hugo van der Goes - Virgin and Child (c. 1485).jpg",
+        "year": 1485,
+        "sitelinks": 3
+      },
+      {
+        "id": "Q19895627",
+        "title": "Saint Christopher",
+        "type": "painting",
+        "image": "Saint Christopher after Jan van Eyck.jpg",
+        "year": 1450,
+        "sitelinks": 3
+      },
+      {
+        "id": "Q19912002",
+        "title": "A Benedictine Monk",
+        "type": "painting",
+        "image": "A Benedictine Monk (by Hugo van der Goes) - Metropolitan Museum of Art, New York City.jpg",
+        "year": 1478,
+        "sitelinks": 3
+      },
+      {
+        "id": "Q21091458",
+        "title": "The Haywain Triptych",
+        "type": "painting",
+        "image": "J. Bosch Escorial Hay Wagon triptych (outer panels).jpg",
+        "year": 1510,
+        "sitelinks": 3
+      },
+      {
+        "id": "Q22266759",
+        "title": "De Edelheeretriptiek",
+        "type": "painting",
+        "image": "Unknown painter - Edelheere Altarpiece - WGA23565.jpg",
+        "year": 1443,
+        "sitelinks": 3
+      }
+    ],
+    "total": 15
+  },
+  {
+    "style": "Q122960",
+    "styleName": "Rococo",
+    "property": "movement",
+    "works": [
+      {
+        "id": "Q59097974",
+        "title": "Design for a confessional and panelling in Rococo style",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor een biechtsteol en lambrisering in rococostijl - Ébauche de confessionnal et de lambris dans le style rococo, KBS-FRB.jpg",
+        "year": 1700,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59098016",
+        "title": "Design for a fireplace with Rococo ornamentation",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor een schouw met rococo-ornamentiek - Ébauche de cheminée aux décorations rococo, KBS-FRB.jpg",
+        "year": 1700,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59098020",
+        "title": "Design for a portal",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor een portiek - Ébauche d'un portique, KBS-FRB (CVH 466).jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59098185",
+        "title": "Design for a candlestick",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor een kandelaar - Ébauche d'un chandelier, KBS-FRB (CVH 513-2).jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59098199",
+        "title": "Design for a monstrance",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor een monstrans - Ébauche d'un ostensoir, KBS-FRB.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59098201",
+        "title": "Design for a pedestal",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor een voetstuk - Ébauche d'un socle, KBS-FRB.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59097241",
+        "title": "Design for an altar with large cross",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor een altaar met groot kruis - Ébauche d'un autel avec grande croix, KBS-FRB.jpg",
+        "year": 1700,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59097342",
+        "title": "Saint on a pedestal",
+        "type": "drawing",
+        "image": "Anoniem, Heilige op een voetstuk - Saint sur un socle, KBS-FRB.jpg",
+        "year": 1700,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59097569",
+        "title": "Design for an altar with Louis XIV motifs",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor een altaar met Lodewijk XIV-motieven - Ébauche d'un autel avec motifs Louis XIV, KBS-FRB.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59097608",
+        "title": "Design for a sacristy display case in Rococo style",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor een vitrinesacristiekast in rococostijl - Ébauche d'une armoire vitrine de sacristie, en style rococo, KBS-FRB.jpg",
+        "year": 1700,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59097609",
+        "title": "Design for a sacristy display case in Rococo style",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor een vitrinesacristiekast in rococostijl - Ébauche d'une armoire vitrine de sacristie, en style rococo, KBS-FRB (CVH 302 verso).jpg",
+        "year": 1700,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59097610",
+        "title": "Design for a wall tabernacle",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor een wandtabernakel - Ébauche d'un tabernacle mural, KBS-FRB.jpg",
+        "year": 1700,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59097657",
+        "title": "Design for an antependium",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor een antependium - Ébauche d'un antependium, KBS-FRB.jpg",
+        "year": 1700,
+        "sitelinks": 0
+      }
+    ],
+    "total": 13
+  },
+  {
+    "style": "Q5733031",
+    "styleName": "Inka",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q140161918",
+        "title": "MRZ Inv.Nr. 2025.936, Gurt",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.936-Gurt.jpg",
+        "year": 1001,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161922",
+        "title": "MRZ Inv.Nr. 2025.1165, Gürtel",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1165-Gürtel.jpg",
+        "year": 1,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161928",
+        "title": "MRZ Inv.Nr. 2025.1171, Vier zusammengenähte Textilstücke",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1171-Vier-zusammengenähte-Textilstücke.jpg",
+        "year": 1001,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161932",
+        "title": "MRZ Inv.Nr. 2025.1175, Gestreiftes Gewebe",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1175-Gestreiftes-Gewebe.jpg",
+        "year": 1001,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161935",
+        "title": "MRZ Inv.Nr. 2025.1178, Gewebe mit zwei Figuren",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1178-Gewebe-mit-zwei-Figuren.jpg",
+        "year": 1001,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161942",
+        "title": "MRZ Inv.Nr. 2025.1185, Inka Poncho",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1185-Inka-Poncho.jpg",
+        "year": 1001,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161957",
+        "title": "MRZ Inv.Nr. 2025.1198, Gewebe mit vier menschlichen Figuren",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1198-Gewebe-mit-vier-menschlichen-Figuren.jpg",
+        "year": 1001,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161959",
+        "title": "MRZ Inv.Nr. 2025.1200, Gürtel?",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1200-Gürtel?.jpg",
+        "year": 1001,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161965",
+        "title": "MRZ Inv.Nr. 2025.1206, Chuquibamba Zeremonielle Tasche",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1206-Chuquibamba-Zeremonielle-Tasche.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161966",
+        "title": "MRZ Inv.Nr. 2025.1207, Fragment einer Miniatur-Männertunika mit Federn (?)",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1207-Fragment-einer-Miniatur-Männertunika-mit-Federn-(?).jpg",
+        "year": 1001,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161967",
+        "title": "MRZ Inv.Nr. 2025.1208, Wirkerei mit Fransen",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1208-Wirkerei-mit-Fransen.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161984",
+        "title": "MRZ Inv.Nr. 2025.1231, Koka-Tasche",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1231-Koka-Tasche.jpg",
+        "year": null,
+        "sitelinks": 0
+      }
+    ],
+    "total": 12
+  },
+  {
+    "style": "Q34636",
+    "styleName": "Art Nouveau",
+    "property": "movement",
+    "works": [
+      {
+        "id": "Q116378809",
+        "title": "Garden Landscape",
+        "type": "mural",
+        "image": "Garden Landscape MET DT10281.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q28843564",
+        "title": "Art Nouveau desk with two tops.",
+        "type": "watercolor",
+        "image": "Poland Art Nouveau desk with two tops.jpg",
+        "year": 1900,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q27516598",
+        "title": "Q27516598",
+        "type": "print",
+        "image": "Otto Tragy - Book-plate of Richard Blaul - Google Art Project.jpg",
+        "year": 1898,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q83561955",
+        "title": "Design Drawing",
+        "type": "drawing",
+        "image": "Design Drawing MET DP119589.jpg",
+        "year": 1890,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q23015846",
+        "title": "Embroidered Pillows",
+        "type": "textile",
+        "image": "Casa Masó inv. 211.5.JPG",
+        "year": 1880,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q23015848",
+        "title": "Q23015848",
+        "type": "textile",
+        "image": "Casa Masó inv. 219.1.JPG",
+        "year": 1900,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q23015851",
+        "title": "Q23015851",
+        "type": "textile",
+        "image": "Casa Masó inv. 223.1.JPG",
+        "year": 1900,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q22078342",
+        "title": "Tapestry dedicated to the Orfeó Català by the town of Sitges",
+        "type": "tapestry",
+        "image": "Tapís dedicat a l'Orfeó Català per part de la vila de Sitges (autor desconegut) - CAT CEDOC 1.09.19.jpg",
+        "year": 1901,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q23015849",
+        "title": "White quilted coverlet",
+        "type": "quilt",
+        "image": "Casa Masó inv. 220.1.JPG",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q98553689",
+        "title": "Relief at Na viničce 3",
+        "type": "relief",
+        "image": "Praha Brevnov Na vinicce 3 relief.jpg",
+        "year": 1911,
+        "sitelinks": 0
+      }
+    ],
+    "total": 10
+  },
+  {
+    "style": "Q388587",
+    "styleName": "Louis XVI style",
+    "property": "movement",
+    "works": [
+      {
+        "id": "Q59097851",
+        "title": "Measurements of the high altar of St. James’ Church in Antwerp",
+        "type": "drawing",
+        "image": "Anoniem, Opmeting van het hoogaltaar van de Sint-Jacobskerk te Antwerpen - Arpentage du maître-autel de l'église Saint-Jacob à Anvers, KBS-FRB.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59097947",
+        "title": "Design for an altar in Louis XVI style",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor een altaar in Lodewijk XVI-stijl - Ébauche d'un autel style Louis XVI, KBS-FRB.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59097984",
+        "title": "Design for three balusters in Louis XVI style",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor drie trappalen in Lodewijk XVI-stijl - Ébauche de trois poteaux d'escalier style Louis XVI, KBS-FRB.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59097986",
+        "title": "Design for baluster in Louis XVI style",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor trappaal in Lodewijk XVI-stijl - Ébauche d'un poteau d'escalier style Louis XVI, KBS-FRB.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59098009",
+        "title": "Design for the wall of an interior",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor de wand van een interieur - Ébauche pour la paroi d'un intérieur, KBS-FRB.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59098348",
+        "title": "Double design for a monumental ceiling in Louis XIV style",
+        "type": "drawing",
+        "image": "Anoniem, Dubbelontwerp voor een monumentaal plafond in Lodewijk XIV-stijl - Double ébauche pour un plafond monumental style Louis XIV, KBS-FRB.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59097315",
+        "title": "Vase for a baluster",
+        "type": "drawing",
+        "image": "Anoniem, Vaas voor trappaal - Vase pour pilier d'escalier, KBS-FRB.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59097671",
+        "title": "Design for a Holy Cross altar",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor een Heilig-Kruisaltaar - Ébauche d'un autel de la Sainte-Croix, KBS-FRB.jpg",
+        "year": 1700,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59097808",
+        "title": "Design for a decorative panel with medallion",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor een decoratief paneel met medaillon - Ébauche d'un panneau décoratif avec médaillon, KBS-FRB.jpg",
+        "year": null,
+        "sitelinks": 0
+      }
+    ],
+    "total": 9
+  },
+  {
+    "style": "Q12544",
+    "styleName": "Byzantine Empire",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q1106441",
+        "title": "Rossano Gospels",
+        "type": "manuscript",
+        "image": "Bottega di antiochia di siria, Codex Purpureus Rossanensis, 550 ca. 01.jpg",
+        "year": 500,
+        "sitelinks": 22
+      },
+      {
+        "id": "Q1810000",
+        "title": "Paris Psalter",
+        "type": "illuminated manuscript",
+        "image": "Paris psaulter gr139 fol1v.jpg",
+        "year": 901,
+        "sitelinks": 17
+      },
+      {
+        "id": "Q1616056",
+        "title": "Hestia Tapestry",
+        "type": "textile",
+        "image": "Hestia tapestry.jpg",
+        "year": 525,
+        "sitelinks": 8
+      },
+      {
+        "id": "Q60745622",
+        "title": "Icon of the Virgin and Child",
+        "type": "icon",
+        "image": "Clevelandart 1967.144.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60752348",
+        "title": "Hanging with Christian Images",
+        "type": "textile",
+        "image": "Clevelandart 1982.73.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60755219",
+        "title": "Fragment",
+        "type": "textile",
+        "image": "Byzantium, 10th-11th century - Fragment - 1950.2 - Cleveland Museum of Art.tif",
+        "year": 900,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60757500",
+        "title": "Nereid (Sea-Nymph) from a Hanging",
+        "type": "textile",
+        "image": "Clevelandart 1953.18.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60761529",
+        "title": "Ornamental Square from a Tunic",
+        "type": "textile",
+        "image": "Clevelandart 1916.1980.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60820008",
+        "title": "Border of Heads and Palmettes from a Large Hanging",
+        "type": "textile",
+        "image": "Clevelandart 1960.273.jpg",
+        "year": 500,
+        "sitelinks": 0
+      }
+    ],
+    "total": 9
+  },
+  {
+    "style": "Q14378",
+    "styleName": "Neoclassicism",
+    "property": "movement",
+    "works": [
+      {
+        "id": "Q59098060",
+        "title": "Design for a decorative detail of a ceiling in Neo-Classical style",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor de versiering van een plafond in neo-classicistische stijl - Ébauche de décoration d'un plafond dans le style néoclassique, KBS-FRB.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59098063",
+        "title": "Design for a decorative detail of a ceiling in Neo-Classical style",
+        "type": "drawing",
+        "image": "Anoniem, Ontwerp voor de versiering van een plafond in neo-classicistische stijl - Ébauche de décoration d'un plafond dans le style néoclassique, KBS-FRB (CVH 475-2).jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59098064",
+        "title": "Design for a decorative detail of a ceiling in Neo-Classical style",
+        "type": "drawing",
+        "image": "Anoniem, Detailontwerp voor de versiering van een plafond in neo-classicistische stijl - Ébauche détaillée de décoration d'un plafond dans le style néoclassique, KBS-FRB (CVH 475-3).jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59098065",
+        "title": "Design for a decorative detail of a ceiling in Neo-Classical style",
+        "type": "drawing",
+        "image": "Anoniem, Detailontwerp voor de versiering van een plafond in neo-classicistische stijl - Ébauche détaillée de décoration d'un plafond dans le style néoclassique, KBS-FRB (CVH 475-4).jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59098067",
+        "title": "Design for a decorative detail of a ceiling in Neo-Classical style",
+        "type": "drawing",
+        "image": "Anoniem, Detailontwerp voor de versiering van een plafond in neo-classicistische stijl - Ébauche détaillée de décoration d'un plafond dans le style néoclassique, KBS-FRB.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59098072",
+        "title": "Design for a decorative detail of a ceiling in Neo-Classical style",
+        "type": "drawing",
+        "image": "Anoniem, Detailontwerp voor de versiering van een plafond in neo-classicistische stijl - Ébauche détaillée de décoration d'un plafond dans le style néoclassique, KBS-FRB.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59098074",
+        "title": "Design for a decorative detail of a ceiling in Neo-Classical style",
+        "type": "drawing",
+        "image": "Anoniem, Detailontwerp voor de versiering van een plafond in neo-classicistische stijl - Ébauche détaillée de décoration d'un plafond dans le style néoclassique, KBS-FRB (CVH 475-7).jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q141831968",
+        "title": "Crátera con Apolo y Dafne",
+        "type": "drawing",
+        "image": "Crátera con Apolo y Dafne - Anónimo (CE0866D).jpg",
+        "year": 1800,
+        "sitelinks": 0
+      }
+    ],
+    "total": 8
+  },
+  {
+    "style": "Q1474884",
+    "styleName": "High Renaissance",
+    "property": "movement",
+    "works": [
+      {
+        "id": "Q2155289",
+        "title": "The Conjurer",
+        "type": "painting",
+        "image": "Hieronymus Bosch 051.jpg",
+        "year": 1502,
+        "sitelinks": 15
+      },
+      {
+        "id": "Q3937451",
+        "title": "Portrait of Dürer's Father at 70",
+        "type": "painting",
+        "image": "Albrecht Dürer - Portrait of Dürer's Father at 70.jpg",
+        "year": 1497,
+        "sitelinks": 7
+      },
+      {
+        "id": "Q21202028",
+        "title": "Flagellation of Christ",
+        "type": "painting",
+        "image": "Retablo de la flagelación - Museo de Bellas Artes Córdoba.jpg",
+        "year": 1500,
+        "sitelinks": 4
+      },
+      {
+        "id": "Q947969",
+        "title": "Reading Madonna",
+        "type": "painting",
+        "image": "Giorgione 044.jpg",
+        "year": 1509,
+        "sitelinks": 3
+      },
+      {
+        "id": "Q3210263",
+        "title": "Madonna of Laroque",
+        "type": "painting",
+        "image": "Madone de Laroque.jpg",
+        "year": 1480,
+        "sitelinks": 3
+      },
+      {
+        "id": "Q63524578",
+        "title": "Madonna and Child",
+        "type": "painting",
+        "image": "Perugino - Madonna con Bambino - Museo Puskin.jpg",
+        "year": 1505,
+        "sitelinks": 3
+      }
+    ],
+    "total": 6
+  },
+  {
+    "style": "Q46805",
+    "styleName": "Romanesque art",
+    "property": "movement",
+    "works": [
+      {
+        "id": "Q1580350",
+        "title": "Hortus deliciarum",
+        "type": "illuminated manuscript",
+        "image": "Hortus deliciarum Bastard folio 19.jpg",
+        "year": 1200,
+        "sitelinks": 21
+      },
+      {
+        "id": "Q2336216",
+        "title": "Tapestry of Creation",
+        "type": "embroidery",
+        "image": "Tapís de la Creació- Tapís restaurat. Anvers.jpg",
+        "year": 1100,
+        "sitelinks": 8
+      },
+      {
+        "id": "Q3815181",
+        "title": "Apse of Santa Maria d'Àneu",
+        "type": "fresco",
+        "image": "(Barcelona) Absis de Santa Maria d'Aneu - Museu Nacional d'Art de Catalunya.jpg",
+        "year": 1100,
+        "sitelinks": 4
+      },
+      {
+        "id": "Q9093636",
+        "title": "Biga de la Passió. MNAC 15833",
+        "type": "painting",
+        "image": "(Barcelona) Biga de la Passió - Museu Nacional d'Art de Catalunya.jpg",
+        "year": 1220,
+        "sitelinks": 3
+      },
+      {
+        "id": "Q3460972",
+        "title": "Berthold Sacramentary - Morgan Lib. M710",
+        "type": "manuscript",
+        "image": "Master of the Berthold Sacramentary - Adoration of the Magi - Google Art Project.jpg",
+        "year": 1215,
+        "sitelinks": 3
+      },
+      {
+        "id": "Q134728793",
+        "title": "Relief of the Crucifixion of Christ of St. Johannes Baptist (Jena)",
+        "type": "relief",
+        "image": "Jena St. Johannes Baptist Relief 761.jpg",
+        "year": null,
+        "sitelinks": 1
+      }
+    ],
+    "total": 6
+  },
+  {
+    "style": "Q12542",
+    "styleName": "Aztec",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q1950283",
+        "title": "Codex Borbonicus",
+        "type": "illuminated manuscript",
+        "image": "Complete Codex Borbonicus.jpg",
+        "year": 1600,
+        "sitelinks": 21
+      },
+      {
+        "id": "Q937877",
+        "title": "Codex Fejérváry-Mayer",
+        "type": "illuminated manuscript",
+        "image": "Codex Fejervary-Mayer, page 2.jpg",
+        "year": 1600,
+        "sitelinks": 11
+      },
+      {
+        "id": "Q2333418",
+        "title": "Aubin Codex",
+        "type": "illuminated manuscript",
+        "image": "Aubin codex.jpg",
+        "year": 1576,
+        "sitelinks": 11
+      },
+      {
+        "id": "Q3178037",
+        "title": "Codex Boturini",
+        "type": "illuminated manuscript",
+        "image": "Tira-1.jpg",
+        "year": 1600,
+        "sitelinks": 10
+      },
+      {
+        "id": "Q24960985",
+        "title": "Aubin Tonalamatl",
+        "type": "manuscript",
+        "image": "Codex Tonalamatl, page 222.jpg",
+        "year": null,
+        "sitelinks": 6
+      },
+      {
+        "id": "Q55222891",
+        "title": "Ceremonial shield with mosaic decoration.",
+        "type": "mosaic",
+        "image": "British Museum Aztec or Mixtec shield.jpg",
+        "year": null,
+        "sitelinks": 1
+      }
+    ],
+    "total": 6
+  },
+  {
+    "style": "Q1231361",
+    "styleName": "Spain in the Middle Ages",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q60749065",
+        "title": "Fragment with eagles in roundels from the Reliquary of Saint Librada in Siguenza Cathedral",
+        "type": "textile",
+        "image": "Clevelandart 1952.15.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60750154",
+        "title": "Lampas with griffins in roundels, from the Reliquary of Saint Librada in Siguenza Cathedral",
+        "type": "textile",
+        "image": "Clevelandart 1952.152.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60752541",
+        "title": "Guilloche band, from a dalmatic of San Valero",
+        "type": "textile",
+        "image": "Clevelandart 1928.650.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60755259",
+        "title": "Fragment with Lion Strangler from a Dalmatic of Saint Bernard Calvo",
+        "type": "textile",
+        "image": "Clevelandart 1950.146.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60756295",
+        "title": "Fragment with musicians",
+        "type": "textile",
+        "image": "Clevelandart 1932.137.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60762176",
+        "title": "Fragment with stars in stacked squares, from a dalmatic of San Valero",
+        "type": "textile",
+        "image": "Clevelandart 1942.1077.jpg",
+        "year": null,
+        "sitelinks": 0
+      }
+    ],
+    "total": 6
+  },
+  {
+    "style": "Q605340",
+    "styleName": "Wari",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q60753301",
+        "title": "Tapestry Square Panel",
+        "type": "textile",
+        "image": "Clevelandart 1957.495.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60756432",
+        "title": "Four-Cornered Hat",
+        "type": "textile",
+        "image": "Clevelandart 1947.291.jpg",
+        "year": 700,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60758762",
+        "title": "Tapestry-woven Yoke from a Tunic",
+        "type": "textile",
+        "image": "Central Andes, North Central Coast, Moche-Wari Style - Tapestry-woven Yoke from a Tunic - 1925.667 - Cleveland Museum of Art.tif",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161955",
+        "title": "MRZ Inv.Nr. 2025.1197, Wirkerei mit Streifen und zoomorphischen Figuren",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1197-Wirkerei-mit-Streifen-und-zoomorphischen-Figuren.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60747645",
+        "title": "Tunic",
+        "type": "textile",
+        "image": "Clevelandart 1956.84.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60779463",
+        "title": "Four-Cornered Hat",
+        "type": "textile",
+        "image": "Clevelandart 1945.378.jpg",
+        "year": 700,
+        "sitelinks": 0
+      }
+    ],
+    "total": 6
+  },
+  {
+    "style": "Q1127723",
+    "styleName": "Paracas culture",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q140161913",
+        "title": "MRZ Inv.Nr. 2025.932, Mumienmaske",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.932-Mumienmaske.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161914",
+        "title": "MRZ Inv.Nr. 2025.933, Mumienmaske",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.933-Mumienmaske.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60778475",
+        "title": "Tunic",
+        "type": "textile",
+        "image": "Clevelandart 1940.514.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60778853",
+        "title": "Tunic",
+        "type": "textile",
+        "image": "Clevelandart 1946.227.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161978",
+        "title": "MRZ Inv.Nr. 2025.1225, Wirkereifragment",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1225-Wirkereifragment.jpg",
+        "year": 1,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140162026",
+        "title": "MRZ Inv.Nr. 2025.1402, Wirkereifragment",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1402-Wirkereifragment.jpg",
+        "year": 1,
+        "sitelinks": 0
+      }
+    ],
+    "total": 6
+  },
+  {
+    "style": "Q37853",
+    "styleName": "Baroque",
+    "property": "movement",
+    "works": [
+      {
+        "id": "Q25395333",
+        "title": "Chess Players",
+        "type": "painting",
+        "image": "Школа Караваджо.jpg",
+        "year": 1610,
+        "sitelinks": 3
+      },
+      {
+        "id": "Q59097198",
+        "title": "Cartouche with Vanitas",
+        "type": "drawing",
+        "image": "Anoniem, Cartouche met Vanitas - Cartouche avec Vanitas, KBS-FRB (CVH 98).jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59097200",
+        "title": "Cartouche with Vanitas",
+        "type": "drawing",
+        "image": "Anoniem, Cartouche met Vanitas - Cartouche avec Vanitas, KBS-FRB (CVH 99).jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59097201",
+        "title": "Cartouche with Vanitas",
+        "type": "drawing",
+        "image": "Anoniem, Cartouche met Vanitas - Cartouche avec Vanitas, KBS-FRB.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q59097202",
+        "title": "Cartouche with Vanitas",
+        "type": "drawing",
+        "image": "Anoniem, Cartouche met Vanitas - Cartouche avec Vanitas, KBS-FRB (CVH 100).jpg",
+        "year": null,
+        "sitelinks": 0
+      }
+    ],
+    "total": 5
+  },
+  {
+    "style": "Q614082",
+    "styleName": "Carolingian art",
+    "property": "movement",
+    "works": [
+      {
+        "id": "Q571603",
+        "title": "Godescalc Evangelistary",
+        "type": "illuminated manuscript",
+        "image": "Evangeliarium - évangéliaire dit de Charlemagne ou de Godescalc - Jésus-Christ - BNF Gallica.jpg",
+        "year": 780,
+        "sitelinks": 17
+      },
+      {
+        "id": "Q2094196",
+        "title": "Utrecht Psalter",
+        "type": "illuminated manuscript",
+        "image": "Utrecht Psalter.jpg",
+        "year": 820,
+        "sitelinks": 17
+      },
+      {
+        "id": "Q561341",
+        "title": "Codex Aureus of St. Emmeram",
+        "type": "manuscript",
+        "image": "Codex Aureus Sankt Emmeram.jpg",
+        "year": 870,
+        "sitelinks": 12
+      },
+      {
+        "id": "Q1279971",
+        "title": "Ebbo Gospels",
+        "type": "manuscript",
+        "image": "Luc manuscrit d'Ebbon.jpg",
+        "year": 816,
+        "sitelinks": 10
+      },
+      {
+        "id": "Q506345",
+        "title": "Aachen Gospels",
+        "type": "manuscript",
+        "image": "Karolingischer Buchmaler um 820 001.jpg",
+        "year": 800,
+        "sitelinks": 6
+      }
+    ],
+    "total": 5
+  },
+  {
+    "style": "Q211884",
+    "styleName": "Byzantine art",
+    "property": "movement",
+    "works": [
+      {
+        "id": "Q4501499",
+        "title": "Christ Pantocrator of Sinai",
+        "type": "icon",
+        "image": "Christ Icon Sinai 6th century.jpg",
+        "year": 600,
+        "sitelinks": 23
+      },
+      {
+        "id": "Q6024540",
+        "title": "Mosaic of the Trinitarian Order",
+        "type": "mosaic",
+        "image": "Lorenzo Cosmati mosaic.jpg",
+        "year": 1210,
+        "sitelinks": 3
+      },
+      {
+        "id": "Q110491618",
+        "title": "Annuciation to Anne mosaic",
+        "type": "mosaic",
+        "image": "Annuciation to Anne-edit.jpg",
+        "year": 1100,
+        "sitelinks": 2
+      },
+      {
+        "id": "Q48798726",
+        "title": "The Trier Ivory",
+        "type": "relief",
+        "image": "Elfenbeintafel mit Reliquienprozession, Konstantinopel, 5. Jahrhundert.jpg",
+        "year": null,
+        "sitelinks": 2
+      },
+      {
+        "id": "Q110561954",
+        "title": "Portrait of Pope John VII, presenting model of a newly dedicated church",
+        "type": "mosaic",
+        "image": "Byzantinischer Mosaizist um 705 002.jpg",
+        "year": 700,
+        "sitelinks": 0
+      }
+    ],
+    "total": 5
+  },
+  {
+    "style": "Q208188",
+    "styleName": "Moche culture",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q60758762",
+        "title": "Tapestry-woven Yoke from a Tunic",
+        "type": "textile",
+        "image": "Central Andes, North Central Coast, Moche-Wari Style - Tapestry-woven Yoke from a Tunic - 1925.667 - Cleveland Museum of Art.tif",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161976",
+        "title": "MRZ Inv.Nr. 2025.1223, Wirkereifragment",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1223-Wirkereifragment.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161977",
+        "title": "MRZ Inv.Nr. 2025.1224, Gesticktes Gewebe mit Tiermuster",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1224-Gesticktes-Gewebe-mit-Tiermuster.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161978",
+        "title": "MRZ Inv.Nr. 2025.1225, Wirkereifragment",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1225-Wirkereifragment.jpg",
+        "year": 1,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140162026",
+        "title": "MRZ Inv.Nr. 2025.1402, Wirkereifragment",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1402-Wirkereifragment.jpg",
+        "year": 1,
+        "sitelinks": 0
+      }
+    ],
+    "total": 5
+  },
+  {
+    "style": "Q46825",
+    "styleName": "Gothic art",
+    "property": "movement",
+    "works": [
+      {
+        "id": "Q3025377",
+        "title": "Altar frontal from Avià",
+        "type": "painting",
+        "image": "(Barcelona) Frontal d'altar d'Avià - Museu Nacional d'Art de Catalunya.jpg",
+        "year": 1200,
+        "sitelinks": 6
+      },
+      {
+        "id": "Q141163416",
+        "title": "Gothische Fresken in der Kirche St. Georg in Pürgg",
+        "type": "fresco",
+        "image": "Pürgg (Stainach-Pürgg) St. Georg Fresken 548.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q134474311",
+        "title": "Ölbergrelief in der Kirche Mariä Himmelfahrt in Rotthalmünster",
+        "type": "relief",
+        "image": "Kirche Mariä Himmelfahrt Rotthalmünster 09 Jesus am Ölberg.png",
+        "year": 1500,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q134704783",
+        "title": "Relief of Saint Nicholas in St. Nikolaus (Murnau am Staffelsee)",
+        "type": "relief",
+        "image": "Murnau am Staffelsee St. Nikolaus 050.jpg",
+        "year": 1300,
+        "sitelinks": 1
+      }
+    ],
+    "total": 4
+  },
+  {
+    "style": "Q28567",
+    "styleName": "Maya civilization",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q200944",
+        "title": "Dresden Codex",
+        "type": "manuscript",
+        "image": "Dresden codex, page 2.jpg",
+        "year": null,
+        "sitelinks": 30
+      },
+      {
+        "id": "Q1106158",
+        "title": "Paris Codex",
+        "type": "manuscript",
+        "image": "Paris Codex, pages 21-22.jpg",
+        "year": null,
+        "sitelinks": 17
+      },
+      {
+        "id": "Q381642",
+        "title": "Maya Codex of Mexico",
+        "type": "manuscript",
+        "image": "Codex Grolier page 7 cropped.jpg",
+        "year": null,
+        "sitelinks": 14
+      },
+      {
+        "id": "Q126911353",
+        "title": "Stele",
+        "type": "relief",
+        "image": "Urheber*in unbekannt Stele Museum Rietberg RMA 0307.jpg",
+        "year": 1,
+        "sitelinks": 0
+      }
+    ],
+    "total": 4
+  },
+  {
+    "style": "Q13028791",
+    "styleName": "Belarusian icons",
+    "property": "movement",
+    "works": [
+      {
+        "id": "Q4094169",
+        "title": "Barkalabaŭskaja icon of Theotokos",
+        "type": "icon",
+        "image": "1659. Маці Боская Адзігітрыя Баркалабаўская.jpg",
+        "year": 1659,
+        "sitelinks": 5
+      },
+      {
+        "id": "Q101229824",
+        "title": "Q101229824",
+        "type": "icon",
+        "image": "1668. Ілья.jpg",
+        "year": 1668,
+        "sitelinks": 2
+      },
+      {
+        "id": "Q101232202",
+        "title": "Q101232202",
+        "type": "icon",
+        "image": "Маці Боская Адзігітрыя Неўвядальны цвет.jpg",
+        "year": 1700,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q20880261",
+        "title": "Q20880261",
+        "type": "icon",
+        "image": "Маці Боская Адзігітрыя Смаленская.jpg",
+        "year": 1600,
+        "sitelinks": 0
+      }
+    ],
+    "total": 4
+  },
+  {
+    "style": "Q117191",
+    "styleName": "Cree",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q60753882",
+        "title": "Bag",
+        "type": "textile",
+        "image": "Clevelandart 1956.831.jpg",
+        "year": 1900,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60755327",
+        "title": "Beaded Panel",
+        "type": "textile",
+        "image": "Clevelandart 1939.210.2.jpg",
+        "year": 1900,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60741552",
+        "title": "Two Beaded Panels",
+        "type": "textile",
+        "image": "Clevelandart 1939.210.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60779539",
+        "title": "Beaded Panel",
+        "type": "textile",
+        "image": "Clevelandart 1939.210.1.jpg",
+        "year": 1900,
+        "sitelinks": 0
+      }
+    ],
+    "total": 4
+  },
+  {
+    "style": "Q29016239",
+    "styleName": "culture of Central Asia",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q60754491",
+        "title": "Cloth of gold with winged lions and griffins",
+        "type": "textile",
+        "image": "Central Asia - Cloth of gold with winged lions and griffins - 1989.50 - Cleveland Museum of Art.tif",
+        "year": 1300,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60757919",
+        "title": "Roundels with Hunters",
+        "type": "textile",
+        "image": "Clevelandart 1959.124.jpg",
+        "year": 900,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60761059",
+        "title": "Textile with Tiny Leaves",
+        "type": "textile",
+        "image": "Central Asia, Mongol period, late 13th - mid-14th century - Textile with Tiny Leaves - 1985.33 - Cleveland Museum of Art.tif",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60741327",
+        "title": "Tapestry with golden lions and palmettes",
+        "type": "textile",
+        "image": "Central Asia - Tapestry with golden lions and palmettes - 1991.3 - Cleveland Museum of Art.tif",
+        "year": 1300,
+        "sitelinks": 0
+      }
+    ],
+    "total": 4
+  },
+  {
+    "style": "Q255872",
+    "styleName": "Ojibwe",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q60755327",
+        "title": "Beaded Panel",
+        "type": "textile",
+        "image": "Clevelandart 1939.210.2.jpg",
+        "year": 1900,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60741552",
+        "title": "Two Beaded Panels",
+        "type": "textile",
+        "image": "Clevelandart 1939.210.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60746810",
+        "title": "Bandolier (Shoulder) Bag",
+        "type": "textile",
+        "image": "Clevelandart 1982.61.jpg",
+        "year": 1880,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60779539",
+        "title": "Beaded Panel",
+        "type": "textile",
+        "image": "Clevelandart 1939.210.1.jpg",
+        "year": 1900,
+        "sitelinks": 0
+      }
+    ],
+    "total": 4
+  },
+  {
+    "style": "Q1579277",
+    "styleName": "millefleur",
+    "property": "movement",
+    "works": [
+      {
+        "id": "Q2289754",
+        "title": "The Lady and the Unicorn",
+        "type": "tapestry",
+        "image": "The Lady and the Unicorn Tapestries, Paris 9 July 2015.jpg",
+        "year": 1500,
+        "sitelinks": 24
+      },
+      {
+        "id": "Q140452179",
+        "title": "Tenture de la vie seigneuriale",
+        "type": "tapestry",
+        "image": "Tenture de la vie seigneuriale - 01 - La Promenade (Cl. 2178).jpg",
+        "year": 1600,
+        "sitelinks": 2
+      },
+      {
+        "id": "Q18156272",
+        "title": "Hearing",
+        "type": "tapestry",
+        "image": "(Toulouse) L'Ouïe (La Dame à la licorne) - Musée de Cluny Paris.jpg",
+        "year": 1500,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q18156280",
+        "title": "Touch",
+        "type": "tapestry",
+        "image": "(Toulouse) Le toucher (La Dame à la licorne) - Musée de Cluny Paris.jpg",
+        "year": 1500,
+        "sitelinks": 1
+      }
+    ],
+    "total": 4
+  },
+  {
+    "style": "Q610687",
+    "styleName": "Venetian school",
+    "property": "movement",
+    "works": [
+      {
+        "id": "Q9191534",
+        "title": "Christ at the Sea of Galilee",
+        "type": "painting",
+        "image": "Circle of Tintoretto (Probably Lambert Sustris), Christ at the Sea of Galilee, c. 1570s, NGA 41637.jpg",
+        "year": 1570,
+        "sitelinks": 7
+      },
+      {
+        "id": "Q4009567",
+        "title": "Venus and Adonis",
+        "type": "painting",
+        "image": "Workshop of Titian - Venus and Adonis - National Gallery, London.jpg",
+        "year": 1554,
+        "sitelinks": 4
+      },
+      {
+        "id": "Q947969",
+        "title": "Reading Madonna",
+        "type": "painting",
+        "image": "Giorgione 044.jpg",
+        "year": 1509,
+        "sitelinks": 3
+      }
+    ],
+    "total": 3
+  },
+  {
+    "style": "Q1404472",
+    "styleName": "Italian Renaissance",
+    "property": "movement",
+    "works": [
+      {
+        "id": "Q7232338",
+        "title": "Profile Portrait of a Young Man",
+        "type": "painting",
+        "image": "Anonymous 15th-century Florence - NGA.jpg",
+        "year": 1440,
+        "sitelinks": 5
+      },
+      {
+        "id": "Q1169116",
+        "title": "Angebliche Fahrradzeichnung Leonardo da Vincis",
+        "type": "drawing",
+        "image": "Leonardo Folio 133v Bicycle.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q60756332",
+        "title": "Parrots and Animals",
+        "type": "textile",
+        "image": "Clevelandart 1926.507.jpg",
+        "year": null,
+        "sitelinks": 0
+      }
+    ],
+    "total": 3
+  },
+  {
+    "style": "Q13703",
+    "styleName": "Mesoamerica",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q1106235",
+        "title": "Codex Ríos",
+        "type": "illuminated manuscript",
+        "image": "Codex Ríos (folio 20r).jpg",
+        "year": 1600,
+        "sitelinks": 13
+      },
+      {
+        "id": "Q2547582",
+        "title": "Codex Laud",
+        "type": "illuminated manuscript",
+        "image": "Codex Laud (2).jpg",
+        "year": 1500,
+        "sitelinks": 9
+      },
+      {
+        "id": "Q2530268",
+        "title": "Codex Vaticanus B",
+        "type": "illuminated manuscript",
+        "image": "Vaticanus codex B 3773 page 24.jpg",
+        "year": null,
+        "sitelinks": 7
+      }
+    ],
+    "total": 3
+  },
+  {
+    "style": "Q318394",
+    "styleName": "art of ancient Egypt",
+    "property": "movement",
+    "works": [
+      {
+        "id": "Q27876830",
+        "title": "Papyrus of Tahemenmut",
+        "type": "illuminated manuscript",
+        "image": "Egypt Papyrus of Tahemenmut.jpg",
+        "year": -1000,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q27814154",
+        "title": "Q27814154",
+        "type": "stele",
+        "image": "Egypt Stela of Nacht-Mahes-eru.jpg",
+        "year": -663,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q27915675",
+        "title": "Q27915675",
+        "type": "stele",
+        "image": "Saqqara Stela of a priest.jpg",
+        "year": -1278,
+        "sitelinks": 0
+      }
+    ],
+    "total": 3
+  },
+  {
+    "style": "Q134178",
+    "styleName": "Minoan civilization",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q3566545",
+        "title": "Bull-Leaping Fresco",
+        "type": "fresco",
+        "image": "Knossos bull leaping fresco.jpg",
+        "year": -1549,
+        "sitelinks": 12
+      },
+      {
+        "id": "Q123235579",
+        "title": "Bull Relief and olive tree fresco",
+        "type": "fresco",
+        "image": "Bull relief fresco archmus Heraklion.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q96749917",
+        "title": "Akrotiri Frescoes",
+        "type": "fresco",
+        "image": "Young boxers fresco, Akrotiri, Greece.jpg",
+        "year": -2000,
+        "sitelinks": 0
+      }
+    ],
+    "total": 3
+  },
+  {
+    "style": "Q175801",
+    "styleName": "Sican culture",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q60740248",
+        "title": "Tapestry Fragment",
+        "type": "textile",
+        "image": "Clevelandart 1991.223.jpg",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q60745967",
+        "title": "Lower Border of a Garment",
+        "type": "textile",
+        "image": "Central Andes, North Coast, Chimu or Lambayeque (Sican) People - Lower Border of a Garment - 1954.68 - Cleveland Museum of Art.tif",
+        "year": null,
+        "sitelinks": 0
+      },
+      {
+        "id": "Q140161985",
+        "title": "MRZ Inv.Nr. 2025.1232, Wirkerei mit Figuren",
+        "type": "textile",
+        "image": "Museum-Rietberg-Zürich-Inv.Nr.-2025.1232-Wirkerei-mit-Figuren.jpg",
+        "year": null,
+        "sitelinks": 0
+      }
+    ],
+    "total": 3
+  },
+  {
+    "style": "Q11772",
+    "styleName": "Ancient Greece",
+    "property": "culture",
+    "works": [
+      {
+        "id": "Q22810225",
+        "title": "monument of Prusias II",
+        "type": "stele",
+        "image": "Pillar of Prusias II.jpg",
+        "year": null,
+        "sitelinks": 7
+      },
+      {
+        "id": "Q26990384",
+        "title": "Stele of Samakion",
+        "type": "stele",
+        "image": "0958 - Keramikos cemetery, Athens - Street of tombs - Photo by Giovanni Dall'Orto, Nov 12 2009.jpg",
+        "year": null,
+        "sitelinks": 1
+      },
+      {
+        "id": "Q16708516",
+        "title": "Marble stele (grave marker) of a youth and little girl with capital and finial in the form of a sphinx",
+        "type": "stele",
+        "image": "Marble stele (grave marker) of a youth and little girl with capital and finial in the form of a sphinx MET DP116926.jpg",
+        "year": -529,
+        "sitelinks": 1
+      }
+    ],
+    "total": 3
+  }
+]

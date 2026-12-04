@@ -1,4 +1,4 @@
-import { MAX_SCORE, ROUNDS_PER_DAY, todayKey, totalScore } from './puzzles';
+import { isPerfect, MAX_SCORE, ROUNDS_PER_DAY, todayKey, totalScore } from './puzzles';
 import type { GameProgress } from './types';
 
 export interface Stats {
@@ -24,6 +24,8 @@ export function computeStats(games: GameProgress[], today = todayKey()): Stats {
   const done = games.filter(isFinished);
   const scores = done.map((g) => totalScore(g.results));
   const rounds = done.flatMap((g) => g.results);
+  // Rounds with no artist offered no bonus, so they don't count against artist accuracy.
+  const artistRounds = rounds.filter((r) => !r.noArtist);
 
   const distribution = Array.from({ length: MAX_SCORE + 1 }, () => 0);
   scores.forEach((s) => distribution[s]++);
@@ -51,10 +53,10 @@ export function computeStats(games: GameProgress[], today = todayKey()): Stats {
     played: done.length,
     average: scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0,
     best: scores.length ? Math.max(...scores) : 0,
-    perfect: scores.filter((s) => s === MAX_SCORE).length,
+    perfect: done.filter((g) => isPerfect(g.results)).length,
     currentStreak,
     maxStreak,
-    artistAccuracy: pct(rounds.filter((r) => r.artistCorrect).length),
+    artistAccuracy: artistRounds.length ? Math.round((artistRounds.filter((r) => r.artistCorrect).length / artistRounds.length) * 100) : 0,
     movementAccuracy: pct(rounds.filter((r) => r.movementCorrect).length),
     distribution,
   };

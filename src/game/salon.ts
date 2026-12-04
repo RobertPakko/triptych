@@ -12,6 +12,8 @@ export interface SalonOptions {
   gapX: number;
   gapY: number;
   margin: number;
+  /** Space above the first row, if different from `margin` (room for controls over the wall). */
+  marginTop?: number;
   /** Target painting heights, used row by row in turn. */
   rowHeights: number[];
 }
@@ -33,7 +35,7 @@ const sizeFactor = (i: number) => {
 export function hangSalon(aspects: number[], o: SalonOptions): { items: Hung[]; height: number } {
   const inner = o.width - 2 * o.margin;
   const items: Hung[] = [];
-  let y = o.margin;
+  let y = o.marginTop ?? o.margin;
   let start = 0;
   let row = 0;
 

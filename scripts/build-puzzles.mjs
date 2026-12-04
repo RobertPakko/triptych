@@ -15,8 +15,9 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const readJson = async (p) => JSON.parse(await readFile(p, 'utf8'));
 
-const [candidates, artists, movements, rules, schedule] = await Promise.all([
+const [candidates, anonymous, artists, movements, rules, schedule] = await Promise.all([
   readJson('data/candidates.json'),
+  readJson('data/anonymous-candidates.json').catch(() => []),
   readJson('data/artists.json'),
   readJson('data/movements.json'),
   readJson('data/movement-rules.json'),
@@ -33,6 +34,7 @@ const workOverrides = schedule.workOverrides ?? {};
 const movementName = new Map();
 for (const m of movements) movementName.set(m.id, m.name);
 for (const c of candidates) if (!movementName.has(c.movement)) movementName.set(c.movement, c.movementName);
+for (const a of anonymous) if (!movementName.has(a.style)) movementName.set(a.style, a.styleName);
 const displayMovement = (id) => rules.rename[id] ?? movementName.get(id) ?? id;
 
 // Every movement each work carries (canonicalised), for answer acceptance.
@@ -49,6 +51,33 @@ for (const c of candidates) {
     if (!workMovements.has(w.id)) workMovements.set(w.id, new Set());
     workMovements.get(w.id).add(m);
   }
+}
+
+// Every fetched work by QID, named artist or not, for rounds that list their works outright.
+const allWorks = new Map();
+for (const g of groups.values()) for (const w of g.works.values()) if (!allWorks.has(w.id)) allWorks.set(w.id, w);
+for (const a of anonymous) {
+  const m = canon(a.style);
+  for (const w of a.works) {
+    if (!allWorks.has(w.id)) allWorks.set(w.id, w);
+    if (!workMovements.has(w.id)) workMovements.set(w.id, new Set());
+    workMovements.get(w.id).add(m);
+  }
+}
+
+/**
+ * A round's work, from its ref: a QID (or { id, ...overrides }) or exact title, or
+ * { file, title, year, id? } for any other Commons file. An artist's round looks only in that
+ * artist's group (`pool`); a round with no artist (pool null) in every fetched work.
+ */
+function resolveRef(ref, pool) {
+  if (typeof ref === 'object' && ref.file) {
+    return { id: ref.id ?? `file:${ref.file}`, title: ref.title, year: ref.year ?? null, image: ref.file };
+  }
+  const id = typeof ref === 'string' ? ref : ref.id;
+  const w = pool ? pool.find((w) => w.id === id || w.title === id) : allWorks.get(id);
+  if (!w) return undefined;
+  return typeof ref === 'object' ? { ...w, ...ref } : w;
 }
 
 // Expand a movement to itself + every (transitive) parent.
@@ -77,20 +106,29 @@ const days = schedule.days.map((rounds, dayIndex) => {
     rounds: rounds.map((r, i) => {
       const where = `${date} round ${i + 1} (${r.label})`;
       const movement = canon(r.movement);
-      const g = groups.get(`${r.artist}|${movement}`);
-      if (!g) {
-        errors.push(`${where}: no candidate group`);
+      if (!movementName.has(movement) && !rules.rename[movement]) errors.push(`${where}: movement ${movement} has no name`);
+
+      // A round with no artist (ancient, anonymous or folk art) has no bonus question.
+      let g = null;
+      if (r.artist) {
+        g = groups.get(`${r.artist}|${movement}`);
+        if (!g) {
+          errors.push(`${where}: no candidate group`);
+          return null;
+        }
+        if (seenArtists.has(r.artist)) errors.push(`${where}: artist appears twice on the same day`);
+        seenArtists.add(r.artist);
+      } else if (!r.works) {
+        errors.push(`${where}: a round with no artist must list its works`);
         return null;
       }
-      if (seenArtists.has(r.artist)) errors.push(`${where}: artist appears twice on the same day`);
-      seenArtists.add(r.artist);
 
-      const pool = [...g.works.values()].sort((a, b) => b.sitelinks - a.sitelinks);
+      const pool = g && [...g.works.values()].sort((a, b) => b.sitelinks - a.sitelinks);
       let works;
       if (r.works) {
         works = r.works.map((ref) => {
-          const w = pool.find((w) => w.id === ref || w.title === ref);
-          if (!w) errors.push(`${where}: work override "${ref}" not found in group`);
+          const w = resolveRef(ref, pool);
+          if (!w) errors.push(`${where}: work ${JSON.stringify(ref)} not found ${g ? 'in group' : 'in the candidates'}`);
           return w;
         }).filter(Boolean);
       } else {
@@ -98,6 +136,7 @@ const days = schedule.days.map((rounds, dayIndex) => {
       }
       if (works.length !== 3) errors.push(`${where}: needs 3 works, got ${works.length}`);
       for (const w of works) {
+        if (!w.title || /^Q\d+$/.test(w.title)) errors.push(`${where}: ${w.id} has no English title on Wikidata; give it one with { "id", "title" }`);
         if (usedWorks.has(w.id)) errors.push(`${where}: work ${w.title} already used on an earlier day`);
         usedWorks.add(w.id);
       }
@@ -110,10 +149,10 @@ const days = schedule.days.map((rounds, dayIndex) => {
       const accept = new Set();
       for (const m of [movement, ...shared, ...(r.accept ?? []).map(canon)]) withParents(m, accept);
       for (const m of accept) answerMovements.add(m);
-      answerArtists.set(r.artist, g.artistName);
+      if (g) answerArtists.set(r.artist, g.artistName);
 
       return {
-        artist: { id: r.artist, name: g.artistName },
+        artist: g ? { id: r.artist, name: g.artistName } : null,
         movement: { id: movement, name: displayMovement(movement) },
         accept: [...accept],
         works: works.map((w) => ({ ...w, ...workOverrides[w.id] })).map((w) => ({
@@ -129,6 +168,9 @@ const days = schedule.days.map((rounds, dayIndex) => {
   };
 });
 
+for (const m of rules.include ?? [])
+  if (!movementName.has(m) && !rules.rename[m]) errors.push(`movement-rules include: ${m} has no name (add one under rename)`);
+
 if (errors.length) {
   console.error(`Schedule has ${errors.length} problem(s):\n  ` + errors.join('\n  '));
   process.exit(1);
@@ -141,6 +183,9 @@ const artistList = [...artistOptions].map(([id, name]) => ({ id, name })).sort((
 
 const movementIds = new Set(movements.map((m) => canon(m.id)));
 for (const m of answerMovements) movementIds.add(m);
+// Styles Wikidata's movement list misses (mostly cultures, such as Ancient Egypt) but that the
+// museum shows or a round answers, so they can be guessed.
+for (const m of rules.include ?? []) movementIds.add(canon(m));
 const movementList = [...movementIds]
   .filter((id) => !excludedMovements.has(id) || answerMovements.has(id))
   .map((id) => ({ id, name: displayMovement(id) }))

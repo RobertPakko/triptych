@@ -29,7 +29,7 @@
   }
 }
 
-/* Light against the dark red wall, so the way out is easy to spot. */
+/* Light against the dark walls (and shadowed on the white one), so the way out is easy to spot. */
 .close {
   position: absolute;
   top: 12px;

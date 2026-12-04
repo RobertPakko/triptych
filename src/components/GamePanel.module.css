@@ -15,14 +15,22 @@
   border-color: var(--mantine-color-red-6);
 }
 
+/* Any right answer is a win; getting both (the artist is the bonus) earns a gold star,
+   matching the bonus stars elsewhere. */
 .dot[data-points='1'] {
-  background: var(--mantine-color-yellow-5);
-  border-color: var(--mantine-color-yellow-5);
+  background: var(--mantine-color-teal-6);
+  border-color: var(--mantine-color-teal-6);
 }
 
 .dot[data-points='2'] {
-  background: var(--mantine-color-teal-6);
-  border-color: var(--mantine-color-teal-6);
+  /* Drawn a little larger than the dots (a star fills less of its box), without moving them. */
+  width: 18px;
+  height: 18px;
+  margin: -3px;
+  border: none;
+  border-radius: 0;
+  background: var(--mantine-color-yellow-6);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
 }
 
 /* The optional artist guess, set apart so it reads as extra credit. */

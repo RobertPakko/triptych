@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 import { Anchor, Container, Group, Stack, Text, Title } from '@mantine/core';
-import { IconArchive, IconBook2, IconChartBar, IconInfoCircle } from '@tabler/icons-react';
+import { IconArchive, IconBuildingBank, IconChartBar, IconInfoCircle } from '@tabler/icons-react';
 import { Link, NavLink } from 'react-router';
 import { usePageTitle } from '../usePageTitle';
 import classes from './PageShell.module.css';
 
 const NAV = [
-  { to: '/learn', label: 'Learn', icon: IconBook2 },
+  { to: '/museum', label: 'Museum', icon: IconBuildingBank },
   { to: '/archive', label: 'Archive', icon: IconArchive },
   { to: '/stats', label: 'Stats', icon: IconChartBar },
   { to: '/about', label: 'About', icon: IconInfoCircle },

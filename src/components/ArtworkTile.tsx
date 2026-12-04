@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ActionIcon, Loader, Text, Tooltip } from '@mantine/core';
 import { IconArrowsMaximize } from '@tabler/icons-react';
-import { thumb } from '../game/puzzles';
+import { formatYear, thumb } from '../game/puzzles';
 import type { Work } from '../game/types';
 import classes from './ArtworkTile.module.css';
 
@@ -42,7 +42,7 @@ export function ArtworkTile({ work, index, onExpand, className }: Props) {
       <figcaption className={classes.caption}>
         <Text fz="sm" fw={600} lineClamp={1} c="white">
           {work.title}
-          {work.year && <Text span fw={400} c="gray.4">{`, ${work.year}`}</Text>}
+          {work.year && <Text span fw={400} c="gray.4">{`, ${formatYear(work.year)}`}</Text>}
         </Text>
       </figcaption>
     </figure>

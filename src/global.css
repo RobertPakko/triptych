@@ -32,3 +32,34 @@ body {
 ::view-transition-new(root) {
   animation-duration: 300ms;
 }
+
+/* The museum rooms' wall colours, shared by the map (Museum.module.css) and the walls (SalonWall.module.css). */
+[data-wall='stone'] {
+  --wall: #7a6a58;
+  --wall-ink: #fff;
+}
+
+[data-wall='green'] {
+  --wall: #2c4436;
+  --wall-ink: #fff;
+}
+
+[data-wall='crimson'] {
+  --wall: #4a1a1e;
+  --wall-ink: #fff;
+}
+
+[data-wall='blue'] {
+  --wall: #22324a;
+  --wall-ink: #fff;
+}
+
+[data-wall='ochre'] {
+  --wall: #9b7a4c;
+  --wall-ink: #fff;
+}
+
+[data-wall='white'] {
+  --wall: #e7e3dc;
+  --wall-ink: var(--tt-ink);
+}

@@ -1,0 +1,187 @@
+/* ---------- The map ---------- */
+
+.mapPage {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--tt-paper);
+}
+
+.mapInner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px 40px;
+}
+
+.mapHeader {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.mapHeader h2 {
+  margin-bottom: 6px;
+}
+
+/*
+ * A floor plan: rooms share thick walls (the dark gaps between them), inside a heavier outer
+ * wall. Rooms run in date order from the entrance.
+ */
+.plan {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--tt-ink);
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.15);
+}
+
+@media (min-width: 36em) {
+  .plan {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.planCell {
+  display: flex;
+}
+
+.room {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  min-height: 128px;
+  padding: 14px 16px;
+  cursor: pointer;
+  color: var(--wall-ink);
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 0%, rgb(255 255 255 / 0.12), transparent 70%),
+    var(--wall);
+  border-radius: 2px;
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+.room:hover {
+  filter: brightness(1.12);
+}
+
+.room:active {
+  transform: scale(0.98);
+}
+
+.room:focus-visible {
+  outline: 3px solid #f3dc95;
+  outline-offset: -6px;
+}
+
+.roomNumber {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.roomLabel {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.entrance {
+  margin: 0 0 8px;
+  padding-left: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mantine-color-dimmed);
+}
+
+.entranceArrow {
+  font-size: 10px;
+}
+
+/* ---------- A room ---------- */
+
+.roomView {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.roomBar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+/* Clear of the overlay's close button in the top-right corner. */
+.roomBar[data-overlay] {
+  right: 64px;
+}
+
+.roomBar > * {
+  flex-shrink: 0;
+  pointer-events: auto;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.3);
+}
+
+/* The dates are what matter; the room number gives way on narrow screens. */
+@media (max-width: 30em) {
+  .roomTitleNumber {
+    display: none;
+  }
+}
+
+.roomTitle {
+  flex-shrink: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--tt-ink);
+  background: var(--tt-paper);
+  border-radius: 999px;
+}
+
+.roomTitleNumber {
+  font-family: var(--mantine-font-family);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mantine-color-dimmed);
+}
+
+.emptyRoom {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: var(--wall-ink);
+  background: var(--wall);
+}

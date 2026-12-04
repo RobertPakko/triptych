@@ -10,13 +10,14 @@ import {
   IconCheck,
   IconChevronDown,
   IconChevronRight,
+  IconMinus,
   IconCopy,
   IconShare,
   IconStarFilled,
   IconX,
 } from '@tabler/icons-react';
 import { Link } from 'react-router';
-import { artists, bonusScore, MAX_SCORE, movements, movementScore, ROUNDS_PER_DAY, shareText, totalScore } from '../game/puzzles';
+import { artists, bonusScore, isPerfect, movements, movementScore, ROUNDS_PER_DAY, shareText, totalScore } from '../game/puzzles';
 import { type Community, communityEnabled, loadCommunity, standing } from '../game/community';
 import { ChoiceLabCard } from './ChoiceLabCard';
 import { foldedFilter } from '../game/search';
@@ -32,7 +33,8 @@ export function RoundDots({ results, current, onSelect }: { results: RoundResult
     <Group gap={onSelect ? 2 : 6} aria-label={`Round ${current + 1} of ${ROUNDS_PER_DAY}`}>
       {Array.from({ length: ROUNDS_PER_DAY }, (_, i) => {
         const r = results[i];
-        const pts = r ? Number(r.artistCorrect) + Number(r.movementCorrect) : -1;
+        // A round with no artist counts the movement twice, so a right answer looks as good as a full round.
+        const pts = r ? Number(r.artistCorrect || (!!r.noArtist && r.movementCorrect)) + Number(r.movementCorrect) : -1;
         const dot = <span className={classes.dot} data-points={pts} data-current={i === current || undefined} />;
         return onSelect ? (
           <UnstyledButton key={i} className={classes.dotButton} onClick={() => onSelect(i)} aria-label={`Show round ${i + 1}`}>
@@ -95,7 +97,7 @@ function ExpandableCard({ className, badge, title, children }: ExpandableCardPro
 }
 
 /** Movement is the main guess; the artist is an optional bonus point (an empty string if skipped). */
-export function GuessForm({ onSubmit, onSalon }: { onSubmit: (artist: string, movement: string) => void; onSalon: () => void }) {
+export function GuessForm({ onSubmit, onMuseum, hasArtist = true }: { onSubmit: (artist: string, movement: string) => void; onMuseum: () => void; hasArtist?: boolean }) {
   const artistData = useMemo(() => toData(artists), []);
   const movementData = useMemo(() => toData(movements), []);
   const [artist, setArtist] = useState<string | null>(null);
@@ -133,10 +135,11 @@ export function GuessForm({ onSubmit, onSalon }: { onSubmit: (artist: string, mo
             </Badge>
           }
         >
-          <Button onClick={onSalon} variant="default" fullWidth leftSection={<IconBuildingBank size={18} />}>
-            Explore movements in the salon
+          <Button onClick={onMuseum} variant="default" fullWidth leftSection={<IconBuildingBank size={18} />}>
+            Find it in the museum
           </Button>
         </ExpandableCard>
+        {hasArtist && (
         <ExpandableCard
           className={classes.bonus}
           title="Know the exact artist?"
@@ -157,6 +160,7 @@ export function GuessForm({ onSubmit, onSalon }: { onSubmit: (artist: string, mo
             maxDropdownHeight={maxDropdownHeight}
           />
         </ExpandableCard>
+        )}
         <Button type="submit" disabled={!movement} fullWidth mt={4}>
           Submit guess
         </Button>
@@ -216,6 +220,7 @@ export function RoundReveal({ round, result, nextLabel, onNext, backIcon, onExpl
           How can you tell?
         </Button>
       )}
+      {round.artist && (
       <Verdict
         label={result.artistCorrect ? 'Artist · bonus star!' : 'Artist · bonus'}
         correct={result.artistCorrect}
@@ -223,6 +228,7 @@ export function RoundReveal({ round, result, nextLabel, onNext, backIcon, onExpl
         guess={result.artistGuess ? nameOf(artists, result.artistGuess) : ''}
         bonus
       />
+      )}
       <Paper className={classes.fact} p="sm">
         <Text fz="sm">{round.fact}</Text>
       </Paper>
@@ -362,15 +368,14 @@ function Mark({ correct, share, bonus }: { correct: boolean; share?: number; bon
  * The middle bands are wide so most games earn a warm title; the top needs a perfect game.
  */
 const RANKS: { min: number; title: string }[] = [
-  { min: MAX_SCORE, title: 'Art Historian' },
   { min: 7, title: 'Art Connoisseur' },
   { min: 3, title: 'Gallery Regular' },
   { min: 1, title: 'Museum Wanderer' },
   { min: 0, title: 'Budding Enthusiast' },
 ];
 
-function Rank({ score }: { score: number }) {
-  const rank = RANKS.find((r) => score >= r.min)!;
+function Rank({ score, perfect }: { score: number; perfect: boolean }) {
+  const rank = perfect ? { title: 'Art Historian' } : RANKS.find((r) => score >= r.min)!;
   return (
     <Text fw={700} fz="lg" ff="heading" mt={10}>
       {rank.title}
@@ -403,7 +408,7 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
             </Text>
           )}
         </Title>
-        <Rank score={score} />
+        <Rank score={score} perfect={isPerfect(results)} />
         {community && <Standing community={community} score={score} />}
         {/* Placeholders sized to match what replaces them: one 22px line, then the 77px histogram. */}
         {loading && <Skeleton height={14} width={160} mx="auto" mt={12} mb={4} />}
@@ -439,7 +444,7 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
               className={classes.roundRow}
               data-shown={i === shown || undefined}
               onClick={() => onReview(i)}
-              aria-label={`Review round ${i + 1}: ${r.movement.name}, ${r.artist.name}`}
+              aria-label={`Review round ${i + 1}: ${r.movement.name}${r.artist ? `, ${r.artist.name}` : ''}`}
             >
               <div className={classes.roundGrid}>
                 <div className={classes.roundName}>
@@ -451,13 +456,19 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
                       {r.movement.name}
                     </Text>
                     <Text fz="xs" c="dimmed" lh={1.3}>
-                      {r.artist.name}
+                      {r.artist?.name ?? 'Artist unknown'}
                     </Text>
                   </Box>
                 </div>
                 {/* Community counts stay stored as [artist, movement] per round. */}
                 <Mark correct={!!results[i]?.movementCorrect} share={everyone ? everyone.correct[i * 2 + 1] / everyone.players : undefined} />
-                <Mark bonus correct={!!results[i]?.artistCorrect} share={everyone ? everyone.correct[i * 2] / everyone.players : undefined} />
+                {r.artist ? (
+                  <Mark bonus correct={!!results[i]?.artistCorrect} share={everyone ? everyone.correct[i * 2] / everyone.players : undefined} />
+                ) : (
+                  <div className={classes.markCol} aria-label="No artist to guess">
+                    <IconMinus size={15} color="var(--mantine-color-dimmed)" aria-hidden />
+                  </div>
+                )}
                 <IconChevronRight size={14} className={classes.rowChevron} />
               </div>
             </UnstyledButton>

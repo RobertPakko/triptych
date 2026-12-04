@@ -2,7 +2,7 @@ import { useRef, type MouseEvent, type PointerEvent } from 'react';
 import { ActionIcon, Anchor, CloseButton, Group, Text } from '@mantine/core';
 import { IconZoomIn, IconZoomOut, IconZoomReset } from '@tabler/icons-react';
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
-import { thumb } from '../game/puzzles';
+import { formatYear, thumb } from '../game/puzzles';
 import type { Work } from '../game/types';
 import { morphOrigin } from '../morph';
 import { ArtImage } from './ArtImage';
@@ -52,7 +52,7 @@ export function ArtworkViewer({ work, revealed, onClose, morph = true, low, aspe
             <div className={classes.toolbar}>
               <Text c="gray.3" fz="sm" lineClamp={1} style={{ flex: 1 }}>
                 {work.title}
-                {work.year && `, ${work.year}`}
+                {work.year && `, ${formatYear(work.year)}`}
                 {/* Commons file names often name the artist, so the link waits for the reveal. */}
                 {revealed && (
                   <>

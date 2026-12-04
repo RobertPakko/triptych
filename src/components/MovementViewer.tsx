@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { ActionIcon, Anchor, Button, CloseButton, Text, Title, UnstyledButton } from '@mantine/core';
 import { IconArrowsLeftRight, IconArrowsMaximize, IconChevronLeft, IconChevronRight, IconExternalLink } from '@tabler/icons-react';
 import { type LearnMovement, wikipediaUrl } from '../game/learn';
-import { thumb } from '../game/puzzles';
+import { formatYear, thumb } from '../game/puzzles';
 import type { Work } from '../game/types';
 import { morphOrigin } from '../morph';
 import { ArtImage } from './ArtImage';
@@ -76,7 +76,7 @@ export function MovementViewer({ movement, lead, eyebrow, compare, onCompare, on
             src={thumb(slide.work.image, 1280)}
             low={origin?.src ?? (slide.aspect ? thumb(slide.work.image, WALL_THUMB) : undefined)}
             aspect={aspect}
-            alt={`${slide.work.title} by ${slide.artist}`}
+            alt={slide.artist ? `${slide.work.title} by ${slide.artist}` : slide.work.title}
             morph
             className={classes.painting}
             onClick={openFull}
@@ -102,8 +102,7 @@ export function MovementViewer({ movement, lead, eyebrow, compare, onCompare, on
           </Text>
           <Text component="span" c="gray.5" fz="sm">
             {' '}
-            {slide.artist}
-            {slide.work.year && `, ${slide.work.year}`}
+            {[slide.artist, slide.work.year && formatYear(slide.work.year)].filter(Boolean).join(', ')}
             {' · '}
             <Anchor href={slide.work.source} target="_blank" rel="noreferrer" c="gray.5" fz="sm">
               Commons

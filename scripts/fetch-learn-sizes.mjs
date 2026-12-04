@@ -10,7 +10,7 @@
  */
 import { writeFile, mkdir } from 'node:fs/promises';
 import { imageSize } from 'image-size';
-import { indexCandidates, readJson, resolveWork } from './learn-common.mjs';
+import { indexCandidates, readAnonymous, readJson, resolveWork } from './learn-common.mjs';
 
 const USER_AGENT = 'TriptychBuild/0.1 (daily art game data build; https://www.mediawiki.org/wiki/API:Etiquette)';
 const SIZES = 'data/learn-sizes.json';
@@ -18,7 +18,7 @@ const saveAt = process.argv.includes('--save') ? process.argv[process.argv.index
 
 const [learn, candidates] = await Promise.all([readJson('data/learn.json'), readJson('data/candidates.json')]);
 const sizes = await readJson(SIZES).catch(() => ({}));
-const byId = indexCandidates(candidates);
+const byId = indexCandidates(candidates, await readAnonymous());
 
 const files = new Map();
 for (const m of learn.movements)

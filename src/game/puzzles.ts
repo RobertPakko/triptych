@@ -38,14 +38,19 @@ export function scoreRound(round: Round, artistGuess: string, movementGuess: str
   return {
     artistGuess,
     movementGuess,
-    artistCorrect: artistGuess === round.artist.id,
+    artistCorrect: !!round.artist && artistGuess === round.artist.id,
     movementCorrect: round.accept.includes(movementGuess),
+    ...(!round.artist && { noArtist: true }),
   };
 }
 
 export function totalScore(results: RoundResult[]): number {
   return results.reduce((s, r) => s + Number(r.artistCorrect) + Number(r.movementCorrect), 0);
 }
+
+/** Every movement right, and every artist that was asked for. */
+export const isPerfect = (results: RoundResult[]) =>
+  results.length >= ROUNDS_PER_DAY && results.every((r) => r.movementCorrect && (r.artistCorrect || r.noArtist));
 
 /** Movements right: the headline score, out of ROUNDS_PER_DAY. */
 export const movementScore = (results: RoundResult[]) => results.filter((r) => r.movementCorrect).length;
@@ -61,9 +66,12 @@ export function scoreLabel(results: RoundResult[]): string {
 
 export function shareText(date: string, results: RoundResult[]): string {
   const sq = (ok: boolean) => (ok ? '🟩' : '🟥');
-  const rows = results.map((r) => `${sq(r.movementCorrect)}${r.artistCorrect ? '⭐' : '⬜'}`).join('\n');
+  const rows = results.map((r) => `${sq(r.movementCorrect)}${r.artistCorrect ? '⭐' : r.noArtist ? '➖' : '⬜'}`).join('\n');
   return `Triptych #${puzzleNumber(date)}: ${scoreLabel(results)}\n${rows}\n${location.origin}${location.pathname}`;
 }
+
+/** A work's year for display: negative years are BC. */
+export const formatYear = (year: number) => (year < 0 ? `${-year} BC` : String(year));
 
 /** Commons thumbnail URL at a given width. */
 export const thumb = (image: string, width: number) => `${image}?width=${width}`;

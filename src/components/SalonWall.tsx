@@ -3,7 +3,7 @@ import { ActionIcon } from '@mantine/core';
 import { useElementSize } from '@mantine/hooks';
 import { IconZoomIn, IconZoomOut, IconZoomReset } from '@tabler/icons-react';
 import { type ReactZoomPanPinchRef, TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch';
-import type { LearnMovement } from '../game/learn';
+import type { LearnMovement, Wall } from '../game/learn';
 import { thumb } from '../game/puzzles';
 import { hangSalon } from '../game/salon';
 import { WALL_THUMB } from './MovementViewer';
@@ -11,6 +11,8 @@ import classes from './SalonWall.module.css';
 
 interface Props {
   movements: LearnMovement[];
+  /** The room's wall colour. */
+  wall?: Wall;
   onOpen: (movement: LearnMovement, image: HTMLImageElement | null) => void;
 }
 
@@ -29,31 +31,39 @@ const plaqueSize = (name: string, frameWidth: number) => Math.max(7, Math.min(13
  * Every movement's signature painting, hung frame to frame on a gallery wall the player can
  * drag around and zoom. Each frame carries a brass plaque with the movement's name.
  */
-export function SalonWall({ movements, onOpen }: Props) {
+export function SalonWall({ movements, wall: wallColour = 'crimson', onOpen }: Props) {
   const { ref: viewport, width: viewWidth, height: viewHeight } = useElementSize();
   const api = useRef<ReactZoomPanPinchRef>(null);
   const width = Math.min(2000, Math.max(MIN_WALL, Math.round(viewWidth)));
   const compact = viewWidth < 700;
 
+  // Phones start zoomed in on the wall's top-left corner, so the plaques are readable.
+  const fitScale = viewWidth ? viewWidth / width : 1;
+  const initialScale = compact ? Math.min(1, Math.max(fitScale, viewWidth / 620)) : fitScale;
+
   const wall = useMemo(() => {
-    const covers = movements.map((m) => m.works[0]);
+    const aspects = movements.map((m) => m.works[0].width / m.works[0].height);
     const scale = width / 1400;
-    return hangSalon(
-      covers.map((w) => w.width / w.height),
-      {
+    const hang = (grow: number) =>
+      hangSalon(aspects, {
         width,
         frame: FRAME,
         gapX: 34,
         gapY: 44,
         margin: compact ? 32 : 56,
-        rowHeights: [220, 170, 200, 160, 235, 185].map((h) => Math.round(h * Math.max(0.75, Math.min(1.2, scale)))),
-      },
-    );
-  }, [movements, width, compact]);
-
-  // Phones start zoomed in on the wall's top-left corner, so the plaques are readable.
-  const fitScale = viewWidth ? viewWidth / width : 1;
-  const initialScale = compact ? Math.min(1, Math.max(fitScale, viewWidth / 620)) : fitScale;
+        // Clear of the room's controls in the top-left corner (at the starting zoom).
+        marginTop: Math.round(72 / initialScale),
+        rowHeights: [220, 170, 200, 160, 235, 185].map((h) => Math.round(h * Math.max(0.75, Math.min(1.2, scale)) * grow)),
+      });
+    // A room with only a few paintings hangs them larger, as large as still fits the view, rather
+    // than in one thin row.
+    const room = viewHeight / initialScale;
+    for (const grow of [2, 1.8, 1.6, 1.45, 1.3, 1.15]) {
+      const larger = hang(grow);
+      if (larger.height <= room) return larger;
+    }
+    return hang(1);
+  }, [movements, width, compact, viewHeight, initialScale]);
 
   // Keyboard users tabbing through the frames: bring each one into view.
   const onFocus = (e: FocusEvent<HTMLButtonElement>) => {
@@ -61,15 +71,20 @@ export function SalonWall({ movements, onOpen }: Props) {
     api.current.zoomToElement(e.currentTarget, api.current.state.scale, 300);
   };
 
+  // A wall shorter than the view (at the starting zoom) is stretched to fill it, with the
+  // paintings centred on it.
+  const wallHeight = Math.max(wall.height, viewHeight / initialScale);
+  const offsetY = (wallHeight - wall.height) / 2;
+
   return (
-    <div ref={viewport} className={classes.viewport}>
+    <div ref={viewport} className={classes.viewport} data-wall={wallColour}>
       {viewWidth > 0 && viewHeight > 0 && (
         <TransformWrapper
           // A new layout (after a resize) starts from a fresh view.
           key={`${width}`}
           ref={api}
           initialScale={initialScale}
-          minScale={Math.min(fitScale, viewHeight / wall.height)}
+          minScale={Math.min(fitScale, viewHeight / wallHeight)}
           maxScale={3}
           limitToBounds
           doubleClick={{ disabled: true }}
@@ -81,13 +96,13 @@ export function SalonWall({ movements, onOpen }: Props) {
           {({ zoomIn, zoomOut, resetTransform }) => (
             <>
               <TransformComponent wrapperClass={classes.wrapper}>
-                <div className={classes.wall} style={{ width, height: wall.height }}>
+                <div className={classes.wall} style={{ width, height: wallHeight }}>
                   {movements.map((m, i) => {
                     const box = wall.items[i];
                     const work = m.works[0];
                     const frameStyle = {
                       left: box.x,
-                      top: box.y,
+                      top: box.y + offsetY,
                       width: box.width,
                       height: box.height,
                       '--frame': `${FRAME}px`,
@@ -101,7 +116,7 @@ export function SalonWall({ movements, onOpen }: Props) {
                         style={frameStyle}
                         onClick={(e) => onOpen(m, e.currentTarget.querySelector('img'))}
                         onFocus={onFocus}
-                        aria-label={`${m.name}: ${work.title} by ${work.artist}`}
+                        aria-label={`${m.name}: ${work.title}${work.artist ? ` by ${work.artist}` : ''}`}
                       >
                         <span className={classes.canvas}>
                           <img

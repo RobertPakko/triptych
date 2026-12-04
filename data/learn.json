@@ -1,9 +1,98 @@
 {
-  "$comment": "Hand-written Learn page content, one entry per movement, in rough chronological order (the order of the salon wall). mistakes: the movements it is most often confused with (vs) and how to tell them apart. works: 4-6 iconic examples, the first hangs on the wall. Each is a Wikidata QID from candidates.json, or {file, title, artist, year} for a Commons file outside it; add {id, year} to fix a bad year. Run `npm run data:sizes` after adding works, then `npm run data:build`. Same writing rules as fun facts: no em-dashes or en-dashes.",
+  "$comment": "Hand-written Learn page content, one entry per movement, in rough chronological order (the order of the museum). mistakes: the movements it is most often confused with (vs) and how to tell them apart. room: which room of the museum it hangs in (an id from rooms, which run in date order: hang a movement by when it flourished most). works: 4-6 iconic examples, the first hangs on the wall. Each is a Wikidata QID from candidates.json, or {file, title, artist, year} for a Commons file outside it; add {id, year} to fix a bad year. Run `npm run data:sizes` after adding works, then `npm run data:build`. Same writing rules as fun facts: no em-dashes or en-dashes.",
+  "rooms": [
+    { "id": "before-1400", "label": "Before 1400", "wall": "stone" },
+    { "id": "1400-1600", "label": "1400 to 1600", "wall": "green" },
+    { "id": "1600-1800", "label": "1600 to 1800", "wall": "crimson" },
+    { "id": "1800-1860", "label": "1800 to 1860", "wall": "blue" },
+    { "id": "1860-1900", "label": "1860 to 1900", "wall": "ochre" },
+    { "id": "1900-on", "label": "1900 onwards", "wall": "white" }
+  ],
   "movements": [
+    {
+      "movement": "Q318394",
+      "era": "c. 3100 BC to 30 BC",
+      "room": "before-1400",
+      "summary": "For three thousand years Egyptian painters followed strict rules, filling tombs, temples and funeral papyri with images meant to work forever in the afterlife. Clarity mattered more than how things looked from one viewpoint, so each part of a body or scene is shown from its most recognisable side.",
+      "cues": [
+        "Figures with head and legs in profile but shoulders and eye seen from the front",
+        "Important people drawn bigger than servants, animals or enemies",
+        "Scenes stacked in neat horizontal bands, with hieroglyphs filling the gaps",
+        "Flat ochres, blues and greens on plaster or papyrus, with men painted darker than women"
+      ],
+      "mistakes": [
+        { "vs": "Ancient Roman art", "text": "Roman painters shaded their figures and set them in deep, airy space. Egyptian figures are flat, outlined and twisted to show every part clearly." },
+        { "vs": "Byzantine art", "text": "Both look stiff and formal, but Byzantine saints face you head on against gold. Egyptian figures stand sideways, with hieroglyphs around them." }
+      ],
+      "works": [
+        { "id": "Q15788627", "year": -1390 },
+        { "file": "\"Pond in a Garden\" (fresco from the Tomb of Nebamun).jpg", "title": "Pond in a Garden, from the tomb of Nebamun", "artist": "", "year": -1350 },
+        { "file": "Tomb of Nebamun.jpg", "title": "Nebamun Hunting in the Marshes", "artist": "", "year": -1350 },
+        { "file": "BD Hunefer cropped 1.jpg", "title": "The Weighing of the Heart, from the Book of the Dead of Hunefer", "artist": "", "year": -1275 },
+        "Q27876830"
+      ]
+    },
+    {
+      "movement": "Q1747689",
+      "era": "c. 200 BC to AD 400",
+      "room": "before-1400",
+      "summary": "Wealthy Romans covered their walls with painted gardens, gods and still lifes, and their floors with mosaics of myths, hunts and chariot races. Much of what survives was sealed under ash at Pompeii or laid in the villas of Roman North Africa.",
+      "cues": [
+        "Shading and highlights that give bodies and fruit real roundness",
+        "Deep red, black or blue walls framed by painted columns and fake architecture",
+        "Mosaics of tiny stone cubes showing gods, sea creatures, animals and games",
+        "Greek myths, theatre masks and glass bowls of fruit"
+      ],
+      "mistakes": [
+        { "vs": "Byzantine art", "text": "Byzantine mosaics often have gold backgrounds and solemn, front-facing saints. Roman mosaics are earthier, with myths, hunts and everyday life on pale grounds." },
+        { "vs": "Neoclassicism", "text": "Neoclassical painters copied Roman subjects, but in oil on canvas with smooth, polished finish. Roman originals are on plaster or in stone, often cracked and faded." }
+      ],
+      "works": ["Q12900897", "Q26074384", "Q52532167", "Q12901410", "Q137772993"]
+    },
+    {
+      "movement": "Q211884",
+      "era": "c. 330 to 1453",
+      "room": "before-1400",
+      "summary": "The art of the Eastern Roman Empire, centred on Constantinople, turned images into windows onto heaven. Saints and emperors look out with huge calm eyes from shimmering gold mosaics, icons and illuminated books.",
+      "cues": [
+        "Gold backgrounds that stand for heavenly light rather than a real place",
+        "Tall, flat figures facing straight out, with large eyes and solemn expressions",
+        "Greek inscriptions and halos, often with Christ, the Virgin or saints",
+        "Mosaic, icon panels painted in egg tempera, and richly decorated manuscripts"
+      ],
+      "mistakes": [
+        { "vs": "Cretan school", "text": "Cretan icons continue Byzantine style after 1453, often with Italian depth and crowds. Older Byzantine work is flatter and more solemn." },
+        { "vs": "Proto-Renaissance", "text": "Giotto's figures have weight and show emotion. Byzantine figures float, calm and weightless, on gold." }
+      ],
+      "works": ["Q4501499", { "id": "Q110561954", "title": "Pope John VII Presenting His Church" }, { "id": "Q110491618", "title": "Annunciation to Anne" }, "Q1810000", { "id": "Q60745622", "title": "Icon of the Virgin and Child (tapestry)" }]
+    },
+    {
+      "movement": "Q1091532",
+      "era": "c. 900 BC to AD 1530",
+      "room": "before-1400",
+      "summary": "The art of the Americas before European conquest. In the Andes the most prized art was cloth: Paracas, Wari, Chimú and Inka weavers made tapestries finer than any in Europe. In Mexico and Central America, painters filled folding books with gods and calendars.",
+      "cues": [
+        "Woven textiles in red, gold and brown, with stepped, geometric patterns",
+        "Birds, cats, fish and figures turned into angular, repeating shapes",
+        "Bold, flat colour with no shading or perspective",
+        "Folding bark-paper codices with strongly outlined figures and glyphs"
+      ],
+      "mistakes": [
+        { "vs": "Ancient Egyptian art", "text": "Both use flat profile figures and written signs, but Egyptian figures are naturally proportioned. Maya and Aztec figures are compact and crowded with ornament, and Andean ones dissolve into geometry." },
+        { "vs": "Abstract art", "text": "A grid of stepped colour can look modern, but Andean tapestries are woven wool and cotton, often with tiny birds or faces hidden in the pattern." }
+      ],
+      "works": [
+        { "id": "Q60753301", "title": "Tapestry Square Panel (Wari)" },
+        { "id": "Q60758878", "title": "Two Tapestry-Woven Panel Fragments (Chimú)" },
+        { "id": "Q60778475", "title": "Tunic (Paracas)" },
+        { "id": "Q140161942", "title": "Inka Poncho", "year": 1500 },
+        "Q200944"
+      ]
+    },
     {
       "movement": "Q979160",
       "era": "c. 1280 to 1400",
+      "room": "before-1400",
       "summary": "Italian painters began to break away from flat, gold-ground Byzantine icons, giving figures weight, emotion and a believable space to stand in. Giotto is its towering name.",
       "cues": [
         "Gold-leaf backgrounds and halos, but figures that look solid and heavy",
@@ -13,13 +102,14 @@
       ],
       "mistakes": [
         { "vs": "Early Renaissance", "text": "Space here is still shallow and perspective is guessed rather than measured, often with gold backgrounds." },
-        { "vs": "Byzantine icons", "text": "Proto-Renaissance bodies have real weight and volume under their robes, and faces show emotion." }
+        { "vs": "Byzantine art", "text": "Proto-Renaissance bodies have real weight and volume under their robes, and faces show emotion." }
       ],
       "works": ["Q2016193", "Q23904", "Q3907498", "Q3276171", { "id": "Q3044873", "title": "Lamentation (The Mourning of Christ)", "year": 1305 }]
     },
     {
       "movement": "Q443153",
       "era": "c. 1420 to 1520",
+      "room": "1400-1600",
       "summary": "Painters in Bruges, Ghent and Brussels perfected oil paint, building up thin glazes to capture every reflection, fabric and hair. Religious scenes are set in contemporary Flemish rooms and towns.",
       "cues": [
         "Microscopic detail: jewels, fur, brocade and reflections in metal or mirrors",
@@ -36,6 +126,7 @@
     {
       "movement": "Q1472236",
       "era": "c. 1400 to 1490",
+      "room": "1400-1600",
       "summary": "Florentine artists rediscovered classical antiquity and worked out linear perspective, so a painting became a window onto measured, orderly space.",
       "cues": [
         "Floor tiles and buildings that recede to a single vanishing point",
@@ -50,8 +141,60 @@
       "works": ["Q151047", "Q549847", "Q546297", "Q1212920", "Q2632688", "Q2376881"]
     },
     {
+      "movement": "Q1378978",
+      "era": "c. 1450 to 1700",
+      "room": "1400-1600",
+      "summary": "After Constantinople fell in 1453, Venetian-ruled Crete became the centre of Greek icon painting. Its painters could work in strict Byzantine style or mix in Italian ideas, sometimes in the same workshop. El Greco trained here before leaving for Venice and Spain.",
+      "cues": [
+        "Gold backgrounds and the long, narrow faces of Byzantine icons",
+        "Greek inscriptions naming the saints and scenes",
+        "Highlights drawn as crisp white lines on robes and faces",
+        "Italian touches: deeper space, buildings and busy crowds"
+      ],
+      "mistakes": [
+        { "vs": "Proto-Renaissance", "text": "Giotto's generation also used gold grounds, but with Latin inscriptions and heavier, rounder figures. Cretan icons are later and keep sharp Byzantine faces and Greek lettering." },
+        { "vs": "Mannerism", "text": "El Greco's later Spanish paintings stretch their figures like Mannerism, but his Cretan works still look like icons, with gold, flat space and Greek letters." }
+      ],
+      "works": ["Q109720164", "Q3078569", "Q109287241", "Q109311797", { "id": "Q109818403", "title": "Virgin of the Burning Bush" }]
+    },
+    {
+      "movement": "Q558875",
+      "era": "c. 1460 to 1560",
+      "room": "1400-1600",
+      "summary": "Scholar-painters in the wealthy city of Suzhou, led by Shen Zhou and his pupil Wen Zhengming, painted for themselves and their friends rather than for the imperial court. Their quiet landscapes join painting, poetry and calligraphy on one sheet.",
+      "cues": [
+        "Ink and pale colour on paper or silk, as hanging scrolls, handscrolls and album leaves",
+        "Gentle, rounded mountains, gnarled old trees and scholars in simple huts",
+        "Poems written on the picture itself, stamped with red seals",
+        "Dry, deliberate brushwork that shows the painter's hand"
+      ],
+      "mistakes": [
+        { "vs": "Kanō school", "text": "Kanō painters learned from Chinese ink painting too, but worked on a grand scale for Japanese warlords, often on gold. Wu painting is small and private, made for fellow scholars." },
+        { "vs": "Shanghai School", "text": "Shanghai painters of the late 1800s use the same scroll formats, but with bold, wet strokes and bright colour, usually flowers rather than landscapes." }
+      ],
+      "works": ["Q20268227", "Q20881262", "Q85393416", "Q49354955"]
+    },
+    {
+      "movement": "Q252801",
+      "era": "c. 1480 to 1870",
+      "room": "1400-1600",
+      "summary": "For four centuries one family workshop painted for Japan's shoguns and warlords, filling castle halls with huge gold-leaf screens. Bold brushwork borrowed from Chinese ink painting meets Japanese colour and scale. It flourished most around 1600.",
+      "cues": [
+        "Folding screens and sliding doors, often covered in gold leaf",
+        "Powerful, thick brush outlines on trees, rocks and animals",
+        "Chinese subjects: lions, tigers, sages and misty mountains",
+        "Bands of gold cloud that hide and divide parts of the scene"
+      ],
+      "mistakes": [
+        { "vs": "Rinpa", "text": "Rinpa uses gold too, but flattens nature into decorative pattern in soft colour with few outlines. Kanō keeps strong, calligraphic brush lines and solid forms." },
+        { "vs": "Wu School", "text": "Wu painters worked in ink on small scrolls for private enjoyment. Kanō screens are big, public and often blaze with colour and gold." }
+      ],
+      "works": ["Q81818937", "Q20982926", "Q44461289", "Q20880892"]
+    },
+    {
       "movement": "Q1404472",
       "era": "c. 1400 to 1600",
+      "room": "1400-1600",
       "summary": "The broad umbrella for Italian painting from Masaccio to Titian: a revival of classical ideals, convincing space and the dignified human figure.",
       "cues": [
         "Balanced, often triangular compositions",
@@ -68,6 +211,7 @@
     {
       "movement": "Q1474884",
       "era": "c. 1490 to 1527",
+      "room": "1400-1600",
       "summary": "The brief peak of Leonardo, Raphael and Michelangelo in Florence and Rome, when harmony, balance and idealised beauty were pushed as far as they would go.",
       "cues": [
         "Stable, pyramid-shaped groups of figures",
@@ -84,6 +228,7 @@
     {
       "movement": "Q2455000",
       "era": "c. 1490 to 1550",
+      "room": "1400-1600",
       "summary": "Dürer, Cranach and their circle fused Italian ideas about proportion with the Northern love of sharp detail, often for Protestant patrons.",
       "cues": [
         "Precise, wiry line, as if drawn by an engraver",
@@ -100,6 +245,7 @@
     {
       "movement": "Q610687",
       "era": "c. 1470 to 1600",
+      "room": "1400-1600",
       "summary": "Venice built its art on colour and light rather than drawing: Bellini, Giorgione, Titian, Tintoretto and Veronese painted in rich oils on canvas.",
       "cues": [
         "Warm, glowing colour: deep reds, golds and luminous skin",
@@ -116,6 +262,7 @@
     {
       "movement": "Q131808",
       "era": "c. 1520 to 1600",
+      "room": "1400-1600",
       "summary": "After the High Renaissance, painters exaggerated its ideals on purpose: elongated bodies, strained poses, odd spaces and acid colours.",
       "cues": [
         "Long necks, small heads and stretched limbs",
@@ -132,6 +279,7 @@
     {
       "movement": "Q610877",
       "era": "c. 1500 to 1600",
+      "room": "1400-1600",
       "summary": "Renaissance ideas reached the Low Countries, Germany and England, where painters paired them with sharp observation of everyday life, landscape and moral satire.",
       "cues": [
         "Panoramic landscapes seen from above, full of small figures",
@@ -148,6 +296,7 @@
     {
       "movement": "Q37853",
       "era": "c. 1600 to 1730",
+      "room": "1600-1800",
       "summary": "Counter-Reformation Rome and the royal courts of Europe wanted art that overwhelmed the senses: theatrical light, motion and emotion.",
       "cues": [
         "Strong contrast of light and dark, often a spotlight from one side",
@@ -164,6 +313,7 @@
     {
       "movement": "Q2352880",
       "era": "c. 1600 to 1700",
+      "room": "1600-1800",
       "summary": "In the newly independent, Protestant Dutch Republic, merchants rather than churches bought art, so painters specialised in portraits, interiors, landscapes and still lifes.",
       "cues": [
         "Quiet domestic interiors lit by a window, usually on the left",
@@ -178,8 +328,49 @@
       "works": ["Q185372", "Q219831", "Q167605", "Q523974", "Q764831", "Q17319913"]
     },
     {
+      "movement": "Q3179819",
+      "era": "c. 1600 to 1850",
+      "room": "1600-1800",
+      "summary": "Rinpa turned nature into bold, flat design: irises, waves and plum branches set against shining gold. It was never a workshop, but a style revived by admirers a century apart, from Sōtatsu and Kōrin to Hōitsu and Kiitsu.",
+      "cues": [
+        "Flowers, waves and grasses simplified into rhythmic, repeating shapes",
+        "Large areas of flat gold or silver leaf",
+        "Colour pooled and blended while wet, with few outlines",
+        "Bold asymmetry, with empty space as part of the design"
+      ],
+      "mistakes": [
+        { "vs": "Kanō school", "text": "Kanō painting is built on firm ink outlines and Chinese themes. Rinpa drops the outlines and turns Japanese seasonal flowers into pattern." },
+        { "vs": "Art Nouveau", "text": "Art Nouveau borrowed Rinpa's flat, flowing plants, but uses curling whiplash lines and is usually a poster, print or decorative object from around 1900." }
+      ],
+      "works": ["Q105086910", "Q28154824", "Q31892412", "Q43603464", "Q48389039"]
+    },
+    {
+      "movement": "Q1049336",
+      "era": "c. 1560 to 1720",
+      "room": "1600-1800",
+      "summary": "In the workshops of Akbar, Jahangir and Shah Jahan, Persian and Indian painters (and a few European prints) came together. They painted crowded histories, glowing royal portraits and studies of animals so exact that they still serve naturalists.",
+      "cues": [
+        "Small, jewel-bright pages with wide decorated borders",
+        "Emperors in profile, often with a golden halo",
+        "Fine detail on fabric, flowers and feathers, painted with a single-hair brush",
+        "Crowded court and battle scenes seen slightly from above"
+      ],
+      "mistakes": [
+        { "vs": "Orientalism", "text": "Orientalist painters were Europeans picturing the East in oil on canvas. Mughal painting is by Indian court artists, in watercolour and gold on paper." },
+        { "vs": "Early Netherlandish painting", "text": "Both love tiny detail, but Mughal pages are flat watercolour with patterned borders, not oil panels with deep shadows." }
+      ],
+      "works": [
+        { "file": "Bichitr - Jahangir Preferring a Sufi Shaikh to Kings, from the St. Petersburg album - Google Art Project.jpg", "title": "Jahangir Preferring a Sufi Shaikh to Kings", "artist": "Bichitr", "year": 1615 },
+        "Q114962840",
+        { "file": "Abu'l - The St. Petersburg Album- Allegorical representation of Emperor Jahangir and Shah - Google Art Project.jpg", "title": "Emperor Jahangir Embraces Shah Abbas", "artist": "Abu al-Hasan", "year": 1618 },
+        { "file": "Basawan - The Young Emperor Akbar Arrests the Insolent Shah Abu’l-Maali, page from a manuscript of the Akbarnama - 1919.898 - Art Institute of Chicago.jpg", "title": "The Young Akbar Arrests Shah Abu'l-Maali, from the Akbarnama", "artist": "Basawan", "year": 1590 },
+        { "file": "Govardhan - A Courtier, Possibly Khan Alam, Holding a Spinel and a Deccan Sword - 2013.323 - Cleveland Museum of Art.tif", "title": "A Courtier, Possibly Khan Alam", "artist": "Govardhan", "year": 1607 }
+      ]
+    },
+    {
       "movement": "Q122960",
       "era": "c. 1720 to 1780",
+      "room": "1600-1800",
       "summary": "French aristocrats traded Baroque grandeur for intimacy and pleasure: flirtation, parties in parks and pastel-coloured mythology.",
       "cues": [
         "Pastel palette of powder blue, pink, pistachio and cream",
@@ -196,6 +387,7 @@
     {
       "movement": "Q14378",
       "era": "c. 1760 to 1830",
+      "room": "1600-1800",
       "summary": "Inspired by the excavations at Pompeii and by Enlightenment ideals, painters returned to the clarity and virtue of ancient Greece and Rome.",
       "cues": [
         "Smooth, invisible brushwork with a polished finish",
@@ -211,8 +403,26 @@
       "works": ["Q476458", "Q1752990", "Q636537", "Q2619037", "Q1282840", "Q5818528"]
     },
     {
+      "movement": "Q185905",
+      "era": "c. 1670 to 1900",
+      "room": "1800-1860",
+      "summary": "\"Pictures of the floating world\": cheap, colourful woodblock prints of actors, courtesans, legends and famous views, sold by the thousand in Edo (now Tokyo). The landscapes of Hokusai and Hiroshige later took Europe by storm.",
+      "cues": [
+        "Crisp black outlines around flat, unshaded areas of colour",
+        "Bold cropping: things cut off by the edge or looming in the foreground",
+        "Kabuki actors, elegant women, ghosts and warriors, or views of Mount Fuji and the Tōkaidō road",
+        "A small paper sheet with printed titles, seals and signatures in a box"
+      ],
+      "mistakes": [
+        { "vs": "Post-Impressionism", "text": "Van Gogh and his friends copied ukiyo-e's flat colour and bold cropping, but in oil paint with visible brushstrokes. A real print has perfectly even colour and Japanese inscriptions." },
+        { "vs": "Nihonga", "text": "Nihonga is painted by hand in soft mineral colours, often with blurred edges and no outlines. Ukiyo-e prints are hard-edged." }
+      ],
+      "works": ["Q252485", "Q5826309", "Q18210019", "Q59915220", "Q7678417"]
+    },
+    {
       "movement": "Q37068",
       "era": "c. 1790 to 1850",
+      "room": "1800-1860",
       "summary": "A reaction against Enlightenment reason, Romanticism celebrated emotion, the individual and the overwhelming power of nature.",
       "cues": [
         "Turbulent skies, storms, shipwrecks and vast landscapes",
@@ -229,6 +439,7 @@
     {
       "movement": "Q943853",
       "era": "c. 1825 to 1875",
+      "room": "1800-1860",
       "summary": "America's first homegrown landscape movement painted the Catskills, the Rockies and beyond as a sublime, God-given wilderness.",
       "cues": [
         "Huge panoramas of mountains, waterfalls and lakes",
@@ -245,6 +456,7 @@
     {
       "movement": "Q42865",
       "era": "c. 1800 to 1900",
+      "room": "1800-1860",
       "summary": "European painters depicted North Africa and the Middle East as exotic and sensual, often from imagination or brief travels.",
       "cues": [
         "Harems, baths, bazaars and snake charmers",
@@ -261,6 +473,7 @@
     {
       "movement": "Q10857409",
       "era": "c. 1840 to 1880",
+      "room": "1800-1860",
       "summary": "Led by Courbet, the Realists painted ordinary people and everyday life truthfully, rejecting idealised history and Romantic drama.",
       "cues": [
         "Workers, peasants and provincial townsfolk, sometimes at life size",
@@ -277,6 +490,7 @@
     {
       "movement": "Q184814",
       "era": "c. 1848 to 1900",
+      "room": "1800-1860",
       "summary": "Young British artists rejected the Royal Academy's taste and looked back to art before Raphael: sharp detail, bright colour and moral or literary themes.",
       "cues": [
         "Jewel-bright colour, often painted over a wet white ground",
@@ -293,6 +507,7 @@
     {
       "movement": "Q189458",
       "era": "c. 1830 to 1900",
+      "room": "1800-1860",
       "summary": "The official art of the European academies and the Paris Salon: technically flawless paintings of mythology, history and idealised nudes.",
       "cues": [
         "Glassy, invisible brushwork and porcelain-smooth skin",
@@ -308,8 +523,32 @@
       "works": ["Q1283024", "Q1212861", "Q1237863", "Q2665048", "Q6543739", "Q732011"]
     },
     {
+      "movement": "Q3376676",
+      "era": "c. 1850 to 1930",
+      "room": "1860-1900",
+      "summary": "As Shanghai boomed into a treaty port, its painters sold to merchants rather than scholars. They brightened traditional ink painting with strong colour and lively, popular subjects: birds, flowers, folk heroes and gods.",
+      "cues": [
+        "Hanging scrolls and fans with bold, wet brushstrokes",
+        "Bright reds, pinks and greens alongside black ink",
+        "Flowers, birds and plants, or characters from folk tales",
+        "Inscriptions and red seals, sometimes written in archaic seal script"
+      ],
+      "mistakes": [
+        { "vs": "Wu School", "text": "Wu School landscapes are quiet, dry and mostly ink, made for fellow scholars. Shanghai painting is louder, wetter and more colourful, made to sell." },
+        { "vs": "Nihonga", "text": "Nihonga is Japanese, with soft mineral colour and misty edges. Shanghai painters keep crisp calligraphic strokes and Chinese inscriptions." }
+      ],
+      "works": [
+        { "file": "清 任頤 冊頁-Two Birds Perched on a Flowering Rose Bush MET DP161154.jpg", "title": "Two Birds Perched on a Flowering Rose Bush", "artist": "Ren Bonian", "year": 1870 },
+        "Q106769541",
+        { "file": "清 任頤 鍾馗 軸-Zhong Kui MET 2002 208 2 O.jpg", "title": "Zhong Kui", "artist": "Ren Bonian", "year": 1883 },
+        "Q49359092",
+        { "file": "Ren Yi - Birds on Red Plum - 1943.148 - Art Institute of Chicago.jpg", "title": "Birds on Red Plum", "artist": "Ren Bonian", "year": 1892 }
+      ]
+    },
+    {
       "movement": "Q40415",
       "era": "c. 1867 to 1886",
+      "room": "1860-1900",
       "summary": "Parisian painters shut out of the official Salon set out to capture fleeting effects of light and modern life, often painting outdoors.",
       "cues": [
         "Short, visible, broken brushstrokes",
@@ -326,6 +565,7 @@
     {
       "movement": "Q1786363",
       "era": "c. 1870 to 1915",
+      "room": "1860-1900",
       "summary": "A mostly American approach to landscape and portraiture built on mood: soft harmonies of one dominant colour, seen through mist or twilight.",
       "cues": [
         "A narrow range of muted tones: greys, blues, greens or browns",
@@ -348,6 +588,7 @@
     {
       "movement": "Q200034",
       "era": "c. 1884 to 1905",
+      "room": "1860-1900",
       "summary": "Seurat and Signac applied colour theory scientifically, placing small dots of pure colour side by side so they blend in the viewer's eye.",
       "cues": [
         "A surface made of even dots or small dabs",
@@ -364,6 +605,7 @@
     {
       "movement": "Q382056",
       "era": "c. 1886 to 1896",
+      "room": "1860-1900",
       "summary": "Gauguin and his circle in Brittany abandoned Impressionist naturalism for flat areas of bold colour outlined in dark lines, inspired by stained glass and folk art.",
       "cues": [
         "Flat fields of unshaded colour with dark outlines",
@@ -380,6 +622,7 @@
     {
       "movement": "Q166713",
       "era": "c. 1886 to 1905",
+      "room": "1860-1900",
       "summary": "A loose label for painters who kept Impressionism's bright colour but pushed beyond capturing light: towards structure (Cézanne), emotion (Van Gogh) or symbol (Gauguin).",
       "cues": [
         "Thick, directional brushstrokes or blocks of colour",
@@ -396,6 +639,7 @@
     {
       "movement": "Q164800",
       "era": "c. 1880 to 1910",
+      "room": "1860-1900",
       "summary": "Symbolists turned away from realism to paint dreams, myths and states of the soul, steeped in mystery.",
       "cues": [
         "Mythological and biblical subjects charged with mystery",
@@ -412,6 +656,7 @@
     {
       "movement": "Q34636",
       "era": "c. 1890 to 1910",
+      "room": "1860-1900",
       "summary": "An international decorative style based on the flowing lines of plants, flowers and hair, used in posters, buildings and paintings alike.",
       "cues": [
         "Long, sinuous whiplash curves",
@@ -434,6 +679,7 @@
     {
       "movement": "Q208208",
       "era": "c. 1897 to 1910",
+      "room": "1860-1900",
       "summary": "In 1897 Klimt and other Viennese artists broke from the conservative academy to found an exhibition society devoted to modern art and design.",
       "cues": [
         "Gold and silver leaf combined with oil paint",
@@ -456,6 +702,7 @@
     {
       "movement": "Q281108",
       "era": "c. 1885 onwards",
+      "room": "1860-1900",
       "summary": "Art by self-taught painters without academic training, admired by the avant-garde for its directness and invention.",
       "cues": [
         "Flat perspective, with figures that do not quite sit in their space",
@@ -470,8 +717,27 @@
       "works": ["Q1219263", "Q960447", "Q548141", "Q3207251", "Q3319184"]
     },
     {
+      "movement": "Q1989975",
+      "era": "c. 1880 to 1950",
+      "room": "1900-on",
+      "summary": "\"Japanese-style painting\": a movement to keep traditional materials alive as Japan modernised, using mineral pigments, ink and glue on silk or paper. Painters such as Hishida Shunsō and Takeuchi Seihō blended them with Western light and atmosphere.",
+      "cues": [
+        "Soft, misty colour that melts into the silk or paper, often without outlines",
+        "Animals, flowers and quiet landscapes with plenty of empty space",
+        "Matte, chalky mineral colours, sometimes with gold",
+        "Hanging scrolls and screens rather than oil on canvas"
+      ],
+      "mistakes": [
+        { "vs": "Ukiyo-e", "text": "Ukiyo-e prints have crisp black outlines and flat colour. Nihonga is painted by hand, with soft edges and subtle shading." },
+        { "vs": "Yōga", "text": "Yōga was its rival: Japanese artists painting in Western oils. If it's oil on canvas, it isn't Nihonga." },
+        { "vs": "Rinpa", "text": "Nihonga painters admired Rinpa, but their colour is softer and more atmospheric, with Western-style light and shadow." }
+      ],
+      "works": ["Q109365291", "Q110263240", "Q112062935", "Q106864406", "Q49274295"]
+    },
+    {
       "movement": "Q166593",
       "era": "c. 1905 to 1910",
+      "room": "1900-on",
       "summary": "Matisse, Derain and friends shocked the 1905 Salon d'Automne with colour so wild that a critic called them les fauves, the wild beasts.",
       "cues": [
         "Pure, unmixed colour straight from the tube",
@@ -483,11 +749,12 @@
         { "vs": "Post-Impressionism", "text": "Uses expressive colour but keeps some naturalism; the Fauves abandon it with joy." },
         { "vs": "Expressionism", "text": "Uses similar colour for harsh, anxious effects rather than delight." }
       ],
-      "works": ["Q1437492", "Q921429", "Q2902188", "Q3745698", "Q16937070"]
+      "works": ["Q1437492", "Q921429", { "id": "Q2902188", "file": "La Raie verte, par Henri Matisse.jpg", "title": "The Green Stripe", "artist": "Henri Matisse", "year": 1905 }, "Q3745698", "Q16937070"]
     },
     {
       "movement": "Q80113",
       "era": "c. 1905 to 1925",
+      "room": "1900-on",
       "summary": "Mainly in Germany and Austria, Expressionists distorted form and colour to express inner feeling, often anxiety, rather than outward appearance.",
       "cues": [
         "Harsh, clashing colours and jagged lines",
@@ -504,6 +771,7 @@
     {
       "movement": "Q42934",
       "era": "c. 1907 to 1920",
+      "room": "1900-on",
       "summary": "Picasso and Braque broke objects into geometric facets seen from several viewpoints at once, overturning five centuries of perspective.",
       "cues": [
         "Objects fractured into flat planes and angular facets",
@@ -520,6 +788,7 @@
     {
       "movement": "Q131221",
       "era": "c. 1909 to 1918",
+      "room": "1900-on",
       "summary": "Italian artists who worshipped speed, machines and the modern city, and tried to paint movement itself.",
       "cues": [
         "Repeated, blurred forms that show motion over time",
@@ -536,6 +805,7 @@
     {
       "movement": "Q191970",
       "era": "c. 1915 to 1925",
+      "room": "1900-on",
       "summary": "Kazimir Malevich's radical abstraction: simple geometric shapes floating on white, in search of what he called the supremacy of pure feeling.",
       "cues": [
         "Squares, rectangles, circles and crosses",
@@ -552,6 +822,7 @@
     {
       "movement": "Q207445",
       "era": "c. 1917 to 1931",
+      "room": "1900-on",
       "summary": "A Dutch movement led by Piet Mondrian and Theo van Doesburg that sought universal harmony through pure abstraction.",
       "cues": [
         "Only horizontal and vertical lines",
@@ -568,6 +839,7 @@
     {
       "movement": "Q128115",
       "era": "c. 1910 onwards",
+      "room": "1900-on",
       "summary": "Art that does not depict recognisable things and relies on colour, line and shape alone. Kandinsky is often called its pioneer.",
       "cues": [
         "No recognisable subject, or only faint traces of one",
@@ -584,6 +856,7 @@
     {
       "movement": "Q15838173",
       "era": "c. 1928 to 1945",
+      "room": "1900-on",
       "summary": "Midwestern American painters rejected European modernism to celebrate rural and small-town America.",
       "cues": [
         "Farmers, farmhouses and rolling cultivated hills",
@@ -600,6 +873,7 @@
     {
       "movement": "Q4745527",
       "era": "c. 1900 to 1950",
+      "room": "1900-on",
       "summary": "American painters depicted contemporary life as they found it: cities, diners, gas stations and empty streets.",
       "cues": [
         "Ordinary urban or roadside settings",

@@ -3,13 +3,13 @@ import { Anchor, Button, Center, Group, Stack, Text, Title } from '@mantine/core
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { ArtworkViewer } from '../components/ArtworkViewer';
 import { MovementViewer } from '../components/MovementViewer';
-import { SalonOverlay } from '../components/SalonOverlay';
+import { MuseumOverlay } from '../components/MuseumOverlay';
 import { WorkGallery } from '../components/WorkGallery';
 import { GuessForm, RoundDots, RoundReveal, Summary } from '../components/GamePanel';
 import { getDay, puzzleNumber, scoreRound, thumb, todayKey } from '../game/puzzles';
 import { loadProgress, saveProgress } from '../game/storage';
 import { communityEnabled, loadCommunity } from '../game/community';
-import { learnById, withoutUnplayed } from '../game/learn';
+import { learnById, roomById, withoutUnplayed } from '../game/learn';
 import type { GameProgress, Work } from '../game/types';
 import { morphClose, morphOpen, morphOrigin } from '../morph';
 import { usePageTitle } from '../usePageTitle';
@@ -26,10 +26,12 @@ interface NavState {
   view?: string;
   /** Id of the movement open in the "How can you tell?" explainer. */
   learn?: string;
-  /** The salon wall is open over the game. */
-  salon?: boolean;
-  /** Id of the movement opened from the salon wall. */
-  salonMovement?: string;
+  /** The museum is open over the game. */
+  museum?: boolean;
+  /** Id of the museum room the player is in; the map when unset. */
+  museumRoom?: string;
+  /** Id of the movement opened from a museum wall. */
+  museumMovement?: string;
 }
 
 /** The tile showing a work, preferring one the player can see (phones show one at a time). */
@@ -138,10 +140,12 @@ export function GamePage() {
   };
   const explainProps = answerLearn ? { onExplain: explain } : {};
 
-  // The salon opens over the game, so the guess in progress is still there when it closes.
-  const openSalon = () => navigate(location.pathname, { state: { salon: true } satisfies NavState });
-  const salonMovement = nav.salon && nav.salonMovement ? learnById(nav.salonMovement) : undefined;
-  const salonLearning = salonMovement && withoutUnplayed(salonMovement);
+  // The museum opens over the game, so the guess in progress is still there when it closes. Each
+  // step in (map, room, movement) pushes an entry, so Back walks back out the way the player came.
+  const openMuseum = () => navigate(location.pathname, { state: { museum: true } satisfies NavState });
+  const museumRoom = nav.museum ? roomById(nav.museumRoom) : undefined;
+  const museumMovement = nav.museum && nav.museumMovement ? learnById(nav.museumMovement) : undefined;
+  const museumLearning = museumMovement && withoutUnplayed(museumMovement);
 
   const review = (i: number) => {
     // From the score screen this pushes an entry, so Back returns to the scores. Hopping between
@@ -200,7 +204,7 @@ export function GamePage() {
                     {...explainProps}
                   />
                 ) : (
-                  <GuessForm key={index} onSubmit={submit} onSalon={openSalon} />
+                  <GuessForm key={index} onSubmit={submit} onMuseum={openMuseum} hasArtist={!!round.artist} />
                 )}
               </Stack>
             </div>
@@ -216,17 +220,24 @@ export function GamePage() {
         </main>
       )}
 
-      {nav.salon && (
-        <SalonOverlay
-          onOpen={(m, img) => morphOpen(img, m.works[0].id, () => navigate(location.pathname, { state: { ...nav, salonMovement: m.id } satisfies NavState }))}
-          onClose={() => navigate(-1)}
+      {nav.museum && (
+        <MuseumOverlay
+          room={museumRoom}
+          onEnter={(r) => navigate(location.pathname, { state: { museum: true, museumRoom: r.id } satisfies NavState })}
+          // A room is always one step in from the map, so Back is the way out to it.
+          onMap={() => navigate(-1)}
+          // Walking next door replaces the room, so Back still returns to the map.
+          onRoom={(r) => navigate(location.pathname, { state: { museum: true, museumRoom: r.id } satisfies NavState, replace: true })}
+          onOpen={(m, img) => morphOpen(img, m.works[0].id, () => navigate(location.pathname, { state: { ...nav, museumMovement: m.id } satisfies NavState }))}
+          // Out past the map too, straight back to the game.
+          onClose={() => navigate(museumRoom ? -2 : -1)}
         />
       )}
-      {salonLearning && (
+      {museumLearning && (
         <MovementViewer
-          key={salonLearning.id}
-          movement={salonLearning}
-          onClose={() => morphClose(() => navigate(-1), document.querySelector<HTMLImageElement>(`img[data-work="${salonLearning.works[0].id}"]`))}
+          key={museumLearning.id}
+          movement={museumLearning}
+          onClose={() => morphClose(() => navigate(-1), document.querySelector<HTMLImageElement>(`img[data-work="${museumLearning.works[0].id}"]`))}
         />
       )}
       <ArtworkViewer work={viewing} revealed={revealed} onClose={() => morphClose(() => navigate(-1))} />
@@ -235,7 +246,7 @@ export function GamePage() {
           key={learning.id}
           movement={learning}
           eyebrow={learningGuess ? 'Your guess' : 'How can you tell?'}
-          lead={learningGuess ? undefined : { tag: 'This round', artist: round.artist.name, works: leadWork(round.works) }}
+          lead={learningGuess ? undefined : { tag: 'This round', artist: round.artist?.name ?? '', works: leadWork(round.works) }}
           compare={
             learningGuess
               ? answerLearn && { movement: answerLearn, label: `Back to ${answerLearn.name}, the answer` }
