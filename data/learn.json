@@ -21,8 +21,8 @@
         "Flat ochres, blues and greens on plaster or papyrus, with men painted darker than women"
       ],
       "mistakes": [
-        { "vs": "Ancient Roman art", "text": "Roman painters shaded their figures and set them in deep, airy space. Egyptian figures are flat, outlined and twisted to show every part clearly." },
-        { "vs": "Byzantine art", "text": "Both look stiff and formal, but Byzantine saints face you head on against gold. Egyptian figures stand sideways, with hieroglyphs around them." }
+        { "vs": "Ancient Roman", "text": "Roman painters shaded their figures and set them in deep, airy space. Egyptian figures are flat, outlined and twisted to show every part clearly." },
+        { "vs": "Byzantine", "text": "Both look stiff and formal, but Byzantine saints face you head on against gold. Egyptian figures stand sideways, with hieroglyphs around them." }
       ],
       "works": [
         { "id": "Q15788627", "year": -1390 },
@@ -44,10 +44,33 @@
         "Greek myths, theatre masks and glass bowls of fruit"
       ],
       "mistakes": [
-        { "vs": "Byzantine art", "text": "Byzantine mosaics often have gold backgrounds and solemn, front-facing saints. Roman mosaics are earthier, with myths, hunts and everyday life on pale grounds." },
+        { "vs": "Byzantine", "text": "Byzantine mosaics often have gold backgrounds and solemn, front-facing saints. Roman mosaics are earthier, with myths, hunts and everyday life on pale grounds." },
         { "vs": "Neoclassicism", "text": "Neoclassical painters copied Roman subjects, but in oil on canvas with smooth, polished finish. Roman originals are on plaster or in stone, often cracked and faded." }
       ],
       "works": ["Q12900897", "Q26074384", "Q52532167", "Q12901410", "Q137772993"]
+    },
+    {
+      "movement": "Q646420",
+      "era": "c. 30 BC to AD 250",
+      "room": "before-1400",
+      "summary": "In Roman Egypt, families had a portrait of the dead painted on a wooden panel and bound over the face of the mummy. Painted in hot wax or egg tempera, they are among the most lifelike faces to survive from the ancient world.",
+      "cues": [
+        "A single head and shoulders, facing straight out, on a narrow wooden panel",
+        "Huge dark eyes with heavy brows, looking right at you",
+        "Roman hairstyles, jewellery and clothes, with gold leaf on wreaths or necklaces",
+        "Thick, waxy paint with modelled light and shadow on the face"
+      ],
+      "mistakes": [
+        { "vs": "Ancient Egyptian", "text": "Pharaonic tomb paintings show flat figures in profile. Fayum portraits are Roman in style: one face, seen from the front, shaded to look real." },
+        { "vs": "Byzantine", "text": "Early icons grew out of these portraits and share the big eyes, but icons show saints on gold, and the faces become stiffer and more formal." }
+      ],
+      "works": [
+        { "id": "Q20076870", "file": "Mummy Portrait- Woman with Necklace - Google Art Project.jpg", "title": "Woman with a Necklace", "artist": "", "year": 150 },
+        { "id": "Q29385931", "file": "Portrait of the Boy Eutyches MET DT564.jpg", "title": "Portrait of the Boy Eutyches", "artist": "", "year": 125 },
+        { "id": "Q112161472", "file": "Fayum--52.jpg", "title": "Portrait of Two Brothers", "artist": "", "year": 150 },
+        { "id": "Q28801443", "file": "Anonym - Portrait of a Young Lady - Google Art Project.jpg", "title": "Portrait of a Young Woman", "artist": "", "year": 175 },
+        { "id": "Q110663788", "file": "Unknown - Mummy Portrait of a Bearded Man - 74.AP.11.jpg", "title": "Portrait of a Bearded Man", "artist": "" }
+      ]
     },
     {
       "movement": "Q211884",
@@ -67,6 +90,29 @@
       "works": ["Q4501499", { "id": "Q110561954", "title": "Pope John VII Presenting His Church" }, { "id": "Q110491618", "title": "Annunciation to Anne" }, "Q1810000", { "id": "Q60745622", "title": "Icon of the Virgin and Child (tapestry)" }]
     },
     {
+      "movement": "Q1001041",
+      "era": "c. 450 to 1000",
+      "room": "before-1400",
+      "summary": "Along the trade routes of Buddhist Asia, monks and patrons covered the walls of rock-cut caves with paintings. At Ajanta in India, graceful bodhisattvas and princesses crowd the walls; at Dunhuang on China's Silk Road, nearly 500 caves hold paradises, Buddhas and the donors who paid for them.",
+      "cues": [
+        "Painted rock walls, often worn, flaked or darkened with age",
+        "Buddhas and bodhisattvas with halos, jewelled crowns and calm, downcast eyes",
+        "Graceful, swaying bodies with soft shading (Ajanta), or rows of flowing figures (Dunhuang)",
+        "Every inch filled: flying spirits, flowers, palaces and rows of worshippers"
+      ],
+      "mistakes": [
+        { "vs": "Song dynasty painting", "text": "Song painters worked in ink on silk scrolls, mostly landscapes. Cave murals are painted on rock in strong colour, and they are about the Buddha and his heavens." },
+        { "vs": "Byzantine", "text": "Byzantine murals also show holy figures with halos, but in Christian scenes on gold. Cave murals show Buddhas and bodhisattvas with jewellery, bare shoulders and swaying poses." }
+      ],
+      "works": [
+        { "file": "Bodhisattva Padmapani, cave 1, Ajanta, India.jpg", "title": "Bodhisattva Padmapani, Ajanta Cave 1", "artist": "", "year": 475 },
+        { "file": "Mogao Cave 156 battle.jpg", "title": "Procession of General Zhang Yichao, Mogao Cave 156", "artist": "", "year": 865 },
+        { "file": "Ajanta cave 2, girls detail.jpg", "title": "Women Attendants, Ajanta Cave 2 (detail)", "artist": "", "year": 480 },
+        { "file": "Bhaisajyaguru mural from Mogao Cave 322, Dunhuang.jpg", "title": "The Medicine Buddha, Mogao Cave 322", "artist": "", "year": 630 },
+        { "file": "Mural Worshipping Bodhisattva.jpg", "title": "Worshipping Bodhisattvas, Mogao Caves", "artist": "", "year": 540 }
+      ]
+    },
+    {
       "movement": "Q612118",
       "era": "c. 600 to 900",
       "room": "before-1400",
@@ -78,8 +124,8 @@
         "Flat, stylised Evangelists and symbols with staring eyes"
       ],
       "mistakes": [
-        { "vs": "Gothic art", "text": "Gothic manuscripts come centuries later, with graceful figures, gold leaf and little scenes. Insular pages are about pattern, with flat, abstract figures." },
-        { "vs": "Byzantine art", "text": "Byzantine books are full of solemn saints on gold. Insular books are almost abstract, made of knots and spirals in earthy reds, yellows and greens." }
+        { "vs": "Gothic", "text": "Gothic manuscripts come centuries later, with graceful figures, gold leaf and little scenes. Insular pages are about pattern, with flat, abstract figures." },
+        { "vs": "Byzantine", "text": "Byzantine books are full of solemn saints on gold. Insular books are almost abstract, made of knots and spirals in earthy reds, yellows and greens." }
       ],
       "works": [
         { "file": "Book of Kells ChiRho Folio 34R.png", "title": "Chi Rho Page, Book of Kells", "artist": "", "year": 800 },
@@ -147,7 +193,7 @@
         "Designs that stretch, flip or repeat across a strict grid"
       ],
       "mistakes": [
-        { "vs": "Aztec art", "text": "Aztec codices are painted on deerskin or bark paper with outlined gods and day signs. Andean art is mostly woven, and its figures dissolve into pattern." },
+        { "vs": "Aztec", "text": "Aztec codices are painted on deerskin or bark paper with outlined gods and day signs. Andean art is mostly woven, and its figures dissolve into pattern." },
         { "vs": "Abstract art", "text": "A grid of stepped colour can look modern, but Andean tapestries are wool and cotton, often with tiny birds or faces hidden in the pattern." }
       ],
       "works": [
@@ -170,14 +216,37 @@
         "Carved limestone panels, murals and bark-paper books in red, black and Maya blue"
       ],
       "mistakes": [
-        { "vs": "Aztec art", "text": "Aztec figures are flatter and more diagrammatic, with thick outlines, bright flat colour and day signs in little boxes. Maya figures move naturally and come with blocks of rounded glyphs." },
-        { "vs": "Ancient Egyptian art", "text": "Both show rulers in profile with writing around them, but Egyptian figures are slim and spare. Maya figures are heavily ornamented, with huge headdresses and dense, rounded glyphs." }
+        { "vs": "Aztec", "text": "Aztec figures are flatter and more diagrammatic, with thick outlines, bright flat colour and day signs in little boxes. Maya figures move naturally and come with blocks of rounded glyphs." },
+        { "vs": "Ancient Egyptian", "text": "Both show rulers in profile with writing around them, but Egyptian figures are slim and spare. Maya figures are heavily ornamented, with huge headdresses and dense, rounded glyphs." }
       ],
       "works": [
         { "file": "Yaxchilan Lintel 24.jpg", "title": "Lintel 24, Yaxchilán (Lady Xoc's Bloodletting)", "artist": "", "year": 725 },
         { "file": "Bonampak, Temple of the Murals, musicians.jpg", "title": "Musicians, Bonampak Murals", "artist": "", "year": 790 },
         { "file": "Lintel 15, Maya, AD 770 - British Museum.jpg", "title": "Lintel 15, Yaxchilán", "artist": "", "year": 770 },
         { "file": "Dresden Codex p09.jpg", "title": "Page 9, Dresden Codex", "artist": "", "year": 1250 }
+      ]
+    },
+    {
+      "movement": "Q46805",
+      "era": "c. 1000 to 1200",
+      "room": "before-1400",
+      "summary": "The first style to spread across all of Western Europe since Rome. Monks painted churches, altar panels and great Bibles with bold, flat figures outlined in black, and an English workshop embroidered the Norman conquest on a cloth 70 metres long.",
+      "cues": [
+        "Stiff, flat figures with heavy black outlines and staring eyes",
+        "Strong, flat colours: red, ochre, deep blue and green",
+        "Christ in Majesty in an almond-shaped frame, surrounded by apostles or symbols",
+        "Scenes in bands or boxes, with little or no depth"
+      ],
+      "mistakes": [
+        { "vs": "Gothic", "text": "Gothic figures are slender and graceful, with flowing robes and gold. Romanesque figures are blockier and more rigid, in bold flat colour." },
+        { "vs": "Byzantine", "text": "Romanesque painters learned from Byzantium, but their figures are rougher and more expressive, with thick outlines and less gold." }
+      ],
+      "works": [
+        { "file": "Altar frontal from La Seu d'Urgell or of the Apostles - Google Art Project.jpg", "id": "Q3025380", "title": "Altar Frontal of the Apostles, La Seu d'Urgell", "artist": "", "year": 1125 },
+        { "file": "Bayeux Tapestry scene57 Harold death.jpg", "title": "The Death of Harold, Bayeux Tapestry", "artist": "", "year": 1070 },
+        { "file": "Albanipsalter DreiKoenige.jpg", "title": "The Three Magi, St Albans Psalter", "artist": "", "year": 1130 },
+        { "file": "Beatus de Saint-Sever, Vision of the Son of Man. Paris, BNF, Ms. Lat. 8878, fols. 121v-122r.jpg", "title": "Vision of the Son of Man, Saint-Sever Beatus", "artist": "", "year": 1060 },
+        { "file": "God addressing Jeremiah, Winchester Bible, 1160-75 (22797800517).jpg", "title": "God Addressing Jeremiah, Winchester Bible", "artist": "", "year": 1165 }
       ]
     },
     {
@@ -216,7 +285,7 @@
       ],
       "mistakes": [
         { "vs": "Early Renaissance", "text": "Space here is still shallow and perspective is guessed rather than measured, often with gold backgrounds." },
-        { "vs": "Byzantine art", "text": "Proto-Renaissance bodies have real weight and volume under their robes, and faces show emotion." }
+        { "vs": "Byzantine", "text": "Proto-Renaissance bodies have real weight and volume under their robes, and faces show emotion." }
       ],
       "works": ["Q2016193", "Q23904", "Q3907498", "Q3276171", { "id": "Q3044873", "title": "Lamentation (The Mourning of Christ)", "year": 1305 }]
     },
@@ -289,8 +358,8 @@
         "No shading, no horizon: figures float on a white or cream ground"
       ],
       "mistakes": [
-        { "vs": "Maya art", "text": "Maya art is older and more lifelike, with flowing poses and blocks of rounded hieroglyphs. Aztec painting is flatter and more diagrammatic, built from standard signs." },
-        { "vs": "Andean art", "text": "Andean art is mostly woven cloth with geometric repeats. Aztec art is painted, with recognisable gods, people and calendar signs." }
+        { "vs": "Maya", "text": "Maya art is older and more lifelike, with flowing poses and blocks of rounded hieroglyphs. Aztec painting is flatter and more diagrammatic, built from standard signs." },
+        { "vs": "Andean", "text": "Andean art is mostly woven cloth with geometric repeats. Aztec art is painted, with recognisable gods, people and calendar signs." }
       ],
       "works": [
         { "file": "Codex Borbonicus (p. 13).jpg", "title": "Page 13, Codex Borbonicus", "artist": "", "year": 1520 },
@@ -334,7 +403,7 @@
         "Folding wooden diptychs and triptychs, and Gospel pages with Ge'ez script"
       ],
       "mistakes": [
-        { "vs": "Byzantine art", "text": "Both come from Eastern Christianity, but Byzantine icons use gold grounds and modelled faces. Ethiopian figures are flatter, with bold colour and large almond eyes." },
+        { "vs": "Byzantine", "text": "Both come from Eastern Christianity, but Byzantine icons use gold grounds and modelled faces. Ethiopian figures are flatter, with bold colour and large almond eyes." },
         { "vs": "Cretan school", "text": "Cretan icons blend Byzantine gold with Italian depth. Ethiopian icons have no gold, no perspective, and their own Ge'ez inscriptions." }
       ],
       "works": [
@@ -631,7 +700,7 @@
       ],
       "mistakes": [
         { "vs": "Baroque", "text": "European Baroque uses dramatic light and real-looking space. Cusco painters flatten the figures and cover them in gold patterns, more like icons than stage scenes." },
-        { "vs": "Andean art", "text": "Andean textiles are older Indigenous art, geometric and woven. Cusco paintings are oil on canvas with Christian subjects, made after the Spanish conquest." }
+        { "vs": "Andean", "text": "Andean textiles are older Indigenous art, geometric and woven. Cusco paintings are oil on canvas with Christian subjects, made after the Spanish conquest." }
       ],
       "works": [
         { "id": "Q26270176", "file": "Virgin of the Rosary with Saints Dominic and Francis by Francisco Chihuantito Inka.jpg", "title": "The Virgin of the Rosary with Saints Dominic and Francis", "artist": "Francisco Chihuantito", "year": 1690 },
@@ -700,6 +769,52 @@
       "works": ["Q476458", "Q1752990", "Q636537", "Q2619037", "Q1282840", "Q5818528"]
     },
     {
+      "movement": "Q861297",
+      "era": "c. 1770 to 1870",
+      "room": "1800-1860",
+      "summary": "Indian painters trained in Mughal workshops began working for officers of the British East India Company, who wanted records of Indian life, birds, plants and buildings. They kept their fine brushwork but switched to European watercolour, paper and perspective.",
+      "cues": [
+        "Watercolour on European paper, with soft washes and pale backgrounds",
+        "Natural history studies: one bird, animal or plant, precise and life-size",
+        "Tradespeople, servants, festivals and villagers, recorded like a catalogue",
+        "Mughal precision with European shading and perspective"
+      ],
+      "mistakes": [
+        { "vs": "Mughal painting", "text": "Mughal miniatures are small and jewel-like, made for emperors, with gold borders and opaque colour. Company paintings use thinner watercolour and record everyday India for British patrons." },
+        { "vs": "Kalighat painting", "text": "Kalighat painters sold bold, fast pictures of gods to pilgrims. Company painters worked slowly and precisely, documenting what they saw." }
+      ],
+      "works": [
+        { "file": "Green-Winged-Macaw.jpg", "title": "Green-winged Macaw", "artist": "Shaikh Zain al-Din", "year": 1780 },
+        { "file": "Durga Puja, 1809 watercolour painting in Patna Style.jpg", "title": "Durga Puja", "artist": "Sewak Ram", "year": 1809 },
+        { "file": "Painting of villagers at Rania (located in modern-day Haryana), circa 1816. Painted by the company artists Ghulam ‘Ali Khan and others.jpg", "title": "Villagers at Rania", "artist": "Ghulam Ali Khan", "year": 1816 },
+        { "file": "Saras by Sheikh Zainuddin.jpg", "title": "Sarus Crane", "artist": "Shaikh Zain al-Din", "year": 1780 },
+        { "file": "Elephant and driver, probably from the Mughal Emperor's stable with a hunting howdar, including pistol, bows and a rifle.jpg", "title": "Elephant and Driver, Fraser Album", "artist": "", "year": 1815 }
+      ]
+    },
+    {
+      "movement": "Q2864726",
+      "era": "c. 1785 to 1925",
+      "room": "1800-1860",
+      "summary": "The court of Iran's Qajar shahs, above all Fath Ali Shah, wanted big oil paintings that announced royal glory. Painters mixed Persian miniature ideals with European oil technique, filling life-size canvases with jewels, rich fabrics and idealised faces.",
+      "cues": [
+        "Large oil paintings, often tall and narrow to fit wall niches",
+        "Long black beards, wasp waists and huge almond eyes",
+        "Dazzling detail on pearls, jewels, brocade and carpets, but flat bodies",
+        "Dancers, musicians and princes against dark backgrounds or arched windows"
+      ],
+      "mistakes": [
+        { "vs": "Persian miniature", "text": "Persian miniatures are small book paintings with tiny figures in landscapes. Qajar paintings are large oils on canvas with one or two life-size figures." },
+        { "vs": "Orientalism", "text": "Orientalist painters were Europeans imagining the East in realistic oil. Qajar painters were Iranians, and their figures are flatter and more decorative." }
+      ],
+      "works": [
+        { "file": "Portrait of Fath Ali Shah Standing.jpg", "title": "Portrait of Fath Ali Shah Standing", "artist": "Mihr Ali", "year": 1809 },
+        { "file": "Girl with Mirror (Qajar art, Art Museum of Georgia).jpg", "title": "Girl with a Mirror", "artist": "" },
+        { "file": "A court musician playing the kemanche, painting in style of Abul Qasim, Qajar Iran.jpg", "title": "A Court Musician Playing the Kamancheh", "artist": "" },
+        { "id": "Q29643076", "file": "Portrait of Muhammad Shah Qadjar - MV 6700 - v1.JPG", "title": "Portrait of Muhammad Shah Qajar", "artist": "Muhammad Hasan Afshar", "year": 1837 },
+        { "file": "Portrait of a Prince from Iran, oil on canvas, Qajar period, ca. 1840, Doris Duke Foundation for Islamic Art.jpg", "title": "Portrait of a Prince", "artist": "", "year": 1840 }
+      ]
+    },
+    {
       "movement": "Q185905",
       "era": "c. 1670 to 1900",
       "room": "1800-1860",
@@ -728,7 +843,7 @@
         "Large sheets joined from smaller pieces, sometimes with visible seams"
       ],
       "mistakes": [
-        { "vs": "Andean art", "text": "Andean textiles are woven from wool and cotton in bright reds and golds. Tapa is beaten bark, not woven, and coloured in earthy browns and blacks." },
+        { "vs": "Andean", "text": "Andean textiles are woven from wool and cotton in bright reds and golds. Tapa is beaten bark, not woven, and coloured in earthy browns and blacks." },
         { "vs": "Abstract art", "text": "A grid of brown and black can look modern, but tapa is soft cloth with stencilled, slightly irregular patterns made for ceremonies." }
       ],
       "works": [
@@ -771,6 +886,29 @@
         { "vs": "Tonalism", "text": "Replaces the crisp detail with hazy, muted atmosphere." }
       ],
       "works": ["Q3172259", "Q575573", "Q7761325", "Q56879420", "Q19900509"]
+    },
+    {
+      "movement": "Q143357",
+      "era": "c. 1830 to 1870",
+      "room": "1800-1860",
+      "summary": "A group of French painters who left Paris for the village of Barbizon and the Forest of Fontainebleau. They painted ordinary nature as it really was (woods, fields, ponds and cattle), often outdoors, paving the way for Impressionism.",
+      "cues": [
+        "Modest French countryside: forests, meadows, ponds and farm animals",
+        "Dark, earthy browns and greens, often under a big grey or golden sky",
+        "Small figures of peasants or herders, never the main subject",
+        "Loose but careful brushwork, with a calm, quiet mood"
+      ],
+      "mistakes": [
+        { "vs": "Impressionism", "text": "Impressionists painted bright, broken colour and flickering light. Barbizon painters used darker, earthier tones and smoother finishes." },
+        { "vs": "Hudson River School", "text": "Hudson River painters showed vast, dramatic American wilderness. Barbizon painters chose small, intimate corners of the French countryside." }
+      ],
+      "works": [
+        "Q13107489",
+        "Q88588366",
+        "Q21741220",
+        "Q105346954",
+        "Q19911975"
+      ]
     },
     {
       "movement": "Q42865",
@@ -908,6 +1046,29 @@
         { "file": "Ledger Drawing MET page100.jpg", "title": "Ledger Drawing, page 100", "artist": "", "year": 1884 },
         { "file": "Ledger Drawing - Cheyenne warriors fighting Mexican Lancers.jpg", "title": "Cheyenne Warriors Fighting Mexican Lancers", "artist": "Hubble Big Horse", "year": 1903 },
         { "file": "Ledger Drawing MET page110detail2.jpg", "title": "Ledger Drawing, page 110 (detail)", "artist": "", "year": 1884 }
+      ]
+    },
+    {
+      "movement": "Q6981670",
+      "era": "c. 1800 to today",
+      "room": "1860-1900",
+      "summary": "Navajo (Diné) women weave on upright looms, a skill learned from Pueblo neighbours and passed down for centuries. Their blankets were prized trade goods across the West, worn by chiefs of many nations, and later woven as rugs for traders and tourists.",
+      "cues": [
+        "Wool blankets woven in bold horizontal stripes",
+        "Stepped diamonds, zigzags and crosses laid over the stripes",
+        "Deep red, indigo blue, black and natural white",
+        "Wider than long when worn as a chief blanket, with perfectly mirrored patterns"
+      ],
+      "mistakes": [
+        { "vs": "Andean", "text": "Andean textiles are older and often show figures, animals and gods. Navajo weavings are purely geometric: stripes, diamonds and zigzags." },
+        { "vs": "Ledger art", "text": "Plains ledger drawings tell stories with horses and people. Navajo weaving is abstract pattern, in wool rather than on paper." }
+      ],
+      "works": [
+        { "file": "Bayeta Navajo First Phase Chief Blanket ca. - ca. 1840 - private collection.jpg", "title": "First Phase Chief Blanket", "artist": "", "year": 1840 },
+        { "file": "Serape MET DP-17950-001.jpg", "title": "Serape", "artist": "", "year": 1865 },
+        { "file": "Third Phase Navajo Chief Blanket 01.jpg", "title": "Third Phase Chief Blanket", "artist": "" },
+        { "file": "Transitional Navajo Blanket 02.jpg", "title": "Transitional Blanket", "artist": "" },
+        { "file": "Third Phase chief Blanket 03.jpg", "title": "Chief Blanket with Crosses", "artist": "" }
       ]
     },
     {
@@ -1146,6 +1307,29 @@
       ]
     },
     {
+      "movement": "Q1428368",
+      "era": "c. 1700 to today",
+      "room": "1900-on",
+      "summary": "Asante and Ewe weavers in Ghana weave long, narrow strips on a horizontal loom and sew them edge to edge into a large cloth. Each pattern has a name and a meaning, and kente was once reserved for royalty.",
+      "cues": [
+        "Narrow woven strips, about a hand wide, sewn side by side",
+        "Checkerboard blocks where the pattern changes from strip to strip",
+        "Bright yellow, green, red and blue (Asante), or more muted colours and woven figures (Ewe)",
+        "Small zigzags, bars and lozenges woven into each block"
+      ],
+      "mistakes": [
+        { "vs": "Kuba cloth", "text": "Kuba cloth is raffia, embroidered with maze patterns in earth tones. Kente is woven in silk or cotton strips with bright blocks of colour." },
+        { "vs": "Navajo weaving", "text": "Navajo blankets are woven in one piece with stripes and diamonds. Kente is many narrow strips sewn together into a checkerboard." }
+      ],
+      "works": [
+        { "file": "Kente cloth gh.jpg", "title": "Kente Cloth", "artist": "" },
+        { "file": "Kente Cloth MET 1972.56.1 d2.jpg", "title": "Kente Cloth (detail)", "artist": "" },
+        { "file": "Ewe kente stripes, Ghana.jpg", "title": "Ewe Kente", "artist": "" },
+        { "file": "Ewe Kente Pattern.jpg", "title": "Ewe Kente Pattern", "artist": "" },
+        { "file": "Ewe kente 2, Ghana.JPG", "title": "Ewe Kente Cloth", "artist": "" }
+      ]
+    },
+    {
       "movement": "Q166593",
       "era": "c. 1905 to 1910",
       "room": "1900-on",
@@ -1246,6 +1430,29 @@
         { "vs": "Abstract art", "text": "Kandinsky's abstraction is looser, curvier and more musical." }
       ],
       "works": ["Q19609193", "Q15965694", "Q18710661", "Q2915406"]
+    },
+    {
+      "movement": "Q173782",
+      "era": "c. 1910 to 1940",
+      "room": "1900-on",
+      "summary": "The sleek, glamorous style of the Jazz Age, named after a 1925 design fair in Paris. Fashion plates, posters and magazine covers turned everything into elegant pattern: slender figures, bold silhouettes and geometric shapes in crisp, flat colour.",
+      "cues": [
+        "Elongated, stylised figures in fashionable clothes",
+        "Flat areas of colour with crisp outlines, often printed by stencil (pochoir)",
+        "Geometric shapes: sunbursts, zigzags, stepped forms and fans",
+        "Glamour and luxury: dancers, panthers, jewels and fast travel"
+      ],
+      "mistakes": [
+        { "vs": "Art Nouveau", "text": "Art Nouveau is all curving, organic lines, flowers and flowing hair. Art Deco straightens it out into geometry, sharp silhouettes and streamlined forms." },
+        { "vs": "Cubism", "text": "Cubists broke objects apart to show many views at once. Art Deco borrowed the geometric look but kept figures clear and decorative." }
+      ],
+      "works": [
+        { "file": "‘Lady with Panther’ by George Barbier for Cartier, 1914.jpg", "title": "Lady with a Panther", "artist": "George Barbier", "year": 1914 },
+        { "file": "Kitty Starling - Ludwig Hohlwein, 1924.jpg", "title": "Kitty Starling", "artist": "Ludwig Hohlwein", "year": 1924 },
+        { "file": "Pavane (1921) fashion illustration in high resolution by George Barbier. Original from The Rijksmuseum. Digitally enhanced by rawpixel.jpg", "title": "Pavane", "artist": "George Barbier", "year": 1921 },
+        { "file": "Ludwig Hohlwein - Poster Regensburg.jpg", "title": "Regensburg", "artist": "Ludwig Hohlwein", "year": 1926 },
+        { "file": "Empedocles and Panthea (1929) fashion illustration in high resolution by George Barbier. Original from The Beinecke Rare Book & Manuscript Library. Digitally enhanced by rawpixel.jpg", "title": "Empedocles and Panthea", "artist": "George Barbier", "year": 1929 }
+      ]
     },
     {
       "movement": "Q128115",
