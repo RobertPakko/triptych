@@ -144,14 +144,18 @@ export function MovementViewer({ movement, lead, eyebrow, compare, onCompare, on
             <li key={c}>{c}</li>
           ))}
         </ul>
-        <Text className={classes.heading}>Common mistakes</Text>
-        <ul className={classes.cues}>
-          {movement.mistakes.map((m) => (
-            <li key={m.vs ?? m.text}>
-              {m.vs && <b>{m.vs}:</b>} {m.text}
-            </li>
-          ))}
-        </ul>
+        {movement.mistakes.length > 0 && (
+          <>
+            <Text className={classes.heading}>Common mistakes</Text>
+            <ul className={classes.cues}>
+              {movement.mistakes.map((m) => (
+                <li key={m.vs}>
+                  <b>{m.vs}:</b> {m.text}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
         {compare && onCompare && (
           <Button
             variant="light"

@@ -9,7 +9,7 @@
     { "id": "1900-on", "label": "1900 onwards", "wall": "white" }
   ],
   "entrance": {
-    "$comment": "The one piece in the entrance hall, beside the map. Not a movement: no round uses it and it is not a guess. Its mistakes have no vs.",
+    "$comment": "The one piece in the entrance hall, beside the map. Not a movement: no round uses it and it is not a guess, and it has no common mistakes.",
     "movement": "Q214334",
     "name": "Primordial",
     "era": "40,000 years ago and counting",
@@ -19,12 +19,13 @@
       "A spark of creative genius",
       "The desire to see others deeply and be seen in turn"
     ],
-    "mistakes": [
-      { "text": "Losing hope" },
-      { "text": "Forgetting love" }
-    ],
     "works": [
-      { "file": "Open hand stencil on ceiling - Google Art Project.jpg", "title": "Open hand stencil on a rock shelter ceiling, Australia", "artist": "", "year": -7000 }
+      { "file": "Open hand stencil on ceiling - Google Art Project.jpg", "title": "Open hand stencil on a rock shelter ceiling, Australia", "artist": "", "year": -7000 },
+      { "file": "Hands in Pettakere Cave detail.jpg", "title": "Hand stencils in Pettakere Cave, Sulawesi", "artist": "" },
+      { "file": "Lascaux painting.jpg", "title": "Aurochs, horses and deer, Lascaux, France", "artist": "", "year": -17000 },
+      { "file": "Cueva de Altamira-19621007-003.jpg", "title": "Bison on the ceiling of Altamira, Spain", "artist": "", "year": -15000 },
+      { "file": "Cueva de las manos - detalle.jpg", "title": "Hands and guanacos, Cueva de las Manos, Argentina", "artist": "", "year": -7300 },
+      { "file": "Laas Geel single cow.jpg", "title": "Painted cow, Laas Geel, Somaliland", "artist": "", "year": -3000 }
     ]
   },
   "movements": [
@@ -444,7 +445,7 @@
       ],
       "mistakes": [
         { "vs": "Early Renaissance", "text": "Italians use measured perspective and idealised bodies; Netherlandish painters build realism detail by detail." },
-        { "vs": "Northern Renaissance", "text": "The later Northern painters (Bruegel, Holbein) are looser and often paint secular, everyday subjects." }
+        { "vs": "Northern Renaissance", "text": "The next generation (Dürer, Holbein, Bruegel) draw with a harder line and paint more portraits, landscapes and everyday life." }
       ],
       "works": ["Q220859", "Q1516449", "Q568847", "Q2439462", "Q321303"]
     },
@@ -717,23 +718,6 @@
       "works": ["Q328079", "Q474338", "Q1473546", "Q2344505", "Q2030685", "Q563727"]
     },
     {
-      "movement": "Q2455000",
-      "era": "c. 1490 to 1550",
-      "room": "1400-1600",
-      "summary": "Dürer, Cranach and their circle fused Italian ideas about proportion with the Northern love of sharp detail, often for Protestant patrons.",
-      "cues": [
-        "Precise, wiry line, as if drawn by an engraver",
-        "Pale, slender nudes against dark backgrounds (Cranach)",
-        "Intense portraits and self-portraits with inscriptions or monograms",
-        "Crowded landscapes of jagged rocks and German towns"
-      ],
-      "mistakes": [
-        { "vs": "High Renaissance", "text": "Italian figures are fuller and softer, with less emphasis on line." },
-        { "vs": "Early Netherlandish painting", "text": "Similar detail, but calmer, stiller figures; German work is more linear and restless." }
-      ],
-      "works": ["Q2546309", "Q2628761", "Q664038", "Q2805058", "Q3235872"]
-    },
-    {
       "movement": "Q610687",
       "era": "c. 1470 to 1600",
       "room": "1400-1600",
@@ -769,25 +753,26 @@
     },
     {
       "movement": "Q610877",
-      "era": "c. 1500 to 1600",
+      "era": "c. 1490 to 1600",
       "room": "1400-1600",
-      "summary": "Renaissance ideas reached the Low Countries, Germany and England, where painters paired them with sharp observation of everyday life, landscape and moral satire.",
+      "summary": "Renaissance ideas crossed the Alps to Germany, the Low Countries and England. Dürer, Cranach, Holbein and Bruegel paired Italian proportion and perspective with the North's sharp, unidealised detail, painting portraits, landscapes, peasants and moral satire as well as saints.",
       "cues": [
+        "Precise, wiry line, as if drawn by an engraver",
+        "Unflinching, detailed portraits, often with inscriptions or monograms",
+        "Pale, slender nudes against dark backgrounds (Cranach)",
         "Panoramic landscapes seen from above, full of small figures",
-        "Peasants, villages, seasons and proverbs, not just saints",
-        "Crisp detail in clear, cool daylight",
-        "Unflinching realism in portraits and religious scenes"
+        "Peasants, villages, seasons and proverbs, not just saints"
       ],
       "mistakes": [
-        { "vs": "Early Netherlandish painting", "text": "A century earlier, mostly devotional and set in small, still rooms." },
-        { "vs": "High Renaissance", "text": "Italians idealise, while Northern painters observe ordinary, sometimes ugly, life." }
+        { "vs": "Early Netherlandish painting", "text": "A generation or two earlier, mostly devotional and set in small, still rooms." },
+        { "vs": "High Renaissance", "text": "Italians idealise, with fuller, softer figures. Northern painters keep a harder line and observe ordinary, sometimes ugly, life." }
       ],
       "works": [
         "Q500985",
-        "Q533619",
+        "Q2546309",
+        "Q3235872",
         "Q4310527",
         { "file": "Quinten Massijs (I) - The Moneylender and his Wife - WGA14281.jpg", "title": "The Moneylender and his Wife", "artist": "Quentin Matsys", "year": 1514 },
-        { "file": "Crossing the River Styx.jpg", "title": "Landscape with Charon Crossing the Styx", "artist": "Joachim Patinir", "year": 1520 },
         { "id": "Q7447985", "title": "Self-Portrait at the Easel" }
       ]
     },

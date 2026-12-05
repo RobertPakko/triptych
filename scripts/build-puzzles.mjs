@@ -111,7 +111,8 @@ const days = schedule.days.map((rounds, dayIndex) => {
       // A round with no artist (ancient, anonymous or folk art) has no bonus question.
       let g = null;
       if (r.artist) {
-        g = groups.get(`${r.artist}|${movement}`);
+        // A round that lists its works needs no group for this exact movement (see below).
+        g = groups.get(`${r.artist}|${movement}`) ?? (r.works ? [...groups.values()].find((x) => x.artist === r.artist) : undefined);
         if (!g) {
           errors.push(`${where}: no candidate group`);
           return null;
@@ -125,7 +126,8 @@ const days = schedule.days.map((rounds, dayIndex) => {
 
       // A round that lists its works may take them from any of the artist's groups, so its
       // answer can be a better movement than the one Wikidata gives those works (Leonardo's
-      // Mona Lisa is only tagged "Italian Renaissance", but the round answers High Renaissance).
+      // Mona Lisa is only tagged "Italian Renaissance", but the round answers High Renaissance;
+      // Dürer's works are tagged German Renaissance, but the round answers Northern Renaissance).
       const artistWorks = r.works
         ? new Map([...groups.values()].filter((x) => x.artist === r.artist).flatMap((x) => [...x.works]))
         : g?.works;

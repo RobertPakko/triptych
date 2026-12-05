@@ -31,8 +31,8 @@ export interface LearnMovement {
   summary: string;
   /** Things to look for, one short phrase each. */
   cues: string[];
-  /** The movements it is most often mistaken for, and how to tell them apart (no vs for the entrance piece). */
-  mistakes: { vs?: string; text: string }[];
+  /** The movements it is most often mistaken for, and how to tell them apart (none for the entrance piece). */
+  mistakes: { vs: string; text: string }[];
   /** 4 to 6 iconic examples; the first hangs on the museum wall. */
   works: LearnWork[];
 }

@@ -106,12 +106,11 @@ const entrance = e && {
   room: 'entrance',
   summary: e.summary,
   cues: e.cues,
-  mistakes: e.mistakes,
+  mistakes: [],
   works: buildWorks(e.works, 'entrance'),
 };
 if (e) {
-  if (e.mistakes.some((x) => x.vs)) errors.push('entrance: its mistakes have no vs');
-  for (const text of [e.name, e.era, e.summary, ...e.cues, ...e.mistakes.map((x) => x.text)])
+  for (const text of [e.name, e.era, e.summary, ...e.cues])
     if (dashes.test(text)) errors.push(`entrance: no em-dashes or en-dashes, please: "${text}"`);
 }
 

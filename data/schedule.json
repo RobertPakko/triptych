@@ -228,9 +228,10 @@
         "works": ["Q257580", "Q219344", "Q16038731"]
       },
       {
-        "label": "Albrecht Dürer — German Renaissance",
+        "label": "Albrecht Dürer — Northern Renaissance",
         "artist": "Q5580",
-        "movement": "Q2455000",
+        "movement": "Q610877",
+        "accept": ["Q2455000"],
         "fact": "Dürer's 'AD' monogram is one of the first artist trademarks. He was so protective of it that, according to Vasari, he complained to the Venetian authorities about an engraver copying it.",
         "works": ["Q2546309", "Q2628761", "Q1170194"]
       },
