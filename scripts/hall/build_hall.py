@@ -812,7 +812,7 @@ for deg in DOORS:
     hazes.append(h)
 
 BASE_ROOM = 900
-for v in VARIANTS:
+for v in [v for v in VARIANTS if v != 'model']:
     for k in range(6):
         room_lights[k].energy = BASE_ROOM
         spill_lights[k].energy = 0
@@ -825,5 +825,68 @@ for v in VARIANTS:
         hazes[k].hide_render = not float(args.get('haze', 0))
         name = f'lit-{v}'
     scene.render.filepath = os.path.join(OUT, f'{name}.png')
+    bpy.ops.render.render(write_still=True)
+    print('wrote', scene.render.filepath)
+
+# ---------------------------------------------------------------------------------------------
+# The model on its own, for the map shown inside the rooms: lifted out of the hall, laid flat,
+# lit from above and rendered on a transparent background (the page adds a soft shadow).
+
+if 'model' in VARIANTS:
+    from bpy_extras.object_utils import world_to_camera_view
+
+    kids = set(model.children)
+    for o in scene.objects:
+        if o.type in ('MESH', 'LIGHT') and o not in kids:
+            o.hide_render = True
+    world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.6
+    LIFT = 30.0
+    model.location = (0, 0, LIFT)
+    model.rotation_euler = (0, 0, 0)
+
+    def lamp(name, kind, energy, loc, size, colour='#fff4e6'):
+        d = bpy.data.lights.new(name, kind)
+        d.energy = energy
+        d.color = lin(colour)[:3]
+        if kind == 'AREA':
+            d.size = size
+        o = link(bpy.data.objects.new(name, d))
+        o.location = Vector(loc) + Vector((0, 0, LIFT))
+        o.rotation_euler = (Vector((0, 0.25, LIFT)) - o.location).to_track_quat('-Z', 'Y').to_euler()
+        return o
+
+    lamp('model key', 'AREA', 60, (-0.9, -0.6, 1.6), 1.2)
+    lamp('model fill', 'AREA', 25, (1.2, -0.9, 0.9), 1.5, '#e8eeff')
+    lamp('model top', 'AREA', 30, (0, 0.3, 2.0), 2.0)
+
+    mcam_data = bpy.data.cameras.new('model camera')
+    mcam_data.lens = 50
+    mcam = link(bpy.data.objects.new('model camera', mcam_data))
+    target = Vector((0, 0.24, LIFT))
+    mcam.location = target + Vector((0, -1.75, 1.7))
+    mcam.rotation_euler = (target - mcam.location).to_track_quat('-Z', 'Y').to_euler()
+    scene.camera = mcam
+    scene.render.film_transparent = True
+    scene.render.resolution_x = int(args.get('model_res', 1800))
+    scene.render.resolution_y = round(scene.render.resolution_x * 0.62)
+    scene.render.image_settings.color_mode = 'RGBA'
+    scene.render.image_settings.color_depth = '8'
+    bpy.context.view_layer.update()
+
+    def view(local):
+        p = world_to_camera_view(scene, mcam, model.matrix_world @ Vector(local))
+        return [round(p.x, 5), round(1 - p.y, 5)]
+
+    rooms_meta = []
+    for i in range(6):
+        t0, t1 = 180 - 30 * i - 1.5, 180 - 30 * (i + 1) + 1.5
+        arc = [math.radians(t0 + (t1 - t0) * k / 8) for k in range(9)]
+        poly = [view((0.56 * math.cos(a), 0.56 * math.sin(a), 0.02)) for a in arc]
+        poly += [view((0.16 * math.cos(a), 0.16 * math.sin(a), 0.02)) for a in reversed(arc)]
+        mid = math.radians((t0 + t1) / 2)
+        rooms_meta.append({'room': rooms[i]['id'], 'floor': poly, 'label': view((0.39 * math.cos(mid), 0.39 * math.sin(mid), 0.04))})
+    ante = [view((0.14 * math.cos(math.radians(t)), 0.14 * math.sin(math.radians(t)), 0.01)) for t in range(0, 181, 15)]
+    json.dump({'rooms': rooms_meta, 'entrance': ante}, open(os.path.join(OUT, 'model-meta.json'), 'w'), indent=1)
+    scene.render.filepath = os.path.join(OUT, 'model.png')
     bpy.ops.render.render(write_still=True)
     print('wrote', scene.render.filepath)

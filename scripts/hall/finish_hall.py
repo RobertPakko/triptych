@@ -29,29 +29,30 @@ NOISE = float(args.get('noise', 4 / 255))
 os.makedirs(ASSETS, exist_ok=True)
 
 
-def load(path):
+def load(path, alpha=False):
     img = bpy.data.images.load(path)
     img.colorspace_settings.name = 'Non-Color'  # keep the display-encoded values as they are
     w, h = img.size
     px = np.empty(w * h * 4, dtype=np.float32)
     img.pixels.foreach_get(px)
     bpy.data.images.remove(img)
-    return px.reshape(h, w, 4)[::-1, :, :3]  # top row first
+    px = px.reshape(h, w, 4)[::-1]  # top row first
+    return px if alpha else px[:, :, :3]
 
 
 def save(arr, path, quality=QUALITY):
-    h, w, _ = arr.shape
-    img = bpy.data.images.new('out', w, h, alpha=False)
+    h, w, c = arr.shape
+    img = bpy.data.images.new('out', w, h, alpha=c == 4)
     img.colorspace_settings.name = 'Non-Color'
     rgba = np.ones((h, w, 4), dtype=np.float32)
-    rgba[:, :, :3] = np.clip(arr, 0, 1)
+    rgba[:, :, :c] = np.clip(arr, 0, 1)
     img.pixels.foreach_set(rgba[::-1].ravel())
     img.file_format = 'WEBP'
     img.filepath_raw = path
     scene = bpy.context.scene
     scene.render.image_settings.file_format = 'WEBP'
     scene.render.image_settings.quality = quality
-    scene.render.image_settings.color_mode = 'RGB'
+    scene.render.image_settings.color_mode = 'RGBA' if c == 4 else 'RGB'
     img.save(filepath=path, quality=quality)
     bpy.data.images.remove(img)
     print('wrote', path, os.path.getsize(path) // 1024, 'KB')
@@ -97,6 +98,26 @@ for i, door in enumerate(meta['doors']):
         'w': round((x1 - x0) / lw, 5), 'h': round((y1 - y0) / lh, 5),
     }
 
+# The model alone, for the map: cropped to what's drawn (its shadow included).
+model = load(os.path.join(SRC, 'lo', 'model.png'), alpha=True)
+mh, mw, _ = model.shape
+ys, xs = np.nonzero(model[:, :, 3] > 0.03)
+y0, y1 = max(ys.min() - 8, 0), min(ys.max() + 9, mh)
+x0, x1 = max(xs.min() - 8, 0), min(xs.max() + 9, mw)
+save(model[y0:y1, x0:x1], os.path.join(ASSETS, 'model.webp'), quality=QUALITY + 5)
+mmeta = json.load(open(os.path.join(SRC, 'lo', 'model-meta.json')))
+
+
+def crop(p):
+    return [round((p[0] * mw - x0) / (x1 - x0), 5), round((p[1] * mh - y0) / (y1 - y0), 5)]
+
+
+for r in mmeta['rooms']:
+    r['floor'] = [crop(p) for p in r['floor']]
+    r['label'] = crop(r['label'])
+mmeta['entrance'] = [crop(p) for p in mmeta['entrance']]
+mmeta['width'], mmeta['height'] = int(x1 - x0), int(y1 - y0)
+
 out = {
     '$comment': 'Written by scripts/hall/finish_hall.py from the Blender render. Points are fractions of the image, from the top left.',
     'width': W,
@@ -105,6 +126,7 @@ out = {
     'doors': meta['doors'],
     'piece': meta['piece'],
     'model': meta['model'],
+    'miniature': mmeta,
 }
 with open(DATA, 'w') as fh:
     json.dump(out, fh, indent=1)

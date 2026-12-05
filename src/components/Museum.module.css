@@ -22,6 +22,9 @@
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
+}
+
+.hallScroller[data-pans] {
   cursor: grab;
 }
 
@@ -29,7 +32,7 @@
   display: none;
 }
 
-.hallScroller:active {
+.hallScroller[data-pans]:active {
   cursor: grabbing;
 }
 
@@ -211,6 +214,99 @@
   .sign {
     transition: none;
   }
+}
+
+/* The rendered model, as the map shown over a room. */
+.mini {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.miniImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0.8cqw 1.2cqw rgb(60 40 20 / 0.3));
+}
+
+.miniGlow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: plus-lighter;
+  filter: blur(0.6cqw);
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.miniGlow polygon {
+  fill: rgb(255 232 190 / 0.3);
+}
+
+.miniGlow[data-on] {
+  opacity: 1;
+}
+
+/* Where the visitor is standing: outlined as well as lit. */
+.miniGlow[data-here] {
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+.miniGlow[data-here] polygon {
+  fill: rgb(255 240 210 / 0.18);
+  stroke: #fff;
+  stroke-width: 2px;
+  stroke-dasharray: 6 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.miniRoom {
+  fill: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.miniRoom:focus-visible {
+  stroke: #fff;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.miniLabel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.3cqw 0.8cqw;
+  border-radius: 0.6cqw;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: max(9px, 2.1cqw);
+  font-weight: 600;
+  line-height: 1.02;
+  white-space: nowrap;
+  color: #3e3024;
+  background: rgb(255 250 240 / 0.9);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* On a phone the room numbers would crowd the dates. */
+@container (width < 440px) {
+  .miniLabel .signNumber {
+    display: none;
+  }
+}
+
+.miniEntrance {
+  font-size: max(10px, 1.7cqw);
 }
 
 /* The map unfolded over a room. */

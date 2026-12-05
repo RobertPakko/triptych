@@ -5,7 +5,6 @@ import hall from '../data/hall.json';
 import { type LearnMovement, type MuseumRoom, museumEntrance, museumRooms, roomNumber } from '../game/learn';
 import { thumb } from '../game/puzzles';
 import { Lightbox } from './Lightbox';
-import { MuseumModel } from './MuseumModel';
 import { SalonWall } from './SalonWall';
 import classes from './Museum.module.css';
 
@@ -110,6 +109,8 @@ function usePanning(scroller: RefObject<HTMLDivElement | null>) {
     };
     const resize = new ResizeObserver(() => {
       el.scrollLeft = centre * el.scrollWidth - el.clientWidth / 2;
+      // Only offer to drag when there's somewhere to drag to.
+      el.toggleAttribute('data-pans', el.scrollWidth > el.clientWidth + 1);
     });
     resize.observe(el);
     el.addEventListener('pointerdown', down);
@@ -262,7 +263,7 @@ function MapOverlay({ here, onEnter, onHall, onClose }: { here: MuseumRoom; onEn
       <div className={classes.mapBackdrop} onClick={onClose} aria-hidden />
       <div className={classes.mapCard}>
         <CloseButton size="md" radius="xl" className={classes.mapClose} onClick={onClose} aria-label="Close the map" />
-        <MuseumModel
+        <Miniature
           here={here}
           onEnter={(room) => {
             onClose();
@@ -275,6 +276,93 @@ function MapOverlay({ here, onEnter, onHall, onClose }: { here: MuseumRoom; onEn
         />
       </div>
     </Lightbox>
+  );
+}
+
+const mini = hall.miniature;
+
+/** The middle of a polygon's points, good enough for placing a label. */
+const middle = (pts: Point[]) => [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
+
+/**
+ * The model of the museum from the entrance hall's pillar, rendered on its own (see scripts/hall):
+ * each room's floor is a door to it, labelled with its dates, and the little antechamber leads
+ * back to the entrance hall.
+ */
+function Miniature({ here, onEnter, onHall }: { here: MuseumRoom; onEnter: (room: MuseumRoom) => void; onHall: () => void }) {
+  const rooms = museumRooms.slice(0, 6);
+  const [lit, setLit] = useState<number | null>(null);
+  const entrance = middle(mini.entrance);
+
+  return (
+    <nav className={classes.mini} style={{ aspectRatio: `${mini.width} / ${mini.height}` }} aria-label="Museum map">
+      <img className={classes.miniImage} src={hallImage('model.webp')} alt="" draggable={false} />
+      {rooms.map((room, i) => (
+        <svg
+          key={room.id}
+          className={classes.miniGlow}
+          data-on={lit === i || room === here || undefined}
+          data-here={room === here || undefined}
+          viewBox="0 0 1 1"
+          preserveAspectRatio="none"
+          aria-hidden
+        >
+          <polygon points={svgPoints(mini.rooms[i].floor)} />
+        </svg>
+      ))}
+      <svg className={classes.hotspots} viewBox="0 0 1 1" preserveAspectRatio="none">
+        {rooms.map((room, i) => (
+          <polygon
+            key={room.id}
+            role="link"
+            tabIndex={0}
+            className={classes.miniRoom}
+            points={svgPoints(mini.rooms[i].floor)}
+            aria-label={`Room ${roomNumber(room)}: ${room.label}${room === here ? ' (you are here)' : ''}`}
+            onPointerEnter={() => setLit(i)}
+            onPointerLeave={() => setLit((l) => (l === i ? null : l))}
+            onFocus={() => setLit(i)}
+            onBlur={() => setLit((l) => (l === i ? null : l))}
+            onClick={() => onEnter(room)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onEnter(room);
+              }
+            }}
+          />
+        ))}
+        <polygon
+          role="link"
+          tabIndex={0}
+          className={classes.miniRoom}
+          points={svgPoints(mini.entrance)}
+          aria-label="Entrance hall"
+          onClick={onHall}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onHall();
+            }
+          }}
+        />
+      </svg>
+      {rooms.map((room, i) => (
+        <span
+          key={room.id}
+          className={classes.miniLabel}
+          data-here={room === here || undefined}
+          style={{ left: `${mini.rooms[i].label[0] * 100}%`, top: `${mini.rooms[i].label[1] * 100}%` }}
+          aria-hidden
+        >
+          <span className={classes.signNumber}>{ROMAN[i]}</span>
+          <DatesOnSign label={room.label} />
+        </span>
+      ))}
+      <span className={`${classes.miniLabel} ${classes.miniEntrance}`} style={{ left: `${entrance[0] * 100}%`, top: `${entrance[1] * 100}%` }} aria-hidden>
+        Entrance
+      </span>
+    </nav>
   );
 }
 
