@@ -19,7 +19,8 @@ export interface Community {
 }
 
 const PLAYER_KEY = 'triptych:player:v1';
-const SENT_KEY = 'triptych:sent:v1';
+// v2 with the schedule restart (see storage.ts), so a date sent for an old puzzle is sent again.
+const SENT_KEY = 'triptych:sent:v2';
 
 /** A random id per device, so replaying a puzzle from the archive doesn't count twice. */
 function playerId(): string {
