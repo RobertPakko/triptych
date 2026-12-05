@@ -59,9 +59,9 @@
     ],
     [
       {
-        "label": "Leonardo da Vinci — Italian Renaissance",
+        "label": "Leonardo da Vinci — High Renaissance",
         "artist": "Q762",
-        "movement": "Q1404472",
+        "movement": "Q1474884",
         "fact": "Fewer than 20 surviving paintings are attributed to Leonardo. Salvator Mundi sold for $450.3 million in 2017, the highest price ever paid for a painting, though its attribution is still debated.",
         "works": ["Q12418", "Q1892745", "Q1267893"]
       },
@@ -258,7 +258,7 @@
         "works": ["Q29530", "Q1133821", "Q2354251"]
       },
       {
-        "label": "John Everett Millais — Pre-Raphaelite Brotherhood",
+        "label": "John Everett Millais — Pre-Raphaelites",
         "artist": "Q159606",
         "movement": "Q184814",
         "fact": "Elizabeth Siddal posed for Ophelia in a bathtub warmed by oil lamps. When the lamps went out she became seriously ill, and her father demanded Millais pay the doctor's bill.",
@@ -332,7 +332,7 @@
         "works": ["Q1752990", "Q476458", "Q636537"]
       },
       {
-        "label": "John William Waterhouse — Pre-Raphaelite Brotherhood",
+        "label": "John William Waterhouse — Pre-Raphaelites",
         "artist": "Q212754",
         "movement": "Q184814",
         "fact": "Waterhouse worked decades after the original Brotherhood disbanded, earning the nickname 'the modern Pre-Raphaelite'. He painted Tennyson's Lady of Shalott three separate times.",
@@ -443,7 +443,7 @@
         "works": ["Q1452762", "Q28110217", "Q15230340"]
       },
       {
-        "label": "Dante Gabriel Rossetti — Pre-Raphaelite Brotherhood",
+        "label": "Dante Gabriel Rossetti — Pre-Raphaelites",
         "artist": "Q186748",
         "movement": "Q184814",
         "fact": "Rossetti buried a manuscript of his poems with his wife, Elizabeth Siddal, in 1862. Seven years later, he had her grave opened to retrieve them for publication. Beata Beatrix is a memorial portrait of her.",

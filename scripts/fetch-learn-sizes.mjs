@@ -21,7 +21,7 @@ const sizes = await readJson(SIZES).catch(() => ({}));
 const byId = indexCandidates(candidates, await readAnonymous());
 
 const files = new Map();
-for (const m of learn.movements)
+for (const m of [...learn.movements, ...(learn.entrance ? [learn.entrance] : [])])
   for (const ref of m.works) {
     const w = resolveWork(ref, byId);
     if (!w) console.warn(`${m.movement}: unknown work ${JSON.stringify(ref)}`);

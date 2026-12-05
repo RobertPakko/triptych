@@ -123,7 +123,13 @@ const days = schedule.days.map((rounds, dayIndex) => {
         return null;
       }
 
-      const pool = g && [...g.works.values()].sort((a, b) => b.sitelinks - a.sitelinks);
+      // A round that lists its works may take them from any of the artist's groups, so its
+      // answer can be a better movement than the one Wikidata gives those works (Leonardo's
+      // Mona Lisa is only tagged "Italian Renaissance", but the round answers High Renaissance).
+      const artistWorks = r.works
+        ? new Map([...groups.values()].filter((x) => x.artist === r.artist).flatMap((x) => [...x.works]))
+        : g?.works;
+      const pool = g && [...artistWorks.values()].sort((a, b) => b.sitelinks - a.sitelinks);
       let works;
       if (r.works) {
         works = r.works.map((ref) => {

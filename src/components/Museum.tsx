@@ -1,6 +1,7 @@
 import { ActionIcon, Button, Text, Title } from '@mantine/core';
 import { IconArrowLeft, IconArrowRight, IconMap } from '@tabler/icons-react';
-import { type LearnMovement, type MuseumRoom, museumRooms, roomNumber } from '../game/learn';
+import { type LearnMovement, type MuseumRoom, museumEntrance, museumRooms, roomNumber } from '../game/learn';
+import { thumb } from '../game/puzzles';
 import { SalonWall } from './SalonWall';
 import classes from './Museum.module.css';
 
@@ -8,7 +9,16 @@ import classes from './Museum.module.css';
  * The museum's floor plan: one room per span of dates, numbered from the entrance. Rooms show
  * only their dates, not the movements inside, so finding the right one is part of the hunt.
  */
-export function MuseumMap({ onEnter }: { onEnter: (room: MuseumRoom) => void }) {
+export function MuseumMap({
+  onEnter,
+  onOpen,
+}: {
+  onEnter: (room: MuseumRoom) => void;
+  /** Open the entrance hall's piece. */
+  onOpen: (movement: LearnMovement, image: HTMLImageElement | null) => void;
+}) {
+  const entrance = museumEntrance;
+  const piece = entrance?.works[0];
   return (
     <div className={classes.mapPage}>
       <div className={classes.mapInner}>
@@ -20,6 +30,25 @@ export function MuseumMap({ onEnter }: { onEnter: (room: MuseumRoom) => void }) 
             Each room holds the styles that flourished in its years. Pick a room to walk in.
           </Text>
         </header>
+
+        {entrance && piece && (
+          <section className={classes.hall} aria-label="Entrance hall">
+            <button
+              type="button"
+              className={classes.hallPiece}
+              onClick={(e) => onOpen(entrance, e.currentTarget.querySelector('img'))}
+              aria-label={`${entrance.name}: ${piece.title}`}
+            >
+              <img
+                src={thumb(piece.image, 500)}
+                alt={piece.title}
+                data-work={piece.id}
+                draggable={false}
+                style={{ aspectRatio: `${piece.width} / ${piece.height}` }}
+              />
+            </button>
+          </section>
+        )}
 
         <nav aria-label="Museum rooms">
           <p className={classes.entrance} aria-hidden>

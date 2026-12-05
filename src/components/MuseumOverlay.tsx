@@ -38,7 +38,7 @@ export function MuseumOverlay({ room, onEnter, onMap, onRoom, onOpen, onClose }:
             onOpen={onOpen}
           />
         ) : (
-          <MuseumMap onEnter={onEnter} />
+          <MuseumMap onEnter={onEnter} onOpen={onOpen} />
         )}
         <CloseButton size="lg" radius="xl" className={classes.close} onClick={onClose} aria-label="Close the museum" />
       </div>

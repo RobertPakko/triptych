@@ -56,7 +56,22 @@ const out = learn.movements.map((m) => {
     if (dashes.test(text)) errors.push(`${where}: no em-dashes or en-dashes, please: "${text}"`);
   if (m.works.length < 4 || m.works.length > 6) errors.push(`${where}: has ${m.works.length} works, wants 4 to 6`);
 
-  const works = m.works.map((ref) => {
+  return {
+    id: m.movement,
+    name: name ?? m.movement,
+    slug: slugify(name ?? m.movement),
+    era: m.era,
+    room: m.room,
+    summary: m.summary,
+    cues: m.cues,
+    mistakes: m.mistakes,
+    works: buildWorks(m.works, where),
+  };
+});
+
+/** A museum piece's works, resolved, checked and sized. */
+function buildWorks(refs, where) {
+  return refs.map((ref) => {
     const w = resolveWork(ref, byId);
     if (!w) {
       errors.push(`${where}: unknown work ${JSON.stringify(ref)}`);
@@ -79,19 +94,26 @@ const out = learn.movements.map((m) => {
       height: size?.[1] ?? 1,
     };
   });
+}
 
-  return {
-    id: m.movement,
-    name: name ?? m.movement,
-    slug: slugify(name ?? m.movement),
-    era: m.era,
-    room: m.room,
-    summary: m.summary,
-    cues: m.cues,
-    mistakes: m.mistakes,
-    works,
-  };
-});
+// The entrance hall's one piece: poetry rather than a movement, so no round or guess uses it.
+const e = learn.entrance;
+const entrance = e && {
+  id: e.movement,
+  name: e.name,
+  slug: 'entrance',
+  era: e.era,
+  room: 'entrance',
+  summary: e.summary,
+  cues: e.cues,
+  mistakes: e.mistakes,
+  works: buildWorks(e.works, 'entrance'),
+};
+if (e) {
+  if (e.mistakes.some((x) => x.vs)) errors.push('entrance: its mistakes have no vs');
+  for (const text of [e.name, e.era, e.summary, ...e.cues, ...e.mistakes.map((x) => x.text)])
+    if (dashes.test(text)) errors.push(`entrance: no em-dashes or en-dashes, please: "${text}"`);
+}
 
 const covered = new Set(out.map((m) => m.id));
 for (const day of puzzles.days)
@@ -110,5 +132,5 @@ if (errors.length) {
   process.exit(1);
 }
 
-await writeFile('src/data/learn.json', JSON.stringify({ rooms: rooms.map(({ count, ...r }) => r), movements: out }) + '\n');
+await writeFile('src/data/learn.json', JSON.stringify({ rooms: rooms.map(({ count, ...r }) => r), entrance, movements: out }) + '\n');
 console.log(`Built Learn data: ${rooms.length} rooms, ${out.length} movements, ${seenWorks.size} works.`);

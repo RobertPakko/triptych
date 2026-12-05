@@ -31,8 +31,8 @@ export interface LearnMovement {
   summary: string;
   /** Things to look for, one short phrase each. */
   cues: string[];
-  /** The movements it is most often mistaken for, and how to tell them apart. */
-  mistakes: { vs: string; text: string }[];
+  /** The movements it is most often mistaken for, and how to tell them apart (no vs for the entrance piece). */
+  mistakes: { vs?: string; text: string }[];
   /** 4 to 6 iconic examples; the first hangs on the museum wall. */
   works: LearnWork[];
 }
@@ -43,7 +43,10 @@ export const museumRooms = learnData.rooms as MuseumRoom[];
 /** Every movement in the museum, in rough chronological order. */
 export const learnMovements = learnData.movements as LearnMovement[];
 
-export const learnById = (id: string) => learnMovements.find((m) => m.id === id);
+/** The entrance hall's one piece, beside the map: poetry rather than a movement, never an answer. */
+export const museumEntrance = (learnData as { entrance?: LearnMovement }).entrance;
+
+export const learnById = (id: string) => learnMovements.find((m) => m.id === id) ?? (museumEntrance?.id === id ? museumEntrance : undefined);
 
 export const roomById = (id: string | undefined) => museumRooms.find((r) => r.id === id);
 

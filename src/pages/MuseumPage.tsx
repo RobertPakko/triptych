@@ -3,7 +3,7 @@ import { Navigate, useLocation, useNavigate, useParams } from 'react-router';
 import { SiteHeader } from '../components/PageShell';
 import { MovementViewer } from '../components/MovementViewer';
 import { MuseumMap, MuseumRoomView } from '../components/Museum';
-import { learnMovements, roomById, unplayed, withoutUnplayed } from '../game/learn';
+import { learnMovements, museumEntrance, roomById, unplayed, withoutUnplayed } from '../game/learn';
 import { morphClose, morphOpen } from '../morph';
 import { usePageTitle } from '../usePageTitle';
 import classes from './MuseumPage.module.css';
@@ -25,6 +25,7 @@ const wallImage = (workId: string) => document.querySelector<HTMLImageElement>(`
  *   /museum                the map
  *   /museum/:room          a room
  *   /museum/:room/:slug    a movement, open over its room
+ *   /museum/entrance       the entrance hall's piece, open over the map
  */
 export function MuseumPage() {
   const { room: roomId, slug } = useParams();
@@ -36,15 +37,17 @@ export function MuseumPage() {
     const hidden = unplayed();
     return learnMovements.map((m) => withoutUnplayed(m, hidden)).filter((m) => m !== undefined);
   }, []);
+  const atEntrance = roomId === 'entrance' && !!museumEntrance;
   const room = roomById(roomId);
-  const open = slug ? movements.find((m) => m.slug === slug && m.room === room?.id) : undefined;
+  const open = atEntrance ? museumEntrance : slug ? movements.find((m) => m.slug === slug && m.room === room?.id) : undefined;
   usePageTitle(open ? open.name : room ? `Museum: ${room.label}` : 'Museum');
 
   // An unknown room (or a movement not in it) falls back to the map, or the room.
-  if (roomId && !room) return <Navigate to="/museum" replace />;
+  if (roomId && !room && !atEntrance) return <Navigate to="/museum" replace />;
   if (room && slug && !open) return <Navigate to={`/museum/${room.id}`} replace />;
 
   const close = () => {
+    if (atEntrance && open) return morphClose(() => (state.fromWall ? navigate(-1) : navigate('/museum', { replace: true })), wallImage(open.works[0].id));
     if (!room || !open) return;
     morphClose(() => (state.fromWall ? navigate(-1) : navigate(`/museum/${room.id}`, { replace: true })), wallImage(open.works[0].id));
   };
@@ -64,7 +67,10 @@ export function MuseumPage() {
           }
         />
       ) : (
-        <MuseumMap onEnter={(r) => navigate(`/museum/${r.id}`, { state: { fromMap: true } satisfies NavState })} />
+        <MuseumMap
+          onEnter={(r) => navigate(`/museum/${r.id}`, { state: { fromMap: true } satisfies NavState })}
+          onOpen={(m, img) => morphOpen(img, m.works[0].id, () => navigate('/museum/entrance', { state: { fromWall: true } satisfies NavState }))}
+        />
       )}
       {open && <MovementViewer key={open.id} movement={open} onClose={close} />}
     </div>

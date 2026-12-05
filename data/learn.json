@@ -8,6 +8,25 @@
     { "id": "1860-1900", "label": "1860 to 1900", "wall": "ochre" },
     { "id": "1900-on", "label": "1900 onwards", "wall": "white" }
   ],
+  "entrance": {
+    "$comment": "The one piece in the entrance hall, beside the map. Not a movement: no round uses it and it is not a guess. Its mistakes have no vs.",
+    "movement": "Q214334",
+    "name": "Primordial",
+    "era": "40,000 years ago and counting",
+    "summary": "Humans have been making art since time immemorial.",
+    "cues": [
+      "The indomitable human spirit",
+      "A spark of creative genius",
+      "The desire to see others deeply and be seen in turn"
+    ],
+    "mistakes": [
+      { "text": "Losing hope" },
+      { "text": "Forgetting love" }
+    ],
+    "works": [
+      { "file": "Open hand stencil on ceiling - Google Art Project.jpg", "title": "Open hand stencil on a rock shelter ceiling, Australia", "artist": "", "year": -7000 }
+    ]
+  },
   "movements": [
     {
       "movement": "Q318394",
@@ -30,6 +49,53 @@
         { "file": "Tomb of Nebamun.jpg", "title": "Nebamun Hunting in the Marshes", "artist": "", "year": -1350 },
         { "file": "BD Hunefer cropped 1.jpg", "title": "The Weighing of the Heart, from the Book of the Dead of Hunefer", "artist": "", "year": -1275 },
         "Q27876830"
+      ]
+    },
+    {
+      "movement": "Q134178",
+      "era": "c. 2000 BC to 1450 BC",
+      "room": "before-1400",
+      "summary": "On Crete and the island of Thera, Minoan painters covered palace and house walls with lively frescoes of sport, ritual, sea life and spring flowers. Unlike their Egyptian neighbours, they loved movement, curves and the natural world.",
+      "cues": [
+        "Figures with tiny waists, long curling black hair and big almond eyes",
+        "Men painted reddish brown and women pale, as in Egypt",
+        "Leaping bulls, dolphins, swallows and lilies drawn with fluid, wavy lines",
+        "Bright blues, reds and yellows on plaster, often surviving as patched fragments"
+      ],
+      "mistakes": [
+        { "vs": "Ancient Egyptian", "text": "Egyptian figures stand stiffly in neat bands. Minoan figures leap, sway and run, and the scenery curves freely around them." },
+        { "vs": "Ancient Roman", "text": "Roman wall painting uses shading and deep space. Minoan frescoes are flat and outlined, with bold, simple colour." }
+      ],
+      "works": [
+        { "file": "Bull leaping fresco, Knossos, 1600-1450 BC, AMH, 258362.jpg", "title": "Bull-Leaping Fresco, from Knossos", "artist": "", "year": -1450 },
+        { "file": "Spring fresco from Akrotiri, NAMA BE 1974.29, 225644x.jpg", "title": "Spring Fresco, from Akrotiri", "artist": "", "year": -1600 },
+        { "file": "Knossos women fresco.jpg", "title": "Ladies in Blue, from Knossos", "artist": "", "year": -1525 },
+        { "file": "Young boxers fresco, Akrotiri, Greece.jpg", "title": "Young Boxers, from Akrotiri", "artist": "", "year": -1600 },
+        { "file": "Fresco of a fisherman, Akrotiri, Greece.jpg", "title": "Fisherman, from Akrotiri", "artist": "", "year": -1600 }
+      ]
+    },
+    {
+      "movement": "Q28035292",
+      "era": "c. 900 BC to 612 BC",
+      "room": "before-1400",
+      "summary": "Assyrian kings lined their palaces at Nimrud and Nineveh with carved stone panels boasting of their wars, hunts and gods. Cut in low relief and once brightly painted, they read like a stone comic strip of royal power.",
+      "cues": [
+        "Shallow carving on large, flat slabs of stone",
+        "Kings and spirits with long, tightly curled beards and hair",
+        "Strips of action: sieges, battles and royal lion hunts",
+        "Muscles and manes cut as crisp, decorative patterns",
+        "Lines of cuneiform writing carved across the scene"
+      ],
+      "mistakes": [
+        { "vs": "Ancient Egyptian", "text": "Egyptian reliefs are calm and ritual, with figures twisted to show every part. Assyrian slabs are full of violent movement, and the men wear heavy curled beards." },
+        { "vs": "Benin Bronzes", "text": "Benin plaques are small brass panels with one still, frontal group. Assyrian slabs are stone, and tell long stories in profile." }
+      ],
+      "works": [
+        { "file": "The Royal lion hunt reliefs from the Assyrian palace at Nineveh, a dying male lion, about 645-635 BC, British Museum (12254756385).jpg", "title": "A dying lion, from the Royal Lion Hunt of Ashurbanipal", "artist": "", "year": -645 },
+        { "file": "Nimrud-Relief--winged-.jpg", "title": "Winged eagle-headed spirit, from the Northwest Palace at Nimrud", "artist": "", "year": -870 },
+        { "file": "The Royal lion hunt reliefs from the Assyrian palace at Nineveh, preparing for the hunt, about 645-635 BC, British Museum (12254803995).jpg", "title": "Preparing for the hunt, from the Royal Lion Hunt of Ashurbanipal", "artist": "", "year": -645 },
+        { "file": "Assyrian relief of attack on an enemy town during the reign of Tiglath-Pileser III 720-738 BCE from his palace at Kalhu (Nimrud).jpg", "title": "Attack on an enemy town, from the palace of Tiglath-Pileser III at Nimrud", "artist": "", "year": -730 },
+        { "file": "The Royal lion hunt reliefs from the Assyrian palace at Nineveh, the king is hunting, about 645-635 BC, British Museum (12254914313).jpg", "title": "Ashurbanipal hunting, from the Royal Lion Hunt", "artist": "", "year": -645 }
       ]
     },
     {
@@ -84,7 +150,7 @@
         "Mosaic, icon panels painted in egg tempera, and richly decorated manuscripts"
       ],
       "mistakes": [
-        { "vs": "Cretan school", "text": "Cretan icons continue Byzantine style after 1453, often with Italian depth and crowds. Older Byzantine work is flatter and more solemn." },
+        { "vs": "Cretan School", "text": "Cretan icons continue Byzantine style after 1453, often with Italian depth and crowds. Older Byzantine work is flatter and more solemn." },
         { "vs": "Proto-Renaissance", "text": "Giotto's figures have weight and show emotion. Byzantine figures float, calm and weightless, on gold." }
       ],
       "works": ["Q4501499", { "id": "Q110561954", "title": "Pope John VII Presenting His Church" }, { "id": "Q110491618", "title": "Annunciation to Anne" }, "Q1810000", { "id": "Q60745622", "title": "Icon of the Virgin and Child (tapestry)" }]
@@ -148,7 +214,7 @@
       ],
       "mistakes": [
         { "vs": "Wu School", "text": "Wu School scholars, centuries later, painted on paper with dry, personal brushwork and long poems. Song painting is on silk, more polished and atmospheric, with few or no inscriptions." },
-        { "vs": "Kanō school", "text": "Kanō painters borrowed Song models, but on big Japanese screens and sliding doors, often with gold. Song works are hanging scrolls, handscrolls and small fans on silk." }
+        { "vs": "Kanō School", "text": "Kanō painters borrowed Song models, but on big Japanese screens and sliding doors, often with gold. Song works are hanging scrolls, handscrolls and small fans on silk." }
       ],
       "works": [
         { "id": "Q15907822", "file": "谿山行旅图轴.溪山行旅图.宋.范宽.绢本浅设色.台北故宫博物院藏.jpg", "title": "Travelers Among Mountains and Streams", "artist": "Fan Kuan", "year": 1000 },
@@ -273,6 +339,29 @@
       ]
     },
     {
+      "movement": "Q683729",
+      "era": "c. 900 to 1650",
+      "room": "before-1400",
+      "summary": "Armenian monks illuminated Gospel books for centuries. The art peaked in the 13th century kingdom of Cilicia, where Toros Roslin painted delicate, jewel-coloured scenes framed by ornament full of birds and plants.",
+      "cues": [
+        "Small Gospel scenes on parchment in bright blue, red and gold",
+        "Headpieces and margins full of birds, vines and fantastic creatures",
+        "Large decorated Armenian letters opening the text",
+        "Figures with large eyes and graceful, flowing robes"
+      ],
+      "mistakes": [
+        { "vs": "Byzantine", "text": "Armenian painters borrowed Byzantine figures, but crowd the page with ornament, birds and lettering, and give faces more life." },
+        { "vs": "Insular", "text": "Insular pages are mostly knotwork and spirals. Armenian ones centre on story scenes, with the ornament in the margins." }
+      ],
+      "works": [
+        { "file": "Crossing the Red Sea, Roslin, 1266.jpg", "title": "Crossing the Red Sea", "artist": "Toros Roslin", "year": 1266 },
+        { "file": "Queen Keran Gospel, 1272.jpg", "title": "King Levon II and Queen Keran, from the Gospels of Queen Keran", "artist": "", "year": 1272 },
+        { "file": "T'oros Roslin Gospels, Transfiguration, Walters Manuscript W.539, fol. 163r.jpg", "title": "The Transfiguration, from the Toros Roslin Gospels", "artist": "Toros Roslin", "year": 1262 },
+        { "file": "T'oros Roslin Gospels, Opening of the Gospel of Matthew, Walters Manuscript W.539, fol. 14r.jpg", "title": "Opening of the Gospel of Matthew, from the Toros Roslin Gospels", "artist": "Toros Roslin", "year": 1262 },
+        { "file": "Vision of Ezekiel, Minas Gospel, 1455.jpg", "title": "The Vision of Ezekiel, from the Gospels of Minas", "artist": "Minas", "year": 1455 }
+      ]
+    },
+    {
       "movement": "Q46825",
       "era": "c. 1150 to 1450",
       "room": "before-1400",
@@ -293,6 +382,29 @@
         { "id": "Q1813497", "file": "Wilton Diptych.jpg", "title": "The Wilton Diptych", "artist": "", "year": 1397 },
         { "id": "Q1055117", "file": "Gentile da Fabriano - Adorazione dei Magi - Google Art Project.jpg", "title": "Adoration of the Magi", "artist": "Gentile da Fabriano", "year": 1423 },
         { "id": "Q2478403", "file": "Portrait d'une princesse de la Maison d'Este - Pisanello - Musée du Louvre Peintures RF 766.jpg", "title": "Portrait of a Princess", "artist": "Pisanello", "year": 1437 }
+      ]
+    },
+    {
+      "movement": "Q5475328",
+      "era": "1271 to 1368",
+      "room": "before-1400",
+      "summary": "Under Mongol rule, many Chinese scholars refused to serve the court and painted for themselves and their friends. The Four Masters of the Yuan, above all Ni Zan and Huang Gongwang, made quiet landscapes in dry ink that express the painter's mind rather than the view.",
+      "cues": [
+        "Ink on paper, with dry, scratchy, deliberate brushwork",
+        "Sparse landscapes: a few trees, an empty pavilion, still water and distant hills",
+        "Poems and seals written onto the painting itself",
+        "A private, understated mood rather than grandeur"
+      ],
+      "mistakes": [
+        { "vs": "Song dynasty painting", "text": "Song landscapes are monumental and misty, often on silk. Yuan scholars work on paper, with drier, more personal brushwork and their own poems." },
+        { "vs": "Wu School", "text": "The Wu painters of Ming Suzhou copied the Yuan masters on purpose. Their work is usually more colourful, fuller and more polished." }
+      ],
+      "works": [
+        { "file": "Ni Zan. The Rongxi Studio.1372. 74,7x35,3. National Palace Museum, Taipei.jpg", "title": "The Rongxi Studio", "artist": "Ni Zan", "year": 1372 },
+        { "file": "Huang Gongwang. Dwelling in the Fuchun Mountains. detail. National Palace Museum, Taipei.jpg", "title": "Dwelling in the Fuchun Mountains (detail)", "artist": "Huang Gongwang", "year": 1350 },
+        { "file": "Wu Zhen - Fisherman - MET.jpg", "title": "Fisherman", "artist": "Wu Zhen", "year": 1350 },
+        { "file": "Wang Meng Dwelling in the Qingbian Mountains. ink on paper. 1366. 141x42,2 cm. Shanghai Museum.jpg", "title": "Dwelling in the Qingbian Mountains", "artist": "Wang Meng", "year": 1366 },
+        { "file": "Ni Zan - Woods and Valleys of Mount Yu - 1973.120.8 - Metropolitan Museum of Art.jpg", "title": "Woods and Valleys of Mount Yu", "artist": "Ni Zan", "year": 1372 }
       ]
     },
     {
@@ -331,7 +443,7 @@
         "Holy scenes in 15th-century Flemish interiors, with tiny landscapes through the windows"
       ],
       "mistakes": [
-        { "vs": "Italian Renaissance", "text": "Italians use measured perspective and idealised bodies; Netherlandish painters build realism detail by detail." },
+        { "vs": "Early Renaissance", "text": "Italians use measured perspective and idealised bodies; Netherlandish painters build realism detail by detail." },
         { "vs": "Northern Renaissance", "text": "The later Northern painters (Bruegel, Holbein) are looser and often paint secular, everyday subjects." }
       ],
       "works": ["Q220859", "Q1516449", "Q568847", "Q2439462", "Q321303"]
@@ -457,7 +569,7 @@
       ],
       "mistakes": [
         { "vs": "Byzantine", "text": "Both come from Eastern Christianity, but Byzantine icons use gold grounds and modelled faces. Ethiopian figures are flatter, with bold colour and large almond eyes." },
-        { "vs": "Cretan school", "text": "Cretan icons blend Byzantine gold with Italian depth. Ethiopian icons have no gold, no perspective, and their own Ge'ez inscriptions." }
+        { "vs": "Cretan School", "text": "Cretan icons blend Byzantine gold with Italian depth. Ethiopian icons have no gold, no perspective, and their own Ge'ez inscriptions." }
       ],
       "works": [
         { "file": "Ethiopian - Diptych Icon with Saint George, and Mary and the Infant Christ - Walters 3616 - Open.jpg", "title": "Diptych with Saint George and the Virgin and Child", "artist": "", "year": 1420 },
@@ -465,6 +577,29 @@
         { "file": "Ethiopian - Right Diptych Panel with Virgin and Child Flanked by Archangels - Walters 363 - Open.jpg", "title": "Virgin and Child Flanked by Archangels", "artist": "", "year": 1700 },
         { "file": "Ethiopian - John the Evangelist - Walters W850153V - Open Reverse.jpg", "title": "John the Evangelist, from the Gunda Gunde Gospels", "artist": "", "year": 1540 },
         { "id": "Q109413870", "file": "The Crucifixion. From an Ethiopian prayer book (CBL W 942, f.2r).jpg", "title": "The Crucifixion, from an Ethiopian Prayer Book", "artist": "", "year": 1700 }
+      ]
+    },
+    {
+      "movement": "Q248101",
+      "era": "c. 1500 to 1897",
+      "room": "1400-1600",
+      "summary": "The court of the Kingdom of Benin, in what is now southern Nigeria, had its guild of casters make hundreds of brass plaques to cover the wooden pillars of the palace. They show the Oba, his chiefs and warriors, and Portuguese traders. British troops looted them in 1897.",
+      "cues": [
+        "Rectangular brass panels cast in relief, with nail holes at the edges",
+        "A background of stamped four-petalled river leaves",
+        "Frontal, symmetrical figures with large heads, coral bead collars and helmets",
+        "The most important person in the middle and biggest, with smaller attendants",
+        "Portuguese men with long hair, beards and brimmed hats"
+      ],
+      "mistakes": [
+        { "vs": "Ancient Egyptian", "text": "Egyptian relief shows figures in profile, in bands with hieroglyphs. Benin figures face straight out, one group to a plaque, on a leaf-patterned ground." },
+        { "vs": "Assyrian", "text": "Assyrian slabs are stone and tell long stories in profile. Benin plaques are brass, smaller and still." }
+      ],
+      "works": [
+        { "file": "Plaque, possibly 1500s-1600s, brass, Benin Kingdom, Cleveland Museum of Art II.JPG", "title": "Plaque of a chief with two attendants", "artist": "", "year": 1550 },
+        { "file": "Plaque- Two Portuguese Merchants MET DT6560.jpg", "title": "Plaque of two Portuguese merchants", "artist": "", "year": 1550 },
+        { "file": "Plaque- Titleholder with Calabash Rattle MET DT6556.jpg", "title": "Plaque of a titleholder with a calabash rattle", "artist": "", "year": 1550 },
+        { "file": "Plaque- Warrior MET DT6558.jpg", "title": "Plaque of a warrior", "artist": "", "year": 1550 }
       ]
     },
     {
@@ -480,7 +615,7 @@
       ],
       "mistakes": [
         { "vs": "Byzantine", "text": "Byzantine icons are darker and more solemn, with heavy modelling. Russian icons are brighter and lighter, with slim, gentle figures and clear colour." },
-        { "vs": "Cretan school", "text": "Cretan painters mixed Byzantine icons with Venetian Renaissance touches. Russian icons stay flatter and more stylised, with a lighter palette." }
+        { "vs": "Cretan School", "text": "Cretan painters mixed Byzantine icons with Venetian Renaissance touches. Russian icons stay flatter and more stylised, with a lighter palette." }
       ],
       "works": [
         { "file": "Andrey Rublev - Св. Троица - Google Art Project.jpg", "title": "The Trinity", "artist": "Andrei Rublev", "year": 1425 },
@@ -519,10 +654,33 @@
         "Dry, deliberate brushwork that shows the painter's hand"
       ],
       "mistakes": [
-        { "vs": "Kanō school", "text": "Kanō painters learned from Chinese ink painting too, but worked on a grand scale for Japanese warlords, often on gold. Wu painting is small and private, made for fellow scholars." },
+        { "vs": "Kanō School", "text": "Kanō painters learned from Chinese ink painting too, but worked on a grand scale for Japanese warlords, often on gold. Wu painting is small and private, made for fellow scholars." },
         { "vs": "Shanghai School", "text": "Shanghai painters of the late 1800s use the same scroll formats, but with bold, wet strokes and bright colour, usually flowers rather than landscapes." }
       ],
       "works": ["Q20268227", "Q20881262", "Q85393416", "Q49354955"]
+    },
+    {
+      "movement": "Q756712",
+      "era": "c. 1350 to 1570",
+      "room": "1400-1600",
+      "summary": "Zen monks brought Chinese ink painting to Japan, and in the Muromachi period painter-monks such as Josetsu, Shūbun and Sesshū made it their own: misty landscapes and Zen riddles in black ink on paper, painted in temples and for the shogun's circle.",
+      "cues": [
+        "Black ink only, or with the faintest wash of colour",
+        "Tall hanging scrolls with craggy cliffs, pines and tiny temples or huts",
+        "Blank paper standing for mist, water and sky",
+        "Bold, angular strokes, sometimes splashed almost abstractly",
+        "Poems by Zen monks written above the painting"
+      ],
+      "mistakes": [
+        { "vs": "Song dynasty painting", "text": "These Japanese monks studied Song masters closely. Look for sharper, more angular strokes and tall, narrow compositions crowned with inscriptions." },
+        { "vs": "Kanō School", "text": "Kanō painters grew out of this tradition but worked big, on screens and sliding doors, often with gold and colour." }
+      ],
+      "works": [
+        { "file": "Sesshû Tôyô - Winter Landscape - Google Art Project.jpg", "title": "Winter Landscape", "artist": "Sesshū Tōyō", "year": 1470 },
+        { "file": "Hyônen zu by Josetsu.jpg", "title": "Catching a Catfish with a Gourd", "artist": "Josetsu", "year": 1415 },
+        { "file": "Shubun - Reading in a Bamboo Grove detail.jpg", "title": "Reading in a Bamboo Grove (detail)", "artist": "Tenshō Shūbun", "year": 1446 },
+        { "file": "Sesshu - Haboku-Sansui.jpg", "title": "Splashed-Ink Landscape", "artist": "Sesshū Tōyō", "year": 1495 }
+      ]
     },
     {
       "movement": "Q252801",
@@ -540,23 +698,6 @@
         { "vs": "Wu School", "text": "Wu painters worked in ink on small scrolls for private enjoyment. Kanō screens are big, public and often blaze with colour and gold." }
       ],
       "works": ["Q81818937", "Q20982926", "Q44461289", "Q20880892"]
-    },
-    {
-      "movement": "Q1404472",
-      "era": "c. 1400 to 1600",
-      "room": "1400-1600",
-      "summary": "The broad umbrella for Italian painting from Masaccio to Titian: a revival of classical ideals, convincing space and the dignified human figure.",
-      "cues": [
-        "Balanced, often triangular compositions",
-        "Idealised faces and anatomy modelled with light and shade",
-        "Landscapes or architecture in perspective behind the figures",
-        "Madonnas, saints and portraits of wealthy patrons"
-      ],
-      "mistakes": [
-        { "vs": "Early vs High Renaissance", "text": "This label covers both. Crisp outlines and slightly stiff figures suggest Early; forms melting softly into shadow suggest High." },
-        { "vs": "Northern Renaissance", "text": "Painters north of the Alps favour minute surface detail over idealised anatomy." }
-      ],
-      "works": ["Q12418", "Q1217213", "Q23915", "Q3224308", "Q2378567"]
     },
     {
       "movement": "Q1474884",
@@ -587,7 +728,7 @@
         "Crowded landscapes of jagged rocks and German towns"
       ],
       "mistakes": [
-        { "vs": "Italian Renaissance", "text": "Italian figures are fuller and softer, with less emphasis on line." },
+        { "vs": "High Renaissance", "text": "Italian figures are fuller and softer, with less emphasis on line." },
         { "vs": "Early Netherlandish painting", "text": "Similar detail, but calmer, stiller figures; German work is more linear and restless." }
       ],
       "works": ["Q2546309", "Q2628761", "Q664038", "Q2805058", "Q3235872"]
@@ -639,9 +780,16 @@
       ],
       "mistakes": [
         { "vs": "Early Netherlandish painting", "text": "A century earlier, mostly devotional and set in small, still rooms." },
-        { "vs": "Italian Renaissance", "text": "Italians idealise, while Northern painters observe ordinary, sometimes ugly, life." }
+        { "vs": "High Renaissance", "text": "Italians idealise, while Northern painters observe ordinary, sometimes ugly, life." }
       ],
-      "works": ["Q500985", "Q533619", "Q603751", "Q776175", "Q4310527", "Q15293656"]
+      "works": [
+        "Q500985",
+        "Q533619",
+        "Q4310527",
+        { "file": "Quinten Massijs (I) - The Moneylender and his Wife - WGA14281.jpg", "title": "The Moneylender and his Wife", "artist": "Quentin Matsys", "year": 1514 },
+        { "file": "Crossing the River Styx.jpg", "title": "Landscape with Charon Crossing the Styx", "artist": "Joachim Patinir", "year": 1520 },
+        { "id": "Q7447985", "title": "Self-Portrait at the Easel" }
+      ]
     },
     {
       "movement": "Q37853",
@@ -689,7 +837,7 @@
         "Bold asymmetry, with empty space as part of the design"
       ],
       "mistakes": [
-        { "vs": "Kanō school", "text": "Kanō painting is built on firm ink outlines and Chinese themes. Rinpa drops the outlines and turns Japanese seasonal flowers into pattern." },
+        { "vs": "Kanō School", "text": "Kanō painting is built on firm ink outlines and Chinese themes. Rinpa drops the outlines and turns Japanese seasonal flowers into pattern." },
         { "vs": "Art Nouveau", "text": "Art Nouveau borrowed Rinpa's flat, flowing plants, but uses curling whiplash lines and is usually a poster, print or decorative object from around 1900." }
       ],
       "works": ["Q105086910", "Q28154824", "Q31892412", "Q43603464", "Q48389039"]
@@ -707,7 +855,7 @@
       ],
       "mistakes": [
         { "vs": "Wu School", "text": "Nanga painters copied the Wu School's ideals, but their brushwork is looser and quirkier, with Japanese seals and signatures." },
-        { "vs": "Kanō school", "text": "Kanō painters were official, trained in strict workshop models, often on gold. Nanga painters were amateurs by choice, working small and personal." }
+        { "vs": "Kanō School", "text": "Kanō painters were official, trained in strict workshop models, often on gold. Nanga painters were amateurs by choice, working small and personal." }
       ],
       "works": [
         { "id": "Q60477436", "file": "Ike Taiga - Spring Landscape - 1997.114 - Cleveland Museum of Art.jpg", "title": "Spring Landscape", "artist": "Ike no Taiga", "year": 1758 },
@@ -1019,6 +1167,28 @@
         { "file": "Siapo mamanu (tapa cloth) - Google Art Project.jpg", "title": "Siapo Mamanu, Samoa", "artist": "", "year": 1895 },
         { "file": "Barkcloth (Kapa moe) LACMA M.2010.106.jpg", "title": "Kapa Moe, Hawai'i", "artist": "", "year": 1880 },
         { "file": "Masi (barkcloth) from Fiji, Honolulu Museum of Art.JPG", "title": "Masi, Fiji", "artist": "" }
+      ]
+    },
+    {
+      "movement": "Q4850940",
+      "era": "c. 1700 to today",
+      "room": "1800-1860",
+      "summary": "In the village of Kamasan, painters working for the Balinese courts and temples told Hindu epics on long cloths and ceilings, in the flat style of wayang shadow puppets. The same style covers the ceiling of the Kerta Gosa hall of justice in Klungkung.",
+      "cues": [
+        "Figures in strict profile like shadow puppets, with ornate headdresses",
+        "Earthy reds, ochres, blues and black on cotton cloth",
+        "Scenes packed edge to edge, with flame-like clouds and rocks as fillers",
+        "Gods, heroes and demons from the Ramayana and the Mahabharata"
+      ],
+      "mistakes": [
+        { "vs": "Rajput painting", "text": "Rajput pages also tell Hindu epics, but small, on paper, against flat coloured grounds. Balinese cloths are crowded from edge to edge with puppet-like figures." },
+        { "vs": "Thangka", "text": "A thangka centres on one calm deity. A Balinese cloth tells a busy story across many scenes." }
+      ],
+      "works": [
+        { "file": "Sumanasāntaka.jpg", "title": "Scenes from the Sumanasāntaka", "artist": "", "year": 1833 },
+        { "file": "Adiparwa (I Ketut Gedé).jpg", "title": "Scenes from the Adiparwa", "artist": "I Ketut Gedé", "year": 1890 },
+        { "file": "Smaradahana (I Ketut Gedé).jpg", "title": "Scenes from the Smaradahana", "artist": "I Ketut Gedé", "year": 1890 },
+        { "file": "Bedawang Nala (I Ketut Gedé).jpg", "title": "Bedawang Nala, the cosmic turtle", "artist": "I Ketut Gedé", "year": 1890 }
       ]
     },
     {
@@ -1346,7 +1516,7 @@
         "Figures floating on a plain ground, with no horizon"
       ],
       "mistakes": [
-        { "vs": "Tapa (barkcloth)", "text": "Tapa is bark beaten into cloth and stamped with repeating patterns. Aboriginal bark paintings are painted directly on a flattened sheet of bark, with animals and ancestral beings." },
+        { "vs": "Tapa", "text": "Tapa is bark beaten into cloth and stamped with repeating patterns. Aboriginal bark paintings are painted directly on a flattened sheet of bark, with animals and ancestral beings." },
         { "vs": "Ledger art", "text": "Plains ledger art shows warriors and horses in crayon on account-book pages. Aboriginal painting uses ochres and cross-hatching, and McRae's drawings are black silhouettes." }
       ],
       "works": [
@@ -1379,6 +1549,41 @@
         { "file": "Aleksey Savrasov - Грачи прилетели - Google Art Project.jpg", "id": "Q1993685", "title": "The Rooks Have Returned", "artist": "Alexei Savrasov", "year": 1871 },
         { "file": "Ilya Repin Unexpected visitors.jpg", "id": "Q11791202", "title": "They Did Not Expect Him", "artist": "Ilya Repin", "year": 1888 }
       ]
+    },
+    {
+      "movement": "Q574985",
+      "era": "c. 1855 to 1880",
+      "room": "1860-1900",
+      "summary": "Tuscan painters who met at the Caffè Michelangiolo in Florence rejected academic polish and built their pictures from patches (macchie) of light and shade, often painting outdoors. They painted soldiers of Italian unification, sunlit walls and quiet domestic moments.",
+      "cues": [
+        "Flat patches of colour with sharp contrasts of sun and shadow",
+        "Small, often wide panels painted outdoors",
+        "White walls, dusty roads and the Tuscan coast under strong sunlight",
+        "Soldiers, peasants and middle-class women in everyday moments"
+      ],
+      "mistakes": [
+        { "vs": "Impressionism", "text": "Both painted outdoors a few years apart. The Macchiaioli build solid blocks of light and shadow, while the Impressionists break colour into small flickering strokes." },
+        { "vs": "Realism", "text": "Courbet's Realism is earthy, dark and heavily painted. Macchiaioli pictures are smaller, brighter and built from flat patches of light." }
+      ],
+      "works": ["Q3821139", "Q3797482", "Q3795097", "Q112126308", "Q114678548"]
+    },
+    {
+      "movement": "Q1232633",
+      "era": "c. 1860 to 1900",
+      "room": "1860-1900",
+      "summary": "Painters in The Hague, led by Jozef Israëls, the Maris brothers and Anton Mauve, painted the Dutch coast, polders and fishing villages in soft grey light. Critics called it the grey school, and its quiet realism shaped the young Van Gogh.",
+      "cues": [
+        "Silvery grey skies filling much of the picture",
+        "The beach at Scheveningen, fishing boats, windmills, canals and polders",
+        "Muted greys, browns and greens with loose, atmospheric brushwork",
+        "Humble fishermen and farm workers, often in hard times"
+      ],
+      "mistakes": [
+        { "vs": "Barbizon School", "text": "The Hague painters learned from Barbizon, but swapped French forests for flat Dutch land, wide skies and the sea, in a cooler grey palette." },
+        { "vs": "Impressionism", "text": "Impressionists use bright, broken colour and sunshine. Hague painters stay muted, grey and moody." },
+        { "vs": "Dutch Golden Age", "text": "The same kind of landscape two centuries later, painted loosely and for atmosphere rather than crisp detail." }
+      ],
+      "works": ["Q13099109", { "id": "Q17328107", "title": "The Trekvliet near Rijswijk" }, { "id": "Q17324244", "title": "In the Month of July" }, "Q17323850", "Q17324912"]
     },
     {
       "movement": "Q40415",
@@ -1515,7 +1720,7 @@
       ],
       "mistakes": [
         { "vs": "Academic art", "text": "Paints myths clearly and literally; Symbolism makes them strange and ambiguous." },
-        { "vs": "Pre-Raphaelite Brotherhood", "text": "Shares the themes but is sharper and more naturalistic." }
+        { "vs": "Pre-Raphaelites", "text": "Shares the themes but is sharper and more naturalistic." }
       ],
       "works": [
         "Q6314660",
@@ -1672,7 +1877,7 @@
         "A velvety cut-pile surface, like a short carpet"
       ],
       "mistakes": [
-        { "vs": "Tapa (barkcloth)", "text": "Tapa is beaten bark with stencilled patterns. Kuba cloth is woven raffia with embroidered, often velvety patterns." },
+        { "vs": "Tapa", "text": "Tapa is beaten bark with stencilled patterns. Kuba cloth is woven raffia with embroidered, often velvety patterns." },
         { "vs": "Abstract art", "text": "The bold geometry looks modern, and modern painters admired it, but Kuba cloth is embroidered palm fibre, a royal tradition centuries old." }
       ],
       "works": [

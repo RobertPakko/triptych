@@ -1,6 +1,7 @@
 {
   "$comment": "Hand-curated rules applied on top of Wikidata's movements. synonyms: alias QID -> canonical QID (alias disappears from the autocomplete; guessing the canonical name counts for either). parents: QID -> broader QIDs that are also accepted as a correct guess. exclude: QIDs removed from the autocomplete (not art movements, or too vague to be a fair answer). rename: nicer display names. inherit: artist QID -> movement QID, read by npm run data:fetch, for artists tagged with several movements whose untagged works should still inherit one (Hokusai is also tagged Japonisme and Kasei culture, but his prints are ukiyo-e). include: movements to add to the autocomplete although Wikidata does not list them as art movements (mostly cultures, such as Ancient Egypt), so the museum and artistless rounds can use them; each needs a name, so give it a rename.",
   "synonyms": {
+    "Q502740": "Q134178",
     "Q808561": "Q37853",
     "Q577147": "Q14378",
     "Q2642826": "Q10857409",
@@ -75,7 +76,7 @@
   "exclude": ["Q186030", "Q38166", "Q878985", "Q971480", "Q1246516", "Q47783", "Q1125039", "Q10998", "Q17045081", "Q46158", "Q47942", "Q102932", "Q214127", "Q466887", "Q877637", "Q4774335", "Q5128310", "Q840829", "Q2300756", "Q3347056", "Q186363", "Q1513688", "Q54111", "Q236122", "Q11811815", "Q388587"],
   "rename": {
     "Q503708": "Nabis",
-    "Q17001345": "Arab miniature",
+    "Q17001345": "Arab painting",
     "Q1251541": "Islamic carpets",
     "Q1998617": "Russian icons",
     "Q916651": "Thangka",
@@ -140,7 +141,17 @@
     "Q2688661": "Ethiopian",
     "Q2988788": "Rajput painting",
     "Q3108623": "Cusco School",
-    "Q972724": "Tapa (barkcloth)",
+    "Q972724": "Tapa",
+    "Q184814": "Pre-Raphaelites",
+    "Q252801": "Kanō School",
+    "Q1378978": "Cretan School",
+    "Q134178": "Minoan",
+    "Q28035292": "Assyrian",
+    "Q683729": "Armenian manuscripts",
+    "Q5475328": "Yuan literati painting",
+    "Q756712": "Muromachi ink painting",
+    "Q248101": "Benin Bronzes",
+    "Q4850940": "Balinese painting",
     "Q948504": "Bengal School",
     "Q612118": "Insular",
     "Q597365": "Yamato-e",
@@ -150,7 +161,7 @@
     "Q1811620": "Ledger art",
     "Q17108881": "Kuba cloth"
   },
-  "include": ["Q318394", "Q1747689", "Q211884", "Q3122657", "Q1626940", "Q2864582", "Q7462", "Q678664", "Q268639", "Q2688661", "Q2988788", "Q3108623", "Q972724", "Q948504", "Q612118", "Q597365", "Q1187814", "Q2928221", "Q6352595", "Q1811620", "Q17108881", "Q646420", "Q1001041", "Q46805", "Q861297", "Q2864726", "Q6981670", "Q1428368", "Q982897", "Q1858590", "Q3148893", "Q842183", "Q17001345", "Q1251541", "Q1998617", "Q916651", "Q12199969", "Q683010", "Q420716"],
+  "include": ["Q318394", "Q1747689", "Q211884", "Q3122657", "Q1626940", "Q2864582", "Q7462", "Q678664", "Q268639", "Q2688661", "Q2988788", "Q3108623", "Q972724", "Q948504", "Q612118", "Q597365", "Q1187814", "Q2928221", "Q6352595", "Q1811620", "Q17108881", "Q646420", "Q1001041", "Q46805", "Q861297", "Q2864726", "Q6981670", "Q1428368", "Q982897", "Q1858590", "Q3148893", "Q842183", "Q17001345", "Q1251541", "Q1998617", "Q916651", "Q12199969", "Q683010", "Q420716", "Q134178", "Q28035292", "Q683729", "Q5475328", "Q756712", "Q248101", "Q4850940", "Q574985"],
   "inherit": {
     "Q5586": "Q185905",
     "Q360978": "Q185905",

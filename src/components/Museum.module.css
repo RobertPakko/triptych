@@ -95,6 +95,48 @@
   line-height: 1.1;
 }
 
+/* The entrance hall: one piece on a dim rock-coloured wall, before the rooms. */
+.hall {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+  padding: 28px 20px;
+  background:
+    radial-gradient(ellipse 70% 90% at 50% 45%, rgb(255 220 170 / 0.16), transparent 70%),
+    #3b2f27;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.15);
+}
+
+.hallPiece {
+  all: unset;
+  display: block;
+  width: min(180px, 45%);
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.45);
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.hallPiece:hover {
+  filter: brightness(1.08);
+}
+
+.hallPiece:active {
+  transform: scale(0.98);
+}
+
+.hallPiece:focus-visible {
+  outline: 3px solid #f3dc95;
+  outline-offset: 4px;
+}
+
+.hallPiece img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
 .entrance {
   margin: 0 0 8px;
   padding-left: 16px;
