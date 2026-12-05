@@ -17,7 +17,7 @@
     "cues": [
       "The indomitable human spirit",
       "A spark of creative genius",
-      "The desire to see others deeply and be seen in turn"
+      "The desire to see others and be seen"
     ],
     "works": [
       { "file": "Open hand stencil on ceiling - Google Art Project.jpg", "title": "Open hand stencil on a rock shelter ceiling, Australia", "artist": "", "year": -7000 },
@@ -168,7 +168,7 @@
         "Every inch filled: flying spirits, flowers, palaces and rows of worshippers"
       ],
       "mistakes": [
-        { "vs": "Song dynasty painting", "text": "Song painters worked in ink on silk scrolls, mostly landscapes. Cave murals are painted on rock in strong colour, and they are about the Buddha and his heavens." },
+        { "vs": "Song dynasty", "text": "Song painters worked in ink on silk scrolls, mostly landscapes. Cave murals are painted on rock in strong colour, and they are about the Buddha and his heavens." },
         { "vs": "Byzantine", "text": "Byzantine murals also show holy figures with halos, but in Christian scenes on gold. Cave murals show Buddhas and bodhisattvas with jewellery, bare shoulders and swaying poses." }
       ],
       "works": [
@@ -237,7 +237,7 @@
         "Bands of golden mist dividing scenes, in bright mineral colour"
       ],
       "mistakes": [
-        { "vs": "Song dynasty painting", "text": "Song painters favoured ink landscapes on hanging scrolls. Yamato-e tells Japanese stories in bright colour, with crowds and architecture." },
+        { "vs": "Song dynasty", "text": "Song painters favoured ink landscapes on hanging scrolls. Yamato-e tells Japanese stories in bright colour, with crowds and architecture." },
         { "vs": "Rinpa", "text": "Rinpa borrowed Yamato-e's colour and gold, but turned nature into bold, flat pattern on screens. Yamato-e is narrative, with many small figures." }
       ],
       "works": [
@@ -375,7 +375,7 @@
       ],
       "mistakes": [
         { "vs": "Proto-Renaissance", "text": "Giotto's figures are heavy and solid. Gothic figures are slender and elegant, more decorative than weighty." },
-        { "vs": "Early Netherlandish painting", "text": "Van Eyck's generation painted in oil, with real light and texture. Gothic panels use gold grounds and flatter tempera colour." }
+        { "vs": "Early Netherlandish", "text": "Van Eyck's generation painted in oil, with real light and texture. Gothic panels use gold grounds and flatter tempera colour." }
       ],
       "works": [
         { "id": "Q979440", "file": "Simone Martini — Annunciation with St. Margaret and St. Ansanus.jpg", "title": "Annunciation with Saints Margaret and Ansanus", "artist": "Simone Martini", "year": 1333 },
@@ -397,7 +397,7 @@
         "A private, understated mood rather than grandeur"
       ],
       "mistakes": [
-        { "vs": "Song dynasty painting", "text": "Song landscapes are monumental and misty, often on silk. Yuan scholars work on paper, with drier, more personal brushwork and their own poems." },
+        { "vs": "Song dynasty", "text": "Song landscapes are monumental and misty, often on silk. Yuan scholars work on paper, with drier, more personal brushwork and their own poems." },
         { "vs": "Wu School", "text": "The Wu painters of Ming Suzhou copied the Yuan masters on purpose. Their work is usually more colourful, fuller and more polished." }
       ],
       "works": [
@@ -478,7 +478,7 @@
         "Slender figures with round faces and turbans wound around a red baton"
       ],
       "mistakes": [
-        { "vs": "Mughal painting", "text": "Mughal artists trained with Persian masters but added shading, real portraits and Indian subjects. Persian pages are flatter and more patterned, with fairytale landscapes." },
+        { "vs": "Mughal", "text": "Mughal artists trained with Persian masters but added shading, real portraits and Indian subjects. Persian pages are flatter and more patterned, with fairytale landscapes." },
         { "vs": "Ottoman miniature", "text": "Ottoman painters favoured history: sieges, parades and sultans, in plainer, bolder colour with fewer patterns and simpler landscapes." }
       ],
       "works": [
@@ -524,7 +524,7 @@
       ],
       "mistakes": [
         { "vs": "Persian miniature", "text": "Persian painters illustrate poems, with lush patterned gardens and tiled palaces. Ottoman painters illustrate history, plainer and more matter of fact." },
-        { "vs": "Mughal painting", "text": "Mughal painting has softer shading and realistic faces, with Indian dress and landscapes. Ottoman figures are flatter and more schematic." }
+        { "vs": "Mughal", "text": "Mughal painting has softer shading and realistic faces, with Indian dress and landscapes. Ottoman figures are flatter and more schematic." }
       ],
       "works": [
         { "id": "Q7646467", "file": "Mock battle from the 1582 festivities from the Surname‑i Hümayun.jpg", "title": "Mock Battle, from the Surname-i Hümayun", "artist": "Nakkaş Osman", "year": 1583 },
@@ -673,7 +673,7 @@
         "Poems by Zen monks written above the painting"
       ],
       "mistakes": [
-        { "vs": "Song dynasty painting", "text": "These Japanese monks studied Song masters closely. Look for sharper, more angular strokes and tall, narrow compositions crowned with inscriptions." },
+        { "vs": "Song dynasty", "text": "These Japanese monks studied Song masters closely. Look for sharper, more angular strokes and tall, narrow compositions crowned with inscriptions." },
         { "vs": "Kanō School", "text": "Kanō painters grew out of this tradition but worked big, on screens and sliding doors, often with gold and colour." }
       ],
       "works": [
@@ -729,7 +729,7 @@
         "Grand feasts and crowded architecture under Venetian skies"
       ],
       "mistakes": [
-        { "vs": "Florentine High Renaissance", "text": "Florence and Rome prized drawing and clear contour; Venice prized colour and atmosphere. Look for loose, warm handling rather than sculptural line." },
+        { "vs": "High Renaissance", "text": "Florence and Rome prized drawing and clear contour; Venice prized colour and atmosphere. Look for loose, warm handling rather than sculptural line." },
         { "vs": "Mannerism", "text": "Late Venetians like Tintoretto share its drama, but keep the rich colour and painterly brushwork." }
       ],
       "works": ["Q727875", "Q930137", "Q1206860", "Q185255", "Q2472983", "Q2269343"]
@@ -764,7 +764,7 @@
         "Peasants, villages, seasons and proverbs, not just saints"
       ],
       "mistakes": [
-        { "vs": "Early Netherlandish painting", "text": "A generation or two earlier, mostly devotional and set in small, still rooms." },
+        { "vs": "Early Netherlandish", "text": "A generation or two earlier, mostly devotional and set in small, still rooms." },
         { "vs": "High Renaissance", "text": "Italians idealise, with fuller, softer figures. Northern painters keep a harder line and observe ordinary, sometimes ugly, life." }
       ],
       "works": [
@@ -788,7 +788,7 @@
         "Deep, rich colour and fleshy, energetic bodies"
       ],
       "mistakes": [
-        { "vs": "Renaissance", "text": "Renaissance scenes are balanced and calm; Baroque ones are caught mid-action." },
+        { "vs": "High Renaissance", "text": "High Renaissance scenes are balanced and calm; Baroque ones are caught mid-action." },
         { "vs": "Rococo", "text": "Keeps the curves but swaps drama and dark shadows for pastel playfulness." }
       ],
       "works": ["Q208758", "Q318947", "Q2470123", "Q2653851", "Q644936", "Q7617092"]
@@ -806,7 +806,7 @@
       ],
       "mistakes": [
         { "vs": "Baroque", "text": "Same era and the same dramatic light, but Dutch subjects are secular and modest in scale. Flemish, Spanish and Italian Baroque is grander, more religious and more theatrical." },
-        { "vs": "Early Netherlandish painting", "text": "Shares the love of detail, but is two centuries earlier and almost always religious." }
+        { "vs": "Early Netherlandish", "text": "Shares the love of detail, but is two centuries earlier and almost always religious." }
       ],
       "works": ["Q185372", "Q219831", "Q167605", "Q523974", "Q764831", "Q17319913"]
     },
@@ -863,7 +863,7 @@
       ],
       "mistakes": [
         { "vs": "Orientalism", "text": "Orientalist painters were Europeans picturing the East in oil on canvas. Mughal painting is by Indian court artists, in watercolour and gold on paper." },
-        { "vs": "Early Netherlandish painting", "text": "Both love tiny detail, but Mughal pages are flat watercolour with patterned borders, not oil panels with deep shadows." }
+        { "vs": "Early Netherlandish", "text": "Both love tiny detail, but Mughal pages are flat watercolour with patterned borders, not oil panels with deep shadows." }
       ],
       "works": [
         { "file": "Bichitr - Jahangir Preferring a Sufi Shaikh to Kings, from the St. Petersburg album - Google Art Project.jpg", "title": "Jahangir Preferring a Sufi Shaikh to Kings", "artist": "Bichitr", "year": 1615 },
@@ -885,7 +885,7 @@
         "Rows of stylised trees and a strip of sky along the top"
       ],
       "mistakes": [
-        { "vs": "Mughal painting", "text": "Mughal court painting is more naturalistic, with shading, portraits of real courtiers and histories. Rajput painting is flatter and bolder, devoted to Krishna, poetry and music." },
+        { "vs": "Mughal", "text": "Mughal court painting is more naturalistic, with shading, portraits of real courtiers and histories. Rajput painting is flatter and bolder, devoted to Krishna, poetry and music." },
         { "vs": "Persian miniature", "text": "Persian pages are crowded with patterns and gold. Rajput painting uses broad fields of colour and Hindu subjects." }
       ],
       "works": [
@@ -909,7 +909,7 @@
       ],
       "mistakes": [
         { "vs": "Buddhist cave murals", "text": "Cave murals are painted on rock walls and are much older. Thangkas are portable paintings on cloth, with tighter symmetry and stricter rules." },
-        { "vs": "Rajput painting", "text": "Rajput painters told stories of gods and kings in landscapes. Thangkas are icons for meditation, arranged around a central deity with little sense of place." }
+        { "vs": "Rajput", "text": "Rajput painters told stories of gods and kings in landscapes. Thangkas are icons for meditation, arranged around a central deity with little sense of place." }
       ],
       "works": [
         { "file": "Amitayus Buddha in His Paradise.jpg", "title": "Amitayus Buddha in His Paradise", "artist": "", "year": 1700 },
@@ -1058,8 +1058,8 @@
         "Mughal precision with European shading and perspective"
       ],
       "mistakes": [
-        { "vs": "Mughal painting", "text": "Mughal miniatures are small and jewel-like, made for emperors, with gold borders and opaque colour. Company paintings use thinner watercolour and record everyday India for British patrons." },
-        { "vs": "Kalighat painting", "text": "Kalighat painters sold bold, fast pictures of gods to pilgrims. Company painters worked slowly and precisely, documenting what they saw." }
+        { "vs": "Mughal", "text": "Mughal miniatures are small and jewel-like, made for emperors, with gold borders and opaque colour. Company paintings use thinner watercolour and record everyday India for British patrons." },
+        { "vs": "Kalighat", "text": "Kalighat painters sold bold, fast pictures of gods to pilgrims. Company painters worked slowly and precisely, documenting what they saw." }
       ],
       "works": [
         { "file": "Green-Winged-Macaw.jpg", "title": "Green-winged Macaw", "artist": "Shaikh Zain al-Din", "year": 1780 },
@@ -1166,7 +1166,7 @@
         "Gods, heroes and demons from the Ramayana and the Mahabharata"
       ],
       "mistakes": [
-        { "vs": "Rajput painting", "text": "Rajput pages also tell Hindu epics, but small, on paper, against flat coloured grounds. Balinese cloths are crowded from edge to edge with puppet-like figures." },
+        { "vs": "Rajput", "text": "Rajput pages also tell Hindu epics, but small, on paper, against flat coloured grounds. Balinese cloths are crowded from edge to edge with puppet-like figures." },
         { "vs": "Thangka", "text": "A thangka centres on one calm deity. A Balinese cloth tells a busy story across many scenes." }
       ],
       "works": [
@@ -1432,7 +1432,7 @@
         "Hindu gods and goddesses, or cats, dandies and courtesans"
       ],
       "mistakes": [
-        { "vs": "Rajput painting", "text": "Rajput court painters filled whole scenes with landscape and detail. Kalighat painters isolate one or two big figures on blank paper." },
+        { "vs": "Rajput", "text": "Rajput court painters filled whole scenes with landscape and detail. Kalighat painters isolate one or two big figures on blank paper." },
         { "vs": "Bengal School", "text": "Bengal School painters were trained artists using misty washes. Kalighat paintings are fast, bold bazaar pictures with thick outlines." }
       ],
       "works": [
@@ -1459,11 +1459,11 @@
         { "vs": "Hudson River School", "text": "Hudson River painters showed the American West as grand, empty scenery in oil. Ledger drawings show Native life from the inside, on paper and with no landscape." }
       ],
       "works": [
-        { "file": "Ute and Cheyenne battle ledger drawing.jpg", "title": "Ute and Cheyenne Battle", "artist": "", "year": 1880 },
-        { "file": "Kiowa mounted warfare ledger drawing.jpg", "title": "Kiowa Mounted Warfare", "artist": "", "year": 1875 },
-        { "file": "Ledger Drawing MET page100.jpg", "title": "Ledger Drawing, page 100", "artist": "", "year": 1884 },
-        { "file": "Ledger Drawing - Cheyenne warriors fighting Mexican Lancers.jpg", "title": "Cheyenne Warriors Fighting Mexican Lancers", "artist": "Hubble Big Horse", "year": 1903 },
-        { "file": "Ledger Drawing MET page110detail2.jpg", "title": "Ledger Drawing, page 110 (detail)", "artist": "", "year": 1884 }
+        { "file": "Blackhawk-spiritbeing.jpg", "title": "Vision of Riding a Buffalo-Eagle", "artist": "Black Hawk", "year": 1880 },
+        { "file": "At the Sand Creek Massacre, 1874-1875.jpg", "title": "At the Sand Creek Massacre", "artist": "Howling Wolf", "year": 1875 },
+        { "file": "Bear’s Heart, “Cheyennes Among the Buffalo” (1875).jpg", "title": "Cheyennes Among the Buffalo", "artist": "Bear's Heart", "year": 1875 },
+        { "file": "Horse and Rider (Henderson Ledger Artist A) MET DP258293.jpg", "title": "Horse and Rider (Henderson Ledger)", "artist": "", "year": 1882 },
+        { "file": "Ledger-sm2.jpg", "title": "Kiowa Battle Scene", "artist": "", "year": 1874 }
       ]
     },
     {
@@ -1664,7 +1664,8 @@
       ],
       "mistakes": [
         { "vs": "Impressionism", "text": "Records what the eye sees in a moment, with soft, broken strokes. Post-Impressionism adds swirling energy, solid geometry or symbolic colour." },
-        { "vs": "Fauvism and Expressionism", "text": "Push the same ideas further, with colour that abandons nature entirely." }
+        { "vs": "Fauvism", "text": "The Fauves push the same bold colour further, until it abandons nature entirely: green faces, red trees." },
+        { "vs": "Expressionism", "text": "Expressionists push the distortion further, bending shapes and colour to show fear or anguish rather than what they saw." }
       ],
       "works": [{ "id": "Q45585", "file": "Vincent van Gogh Starry Night.jpg", "title": "The Starry Night", "artist": "Vincent van Gogh", "year": 1889 }, "Q1025704", "Q682750", "Q890678", "Q3607521", "Q3873324"]
     },
@@ -1680,7 +1681,7 @@
         "High viewpoints and cropped scenes borrowed from Japanese prints"
       ],
       "mistakes": [
-        { "vs": "Pont-Aven", "text": "Pont-Aven paints Breton peasants with dark outlines. The Nabis stay in Paris homes and gardens, and melt figures into pattern instead of outlining them." },
+        { "vs": "Pont-Aven School", "text": "Pont-Aven paints Breton peasants with dark outlines. The Nabis stay in Paris homes and gardens, and melt figures into pattern instead of outlining them." },
         { "vs": "Impressionism", "text": "Impressionists catch outdoor light with broken brushwork; the Nabis flatten everything into decoration." }
       ],
       "works": [
@@ -1840,7 +1841,7 @@
       ],
       "mistakes": [
         { "vs": "Nihonga", "text": "The two were friends: Bengal painters learned the wash technique from Japanese Nihonga artists. Bengal School subjects are Indian, and the colour is earthier." },
-        { "vs": "Mughal painting", "text": "Bengal painters quoted Mughal miniatures, but with blurred, misty washes instead of crisp detail and bright opaque colour." }
+        { "vs": "Mughal", "text": "Bengal painters quoted Mughal miniatures, but with blurred, misty washes instead of crisp detail and bright opaque colour." }
       ],
       "works": [
         { "id": "Q4901133", "file": "Bharat Mata by Abanindranath Tagore.jpg", "title": "Bharat Mata", "artist": "Abanindranath Tagore", "year": 1905 },
@@ -2084,7 +2085,8 @@
         "Titles like Composition or Improvisation"
       ],
       "mistakes": [
-        { "vs": "Suprematism and De Stijl", "text": "Geometric branches of abstraction with strict rules: floating shapes, or a right-angled grid." },
+        { "vs": "Suprematism", "text": "A geometric branch of abstraction with strict rules: flat coloured shapes floating on a white ground." },
+        { "vs": "De Stijl", "text": "Another strict geometric branch: a grid of black lines with blocks of red, yellow and blue." },
         { "vs": "Expressionism", "text": "Distorts the visible world but still shows it." }
       ],
       "works": [

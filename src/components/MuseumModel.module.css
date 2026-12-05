@@ -1,0 +1,290 @@
+/*
+ * The museum model (see MuseumModel.tsx). The scene is a flat board laid back toward the viewer,
+ * with floors on it and walls folded up from their edges. Everything inside keeps its 3D
+ * (preserve-3d), so the browser sorts what is in front of what and clicks land on the room under
+ * the pointer.
+ */
+
+.box {
+  /* How far the model is laid back from facing the viewer. Signs undo it. */
+  --tilt: 50deg;
+  position: relative;
+  width: 100%;
+  /* Only the model itself takes clicks, not the empty box around it. */
+  pointer-events: none;
+  /* The stage is far bigger than the model on it; don't let it widen the page. */
+  overflow: clip;
+  overflow-clip-margin: 24px;
+}
+
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  perspective: 1600px;
+  perspective-origin: 50% 30%;
+}
+
+.scene {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(var(--tilt));
+}
+
+.scene * {
+  transform-style: preserve-3d;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- The board ---------- */
+
+.board,
+.boardStrip,
+.boardEdge {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+}
+
+.board {
+  top: 0;
+  background: radial-gradient(circle at 50% 100%, #d6c8ae, #c3b398);
+}
+
+.boardStrip {
+  background: #d3c4a9;
+}
+
+/* The board's front edge, facing the viewer. */
+.boardEdge {
+  transform-origin: top;
+  transform: rotateX(-90deg);
+  background: linear-gradient(#b3a286, #9b8a6f);
+}
+
+/* ---------- Rooms ---------- */
+
+/* Just above the board, so the two never fight over the same plane. */
+.floorLevel {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(2px);
+  pointer-events: none;
+}
+
+/* Turns a room into its place in the fan, about the antechamber's centre. */
+.turn {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: rotateZ(var(--a));
+}
+
+.room {
+  all: unset;
+  position: absolute;
+  box-sizing: border-box;
+  cursor: pointer;
+  pointer-events: auto;
+  transform-style: preserve-3d;
+  transition: transform 200ms ease;
+}
+
+.room:hover,
+.room:focus-visible {
+  transform: translateZ(12px);
+}
+
+.room:active {
+  transform: translateZ(6px);
+}
+
+.floor {
+  position: absolute;
+  inset: 0;
+  --grid: rgb(0 0 0 / 0.06);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 12px 12px,
+    color-mix(in srgb, var(--wall) 78%, #e6d6b8);
+}
+
+.room:hover .floor {
+  filter: brightness(1.1);
+}
+
+.room:focus-visible .floor {
+  filter: brightness(1.15);
+}
+
+.room[aria-current] .floor {
+  filter: brightness(1.12) saturate(1.1);
+}
+
+.backWall,
+.innerWall,
+.sideWall,
+.frontWall {
+  position: absolute;
+  background: var(--wall);
+}
+
+.backWall {
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform-origin: top;
+  transform: rotateX(90deg);
+  filter: brightness(1.05);
+}
+
+.innerWall,
+.frontWall {
+  bottom: 0;
+  transform-origin: bottom;
+  transform: rotateX(-90deg);
+  filter: brightness(0.82);
+}
+
+/* A point on the floor's inner corner, turned to run along the slanted edge. */
+.edge {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: rotateZ(var(--e));
+}
+
+.sideWall {
+  bottom: 0;
+}
+
+.sideWall[data-side='left'] {
+  left: 0;
+  transform-origin: left;
+  transform: rotateY(-90deg);
+  filter: brightness(1.15);
+}
+
+.sideWall[data-side='right'] {
+  right: 0;
+  transform-origin: right;
+  transform: rotateY(90deg);
+  filter: brightness(0.9);
+}
+
+/* The antechamber: warm stone, half round, with the front door. */
+.ante {
+  --wall: #8a7663;
+}
+
+.anteFloor {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px 0 0;
+  background:
+    radial-gradient(circle at 50% 100%, transparent 0 30%, rgb(255 240 215 / 0.18) 30% 32%, transparent 32%),
+    radial-gradient(circle at 50% 100%, #8b7560, #6b5847);
+}
+
+.ante:hover .anteFloor {
+  filter: brightness(1.12);
+}
+
+.frontWall {
+  left: 0;
+}
+
+/* "Entrance" lettered on the antechamber floor, read from the front door. */
+.anteWord {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-align: center;
+  text-transform: uppercase;
+  color: rgb(255 240 220 / 0.8);
+}
+
+/* ---------- Signs ---------- */
+
+/* Turned back by exactly the room's turn and the board's tilt, so it faces the viewer. */
+.sign {
+  position: absolute;
+  transform-origin: 0 0;
+  transform: translateZ(var(--z)) rotateZ(calc(-1 * var(--a, 0deg))) rotateX(calc(-1 * var(--tilt))) translate(-50%, -100%);
+  pointer-events: none;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 8px;
+}
+
+/* A thin stand down to the floor. */
+.label::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 1.5px;
+  height: 8px;
+  background: rgb(42 36 32 / 0.6);
+}
+
+.dates {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 3px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--tt-ink);
+  background: var(--tt-paper);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+}
+
+.room:hover .dates {
+  background: #fff;
+}
+
+/* The room number in a roundel of the room's colour, as on a gallery guide. */
+.number {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  font-family: var(--mantine-font-family);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--wall-ink);
+  background: var(--wall);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room {
+    transition: none;
+  }
+}
+
+/* On the entrance pillar the signs over the hall's doors do the labelling. */
+.box[data-in-hall] .sign {
+  display: none;
+}

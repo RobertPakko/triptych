@@ -33,7 +33,7 @@ export function MuseumOverlay({ room, onEnter, onMap, onRoom, onOpen, onClose }:
             room={room}
             movements={movements.filter((m) => m.room === room.id)}
             inOverlay
-            onMap={onMap}
+            onEntrance={onMap}
             onRoom={onRoom}
             onOpen={onOpen}
           />

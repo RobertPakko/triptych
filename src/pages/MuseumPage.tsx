@@ -59,7 +59,7 @@ export function MuseumPage() {
         <MuseumRoomView
           room={room}
           movements={movements.filter((m) => m.room === room.id)}
-          onMap={() => (state.fromMap ? navigate(-1) : navigate('/museum', { replace: true }))}
+          onEntrance={() => (state.fromMap ? navigate(-1) : navigate('/museum', { replace: true }))}
           // Next door replaces this room, so Back (and Map) still lead to the map.
           onRoom={(r) => navigate(`/museum/${r.id}`, { replace: true, state: { fromMap: state.fromMap } satisfies NavState })}
           onOpen={(m, img) =>
