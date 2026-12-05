@@ -250,6 +250,29 @@
       ]
     },
     {
+      "movement": "Q17001345",
+      "era": "c. 1180 to 1350",
+      "room": "before-1400",
+      "summary": "Painters in Baghdad, Mosul, Syria and Mamluk Cairo illustrated Arabic books: medical treatises, animal fables and above all the Maqamat of al-Hariri, comic tales of a silver-tongued rogue. Yahya al-Wasiti's 1237 copy fills its pages with camels, caravans, mosques and lively crowds.",
+      "cues": [
+        "Pages of Arabic script with pictures set into the text",
+        "Lively crowds of men in turbans and long robes, with big gesturing hands",
+        "Flat gold or plain paper backgrounds, with a strip of ground and a few plants",
+        "Camels, horses, banners and trumpets, tents, ships and libraries"
+      ],
+      "mistakes": [
+        { "vs": "Persian miniature", "text": "Persian miniatures are later and more refined, with jewel-like landscapes and tiny figures. Arab painting is earlier and earthier, with bigger, livelier figures on plain grounds." },
+        { "vs": "Byzantine", "text": "Byzantine manuscripts show solemn saints on gold. Arab painters drew everyday life (markets, travellers, doctors) with humour." }
+      ],
+      "works": [
+        { "file": "Yahyâ ibn Mahmûd al-Wâsitî 006.jpg", "title": "Caravan with Banners and Trumpets, Maqamat of al-Hariri", "artist": "Yahya al-Wasiti", "year": 1237 },
+        { "file": "A Library in Golden Islamic Age.jpg", "title": "A Library in Basra, Maqamat of al-Hariri", "artist": "Yahya al-Wasiti", "year": 1237 },
+        { "file": "Kitab al-Diryaq palatial scene (detail).jpg", "title": "Palace Scene, Book of Antidotes (detail)", "artist": "", "year": 1199 },
+        { "file": "Harîrî Schefer - BNF Ar5847 f.51.jpg", "title": "Pilgrims' Caravan, Maqamat of al-Hariri", "artist": "Yahya al-Wasiti", "year": 1237 },
+        { "file": "Ägyptischer Maler um 1340 001.jpg", "title": "Mamluk Manuscript Painting", "artist": "", "year": 1340 }
+      ]
+    },
+    {
       "movement": "Q46825",
       "era": "c. 1150 to 1450",
       "room": "before-1400",
@@ -276,7 +299,7 @@
       "movement": "Q979160",
       "era": "c. 1280 to 1400",
       "room": "before-1400",
-      "summary": "Italian painters began to break away from flat, gold-ground Byzantine icons, giving figures weight, emotion and a believable space to stand in. Giotto is its towering name.",
+      "summary": "Italian painters began to break away from flat, gold-ground Byzantine icons, giving figures weight, emotion and a believable space to stand in. Cimabue and Duccio led the way, and Giotto is its towering name.",
       "cues": [
         "Gold-leaf backgrounds and halos, but figures that look solid and heavy",
         "Simple, boxy architecture and rocky, stage-like landscapes",
@@ -287,7 +310,14 @@
         { "vs": "Early Renaissance", "text": "Space here is still shallow and perspective is guessed rather than measured, often with gold backgrounds." },
         { "vs": "Byzantine", "text": "Proto-Renaissance bodies have real weight and volume under their robes, and faces show emotion." }
       ],
-      "works": ["Q2016193", "Q23904", "Q3907498", "Q3276171", { "id": "Q3044873", "title": "Lamentation (The Mourning of Christ)", "year": 1305 }]
+      "works": [
+        "Q2016193",
+        "Q23904",
+        { "id": "Q3044873", "title": "Lamentation (The Mourning of Christ)", "year": 1305 },
+        { "id": "Q1569622", "file": "Cimabue - Maestà di Santa Trinita - Google Art Project.jpg", "title": "Santa Trinita Maestà", "artist": "Cimabue", "year": 1290 },
+        { "file": "Duccio - Maestà - Google Art Project.jpg", "title": "Rucellai Madonna", "artist": "Duccio", "year": 1285 },
+        { "id": "Q3873247", "file": "Nativity of the Virgin (1335-42) by Pietro Lorenzetti.jpg", "title": "Birth of the Virgin", "artist": "Pietro Lorenzetti", "year": 1342 }
+      ]
     },
     {
       "movement": "Q443153",
@@ -392,6 +422,29 @@
       ]
     },
     {
+      "movement": "Q1251541",
+      "era": "c. 1400 to 1700",
+      "room": "1400-1600",
+      "summary": "The great knotted carpets of Safavid Iran, Ottoman Turkey and Mughal India were made in court workshops from painters' designs, with millions of knots each. Europeans prized them so much that they appear in Renaissance paintings, which is why some types are named after Holbein and Lotto.",
+      "cues": [
+        "A large central medallion, often with quarter-medallions in the corners",
+        "Wide borders framing a field of scrolling vines and flowers",
+        "Deep red, indigo and ivory, with every part mirrored",
+        "Sometimes animals, hunters or garden plots woven into the pattern"
+      ],
+      "mistakes": [
+        { "vs": "Navajo weaving", "text": "Navajo blankets are flat-woven with bold stripes and stepped diamonds. Islamic carpets are knotted pile, with curving flowers, medallions and wide borders." },
+        { "vs": "Persian miniature", "text": "The same court painters designed both, so flowers and cloud scrolls look alike. But carpets are pure pattern on a huge scale, with no story or figures in a landscape." }
+      ],
+      "works": [
+        { "file": "The Ardabil Carpet - Google Art Project.jpg", "title": "The Ardabil Carpet", "artist": "Maqsud of Kashan", "year": 1540 },
+        { "file": "'Animal fighting' carpet (MCG T100).jpg", "title": "Animal Combat Carpet", "artist": "", "year": 1550 },
+        { "file": "Star Ushak Carpet MET DP270096.jpg", "title": "Star Ushak Carpet", "artist": "" },
+        { "file": "Carpet - Iran - 16th century - MET - Inventory number 17.120.127.jpg", "title": "Medallion Carpet", "artist": "" },
+        { "file": "Polonaise carpet - Kashan (Iran) - 17th century - MET - Inventory number 31.70.jpg", "title": "Polonaise Carpet", "artist": "" }
+      ]
+    },
+    {
       "movement": "Q2688661",
       "era": "c. 1400 to 1800",
       "room": "1400-1600",
@@ -412,6 +465,29 @@
         { "file": "Ethiopian - Right Diptych Panel with Virgin and Child Flanked by Archangels - Walters 363 - Open.jpg", "title": "Virgin and Child Flanked by Archangels", "artist": "", "year": 1700 },
         { "file": "Ethiopian - John the Evangelist - Walters W850153V - Open Reverse.jpg", "title": "John the Evangelist, from the Gunda Gunde Gospels", "artist": "", "year": 1540 },
         { "id": "Q109413870", "file": "The Crucifixion. From an Ethiopian prayer book (CBL W 942, f.2r).jpg", "title": "The Crucifixion, from an Ethiopian Prayer Book", "artist": "", "year": 1700 }
+      ]
+    },
+    {
+      "movement": "Q1998617",
+      "era": "c. 1100 to 1700",
+      "room": "1400-1600",
+      "summary": "Russia took icon painting from Byzantium and made it its own. In Novgorod and then Moscow, painters such as Theophanes the Greek, Andrei Rublev and Dionisius lightened the colours and lengthened the figures, creating calm, glowing images for church screens.",
+      "cues": [
+        "Paint on wooden panels, with gold or warm yellow backgrounds",
+        "Elongated, weightless figures with small heads and calm faces",
+        "Clear, light colours: vermilion, ochre, pale green and soft blue",
+        "Flat space, with buildings and hills tilting like stage scenery"
+      ],
+      "mistakes": [
+        { "vs": "Byzantine", "text": "Byzantine icons are darker and more solemn, with heavy modelling. Russian icons are brighter and lighter, with slim, gentle figures and clear colour." },
+        { "vs": "Cretan school", "text": "Cretan painters mixed Byzantine icons with Venetian Renaissance touches. Russian icons stay flatter and more stylised, with a lighter palette." }
+      ],
+      "works": [
+        { "file": "Andrey Rublev - Св. Троица - Google Art Project.jpg", "title": "The Trinity", "artist": "Andrei Rublev", "year": 1425 },
+        { "file": "Transfiguration by Feofan Grek from Spaso-Preobrazhensky Cathedral in Pereslavl-Zalessky (15th c, Tretyakov gallery).jpeg", "title": "The Transfiguration", "artist": "Theophanes the Greek", "year": 1403 },
+        { "file": "Descent into Hell by Dionisius and workshop (Ferapontov monastery).jpg", "title": "The Descent into Hell", "artist": "Dionisius", "year": 1502 },
+        { "file": "Saints Athanasios of Athos, Varlaam, and Joasaph. Icon. Novgorod. 24 x 19. From Saint Sophia Cathedral. Novgorod Museum.jpg", "title": "Saints Athanasius, Varlaam and Joasaph (Novgorod)", "artist": "" },
+        { "file": "Icon of Our Lady of the Sign. Novgorod icon-painting school, early replica of 11th cent.original. Tretyakov galley, Russia.jpg", "title": "Our Lady of the Sign (Novgorod)", "artist": "", "year": 1200 }
       ]
     },
     {
@@ -688,6 +764,29 @@
       ]
     },
     {
+      "movement": "Q916651",
+      "era": "c. 1100 to today",
+      "room": "1600-1800",
+      "summary": "Tibetan Buddhist paintings on cotton, mounted in silk so they can be rolled up and carried between monasteries. Painters followed strict measurements for every deity, and used the paintings for teaching and meditation.",
+      "cues": [
+        "One large central figure, ringed by many smaller deities and teachers",
+        "Mandalas: circles within squares within circles, in perfect symmetry",
+        "Fierce, many-armed protectors in flames, or serene Buddhas on lotus thrones",
+        "Rich mineral reds, blues, greens and gold, framed in silk"
+      ],
+      "mistakes": [
+        { "vs": "Buddhist cave murals", "text": "Cave murals are painted on rock walls and are much older. Thangkas are portable paintings on cloth, with tighter symmetry and stricter rules." },
+        { "vs": "Rajput painting", "text": "Rajput painters told stories of gods and kings in landscapes. Thangkas are icons for meditation, arranged around a central deity with little sense of place." }
+      ],
+      "works": [
+        { "file": "Amitayus Buddha in His Paradise.jpg", "title": "Amitayus Buddha in His Paradise", "artist": "", "year": 1700 },
+        { "file": "Yamantaka, Destroyer of the God of Death.jpg", "title": "Yamantaka, Destroyer of the God of Death", "artist": "" },
+        { "file": "Mandala of the Forms of Manjushri, the Bodhisattva of Transcendent Wisdom.jpg", "title": "Mandala of Manjushri", "artist": "", "year": 1375 },
+        { "file": "Arhat Bakula 17h century, khienri style, Rubin coll..jpg", "title": "The Arhat Bakula", "artist": "" },
+        { "file": "Khedrub Geleg Pal Zangpo, thangka, circa 1800.jpg", "title": "Khedrub Geleg Pal Zangpo", "artist": "", "year": 1800 }
+      ]
+    },
+    {
       "movement": "Q3108623",
       "era": "c. 1650 to 1800",
       "room": "1600-1800",
@@ -711,6 +810,29 @@
       ]
     },
     {
+      "movement": "Q12199969",
+      "era": "c. 1710 to 1800",
+      "room": "1600-1800",
+      "summary": "In New Spain (colonial Mexico), painters made sets of pictures that sorted families of mixed Spanish, Indigenous and African descent into named categories, ranked by the colonial order. They show careful portraits, clothes, food and trades, and record how colonial society saw itself.",
+      "cues": [
+        "Family groups: a father, a mother and a child, labelled with a category",
+        "Painted inscriptions naming each mix, often numbered in a series",
+        "Detailed clothes, textiles, food and shop or kitchen settings",
+        "Sometimes all sixteen scenes in a grid on one canvas"
+      ],
+      "mistakes": [
+        { "vs": "Cusco School", "text": "Cusco painters made religious pictures with gold brocade for churches. Casta paintings are secular scenes of everyday family life." },
+        { "vs": "Rococo", "text": "Mexican painters borrowed Rococo's soft colours and elegant clothes, but casta paintings are labelled sets meant to classify people, not to charm." }
+      ],
+      "works": [
+        { "file": "Casta Painting by Luis de Mena.jpg", "title": "Casta Painting with the Virgin of Guadalupe", "artist": "Luis de Mena", "year": 1750 },
+        { "file": "VII. De espanol y morisca, albino (Casta painting) LACMA M.2011.20.1 (1 of 6).jpg", "title": "VII. From Spaniard and Morisca, Albino", "artist": "Juan Patricio Morlete Ruiz", "year": 1760 },
+        { "file": "Castas 04mulata max.jpg", "title": "From Spaniard and Black, Mulatto", "artist": "Miguel Cabrera", "year": 1763 },
+        { "file": "Casta painting all.jpg", "title": "Sixteen Casta Scenes", "artist": "" },
+        { "file": "Castas 15coyote max.jpg", "title": "From Mestizo and Indian, Coyote", "artist": "Miguel Cabrera", "year": 1763 }
+      ]
+    },
+    {
       "movement": "Q1187814",
       "era": "c. 1400 to 1900",
       "room": "1600-1800",
@@ -731,6 +853,29 @@
         { "file": "Shin Yun-bok - A Beautiful Woman - Google Art Project.jpg", "title": "A Beautiful Woman", "artist": "Shin Yun-bok" },
         { "file": "Jeong Seon-Geumgangjeondo.jpg", "title": "General View of the Diamond Mountains", "artist": "Jeong Seon", "year": 1734 },
         { "file": "Hyewon-Ssanggeomdaemu.jpg", "title": "Sword Dance", "artist": "Shin Yun-bok" }
+      ]
+    },
+    {
+      "movement": "Q982897",
+      "era": "c. 1650 to 1900",
+      "room": "1600-1800",
+      "summary": "Cheap, hand-coloured woodcuts and engravings sold at Russian markets and pinned on peasant walls. Lubki told folk tales, saints' lives, jokes and satire, like the mice burying the cat (often read as a jab at Peter the Great), with text carved right into the picture.",
+      "cues": [
+        "Bold black outlines filled with bright, splashy hand colouring",
+        "Blocks of Cyrillic text squeezed in around the figures",
+        "Flat, naive figures: heroes, bears, mermaids, firebirds and mice",
+        "Humour and storytelling, with little sense of depth"
+      ],
+      "mistakes": [
+        { "vs": "Épinal prints", "text": "Épinal prints are neater, stencil-coloured French sheets of soldiers and stories. Lubki are rougher and wilder, with Cyrillic text woven through the picture." },
+        { "vs": "Naïve art", "text": "Naïve painters worked alone in oil. Lubki were mass-produced prints for markets, cut by craftsmen in an old folk tradition." }
+      ],
+      "works": [
+        { "file": "Mice-burying-the-cat.jpg", "title": "The Mice Are Burying the Cat", "artist": "", "year": 1725 },
+        { "file": "BovaLubok.jpg", "title": "Bova Korolevich", "artist": "" },
+        { "file": "Fish-Meduza-lubok.jpg", "title": "The Fish Meduza", "artist": "" },
+        { "file": "Лубок Медведь с козою прохлаждается.jpg", "title": "The Bear and the Goat Making Merry", "artist": "" },
+        { "file": "Lubok alkonost.JPG", "title": "Alkonost, Bird of Paradise", "artist": "" }
       ]
     },
     {
@@ -832,6 +977,29 @@
       "works": ["Q252485", "Q5826309", "Q18210019", "Q59915220", "Q7678417"]
     },
     {
+      "movement": "Q1858590",
+      "era": "c. 1700 to today",
+      "room": "1800-1860",
+      "summary": "Every Chinese New Year, families pasted fresh woodblock prints on their doors and walls for luck. Workshops in towns such as Yangliuqing, Taohuawu and Mianzhu printed door gods to guard the house, chubby children, beauties, opera scenes and wishes for wealth.",
+      "cues": [
+        "Bright, festive colours: red, green, yellow and pink",
+        "Door gods in armour, usually in mirrored pairs",
+        "Plump babies, fish, peaches and other symbols of luck and plenty",
+        "Bold black woodblock outlines filled in by hand or with extra colour blocks"
+      ],
+      "mistakes": [
+        { "vs": "Ukiyo-e", "text": "Japanese ukiyo-e prints are subtle, with delicate lines and layered colour, for city buyers. New Year prints are louder and simpler, made to bring luck to a household." },
+        { "vs": "Shanghai School", "text": "Shanghai School painters made ink paintings for collectors. New Year prints are mass-produced folk images for the holiday." }
+      ],
+      "works": [
+        { "file": "1900s Nianhua The Spirit of the Doors woodblock print.jpg", "title": "The Spirit of the Doors", "artist": "", "year": 1900 },
+        { "file": "Yang Guifei in a Flower Garden, woodblock print.jpg", "title": "Yang Guifei in a Flower Garden", "artist": "" },
+        { "id": "Q41251774", "file": "Mianzhu Dancing beauty with a swallow.jpg", "title": "Dancing Beauty with a Swallow (Mianzhu)", "artist": "", "year": 1930 },
+        { "file": "1900s Nianhua Three Deities colored woodblock print.jpg", "title": "Three Deities", "artist": "", "year": 1900 },
+        { "file": "Wood Block Printing 08.jpg", "title": "Door God", "artist": "" }
+      ]
+    },
+    {
       "movement": "Q972724",
       "era": "c. 1750 to today",
       "room": "1800-1860",
@@ -869,6 +1037,52 @@
         { "vs": "Realism", "text": "Rejected Romantic drama for ordinary, unidealised life." }
       ],
       "works": ["Q29530", "Q1091086", "Q194137", "Q257580", "Q2366825", "Q1133821"]
+    },
+    {
+      "movement": "Q3148893",
+      "era": "c. 1800 to 1900",
+      "room": "1800-1860",
+      "summary": "The Pellerin workshop in Épinal, eastern France, flooded the country with cheap, brightly stencilled prints: Napoleon's soldiers, saints, fairy tales and comic strips. They were so common that \"image d'Épinal\" still means a naive, idealised picture in French.",
+      "cues": [
+        "Crisp woodcut or lithograph outlines with flat stencilled colour",
+        "Bright blue, red, yellow and green, sometimes a little off the lines",
+        "Soldiers, emperors and knights in profile, lined up or on horseback",
+        "Titles in capitals across the top or bottom, sometimes stories told in panels"
+      ],
+      "mistakes": [
+        { "vs": "Lubok", "text": "Russian lubki are rougher, with Cyrillic text crowding the picture. Épinal prints are tidier, with a printed French title and neat stencilled colour." },
+        { "vs": "Romanticism", "text": "Romantic painters made dramatic oil paintings for the Salon. Épinal prints show the same heroes and battles, but as cheap, flat popular prints." }
+      ],
+      "works": [
+        { "file": "Quatre fils Aymon-Epinal-1830.jpg", "title": "The Four Sons of Aymon", "artist": "François Georgin", "year": 1830 },
+        { "file": "Le boeuf gras - Lithographie Chaste - Pellerin 1857.jpg", "title": "The Carnival Ox", "artist": "", "year": 1857 },
+        { "file": "Gardes nationaux, en uniforme de grande tenue. - estampe, image d'Épinal - Georgin - btv1b55001986f.jpg", "title": "National Guards in Full Dress", "artist": "François Georgin", "year": 1831 },
+        { "file": "Ganelon tue le duc Beuves-Epinal-1830.jpg", "title": "Ganelon Kills Duke Beuves", "artist": "François Georgin", "year": 1830 },
+        { "file": "Maréchal de France en grand costume. G.36285.jpg", "title": "Marshal of France in Full Dress", "artist": "François Georgin" }
+      ]
+    },
+    {
+      "movement": "Q683010",
+      "era": "c. 1820 to 1920",
+      "room": "1800-1860",
+      "summary": "After Mexican independence, self-taught painters made small devotional pictures on cheap tin sheets: retablos of saints for home altars, and ex-votos thanking a saint for a rescue, a cure or a safe journey, with the story written underneath.",
+      "cues": [
+        "Small paintings in oil on tin, often with a metallic sheen showing",
+        "A single saint or Virgin, frontal and stiff, with symbols and simple settings",
+        "Ex-votos: a little scene of the disaster, the saint in the sky, and a handwritten note below",
+        "Bright, flat colour and charmingly naive drawing"
+      ],
+      "mistakes": [
+        { "vs": "Cusco School", "text": "Cusco paintings are big, polished canvases with gold patterns for churches. Retablos are small, homemade pictures on tin for the family altar." },
+        { "vs": "Naïve art", "text": "Naïve painters made personal pictures for the art world. Retablos and ex-votos are folk devotions with set religious subjects." }
+      ],
+      "works": [
+        { "file": "Mexican oil paint on tin retablo of 'Our Lady of Guadalupe', 19th century, El Paso Museum of Art.JPG", "title": "Our Lady of Guadalupe", "artist": "" },
+        { "file": "'Saint George, Martyr', anonymous Mexican retablo, oil on tin, mid 19th century, El Paso Museum of Art.JPG", "title": "Saint George, Martyr", "artist": "" },
+        { "file": "Cristo de Esquilpas, an ex-voto by an unknown Mexican artist, New Mexico State University Art Museum.jpg", "title": "Ex-voto to the Christ of Esquipulas", "artist": "", "year": 1907 },
+        { "file": "'Souls in Purgatory', anonymous Mexican retablo, oil on tin, El Paso Museum of Art.JPG", "title": "Souls in Purgatory", "artist": "" },
+        { "file": "'The Nativity of Christ', anonymous Mexican retablo, oil on tin, late 19th century, El Paso Museum of Art.JPG", "title": "The Nativity", "artist": "" }
+      ]
     },
     {
       "movement": "Q943853",
@@ -1072,6 +1286,52 @@
       ]
     },
     {
+      "movement": "Q420716",
+      "era": "tens of thousands of years to today",
+      "room": "1860-1900",
+      "summary": "The world's oldest continuous art tradition. In Arnhem Land, artists paint ancestral beings and animals on sheets of stringybark in ochre, often in 'x-ray' style showing bones and organs. In the 1880s, Tommy McRae of the Kwatkwat people drew ceremonies and hunts in ink silhouettes.",
+      "cues": [
+        "Earth colours only: red and yellow ochre, white clay and charcoal black",
+        "Fine cross-hatching (rarrk) filling the bodies of animals and spirits",
+        "X-ray views of kangaroos, fish and anteaters showing their insides",
+        "Figures floating on a plain ground, with no horizon"
+      ],
+      "mistakes": [
+        { "vs": "Tapa (barkcloth)", "text": "Tapa is bark beaten into cloth and stamped with repeating patterns. Aboriginal bark paintings are painted directly on a flattened sheet of bark, with animals and ancestral beings." },
+        { "vs": "Ledger art", "text": "Plains ledger art shows warriors and horses in crayon on account-book pages. Aboriginal painting uses ochres and cross-hatching, and McRae's drawings are black silhouettes." }
+      ],
+      "works": [
+        { "file": "Unknown ARTIST - Kunwinjku people - Wambiddyer anteater - Google Art Project.jpg", "title": "Wambiddyer (Anteater), Kunwinjku", "artist": "", "year": 1912 },
+        { "file": "Tommy McRae - Ceremony; Hunting possum - Google Art Project.jpg", "title": "Ceremony; Hunting Possum", "artist": "Tommy McRae", "year": 1880 },
+        { "file": "Australie Aborigene ancetre totemique kangourou.jpg", "title": "Kangaroo Ancestor", "artist": "", "year": 1915 },
+        { "file": "Tommy McRAE - Kwatkwat people - (Corroboree) Sketchbook mainly of activities of Aborigines and Whites - Google Art Project.jpg", "title": "Corroboree", "artist": "Tommy McRae", "year": 1890 },
+        { "file": "Tommy McRAE - Kwatkwat people - (Men boxing) Sketchbook mainly of activities of Aborigines and Whites - Google Art Project.jpg", "title": "Men Boxing", "artist": "Tommy McRae", "year": 1890 }
+      ]
+    },
+    {
+      "movement": "Q109260",
+      "era": "c. 1870 to 1923",
+      "room": "1860-1900",
+      "summary": "\"The Wanderers\": Russian painters who broke away from the Imperial Academy and took touring exhibitions across the country. They painted Russian life as it really was (peasants, priests, prisoners and the vast landscape), often with a social message.",
+      "cues": [
+        "Detailed, realistic oil painting of Russian people and places",
+        "Peasants, barge haulers, exiles and religious processions",
+        "Big Russian landscapes: birch woods, snow, rivers and muddy roads",
+        "Dramatic scenes from Russian history, crowded with faces"
+      ],
+      "mistakes": [
+        { "vs": "Realism", "text": "French Realists such as Courbet painted rural France. The Peredvizhniki did the same for Russia, often with more storytelling and a sharper social or national message." },
+        { "vs": "Academic art", "text": "Academic painters favoured classical myths and polished ideal bodies. The Wanderers left the Academy to paint ordinary Russians and their history." }
+      ],
+      "works": [
+        { "file": "Ilya Repin - Barge Haulers on the Volga - Google Art Project.jpg", "id": "Q175628", "title": "Barge Haulers on the Volga", "artist": "Ilya Repin", "year": 1870 },
+        { "file": "Kramskoy Portrait of a Woman.jpg", "id": "Q1217003", "title": "Portrait of an Unknown Woman", "artist": "Ivan Kramskoi", "year": 1883 },
+        { "file": "Vasily Surikov - Боярыня Морозова - Google Art Project.jpg", "id": "Q4095553", "title": "Boyarina Morozova", "artist": "Vasily Surikov", "year": 1887 },
+        { "file": "Aleksey Savrasov - Грачи прилетели - Google Art Project.jpg", "id": "Q1993685", "title": "The Rooks Have Returned", "artist": "Alexei Savrasov", "year": 1871 },
+        { "file": "Ilya Repin Unexpected visitors.jpg", "id": "Q11791202", "title": "They Did Not Expect Him", "artist": "Ilya Repin", "year": 1888 }
+      ]
+    },
+    {
       "movement": "Q40415",
       "era": "c. 1867 to 1886",
       "room": "1860-1900",
@@ -1132,7 +1392,7 @@
       "movement": "Q382056",
       "era": "c. 1886 to 1896",
       "room": "1860-1900",
-      "summary": "Gauguin and his circle in Brittany abandoned Impressionist naturalism for flat areas of bold colour outlined in dark lines, inspired by stained glass and folk art.",
+      "summary": "Gauguin and his circle in Brittany, among them Émile Bernard and Paul Sérusier, abandoned Impressionist naturalism for flat areas of bold colour outlined in dark lines, inspired by stained glass and folk art.",
       "cues": [
         "Flat fields of unshaded colour with dark outlines",
         "Breton peasant women in white headdresses",
@@ -1143,7 +1403,14 @@
         { "vs": "Post-Impressionism", "text": "The broad label for Van Gogh, Cézanne and Seurat too. Breton settings and stained-glass outlines mark Pont-Aven." },
         { "vs": "Impressionism", "text": "No outlines, and form is modelled with broken colour." }
       ],
-      "works": ["Q1764395", "Q500951", "Q7617093", "Q5745603"]
+      "works": [
+        "Q1764395",
+        "Q500951",
+        "Q5745603",
+        { "id": "Q3227509", "file": "Paul Sérusier - The Talisman - Google Art Project.jpg", "title": "The Talisman", "artist": "Paul Sérusier", "year": 1888 },
+        { "id": "Q17494068", "file": "Émile Bernard - Madeleine au Bois d'Amour (1888).jpg", "title": "Madeleine in the Bois d'Amour", "artist": "Émile Bernard", "year": 1888 },
+        { "file": "Emile Bernard Bretonnes dans une prairie 1892.jpg", "title": "Breton Women in a Meadow", "artist": "Émile Bernard", "year": 1892 }
+      ]
     },
     {
       "movement": "Q166713",
@@ -1166,7 +1433,7 @@
       "movement": "Q164800",
       "era": "c. 1880 to 1910",
       "room": "1860-1900",
-      "summary": "Symbolists turned away from realism to paint dreams, myths and states of the soul, steeped in mystery.",
+      "summary": "Symbolists turned away from realism to paint dreams, myths and states of the soul, steeped in mystery. It spread across Europe, from Moreau and Redon in Paris to Böcklin in Switzerland, Khnopff in Brussels and Vrubel in Russia.",
       "cues": [
         "Mythological and biblical subjects charged with mystery",
         "Jewel-like, encrusted detail or a dreamlike haze",
@@ -1177,7 +1444,14 @@
         { "vs": "Academic art", "text": "Paints myths clearly and literally; Symbolism makes them strange and ambiguous." },
         { "vs": "Pre-Raphaelite Brotherhood", "text": "Shares the themes but is sharper and more naturalistic." }
       ],
-      "works": ["Q6314660", "Q17491572", "Q17491659", "Q5807521"]
+      "works": [
+        "Q6314660",
+        "Q17491572",
+        { "id": "Q669994", "file": "Arnold Böcklin - Die Toteninsel III (Alte Nationalgalerie, Berlin).jpg", "title": "Isle of the Dead", "artist": "Arnold Böcklin", "year": 1883 },
+        { "id": "Q13234294", "file": "I lock my door upon myself Fernand Khnopff 1891.jpg", "title": "I Lock My Door Upon Myself", "artist": "Fernand Khnopff", "year": 1891 },
+        { "id": "Q4157667", "file": "Vrubel Demon.jpg", "title": "The Demon Seated", "artist": "Mikhail Vrubel", "year": 1890 },
+        { "id": "Q3793426", "file": "Odilon Redon - The Cyclops, c. 1914.jpg", "title": "The Cyclops", "artist": "Odilon Redon", "year": 1914 }
+      ]
     },
     {
       "movement": "Q34636",
@@ -1229,7 +1503,7 @@
       "movement": "Q281108",
       "era": "c. 1885 onwards",
       "room": "1860-1900",
-      "summary": "Art by self-taught painters without academic training, admired by the avant-garde for its directness and invention.",
+      "summary": "Art by self-taught painters without academic training, admired by the avant-garde for its directness and invention: Henri Rousseau in Paris, Séraphine Louis in Senlis, Niko Pirosmani in Tbilisi, and before them the Quaker preacher Edward Hicks in Pennsylvania.",
       "cues": [
         "Flat perspective, with figures that do not quite sit in their space",
         "Patient, repetitive detail, such as every leaf in a jungle",
@@ -1240,7 +1514,14 @@
         { "vs": "Post-Impressionism", "text": "Simplifies forms on purpose, with loose brushwork; Naïve painters work slowly, with smooth surfaces and earnest detail." },
         { "vs": "Surrealism", "text": "Naïve dream scenes are sincere and unplanned, not deliberately uncanny." }
       ],
-      "works": ["Q1219263", "Q960447", "Q548141", "Q3207251", "Q3319184"]
+      "works": [
+        "Q1219263",
+        "Q960447",
+        "Q548141",
+        { "file": "Edward Hicks, Peaceable Kingdom, c. 1834, NGA 59908.jpg", "title": "Peaceable Kingdom", "artist": "Edward Hicks", "year": 1834 },
+        { "file": "Niko Pirosmani. Lion and Sun. Oil on oilcloth. State Art Museum of Georgia, Tbilisi, Georgia.jpg", "title": "Lion and Sun", "artist": "Niko Pirosmani" },
+        { "file": "Séraphine Louis - Tree of Paradise - MoMA.jpg", "title": "Tree of Paradise", "artist": "Séraphine Louis", "year": 1928 }
+      ]
     },
     {
       "movement": "Q1989975",
@@ -1259,6 +1540,29 @@
         { "vs": "Rinpa", "text": "Nihonga painters admired Rinpa, but their colour is softer and more atmospheric, with Western-style light and shadow." }
       ],
       "works": ["Q109365291", "Q110263240", "Q112062935", "Q106864406", "Q49274295"]
+    },
+    {
+      "movement": "Q842183",
+      "era": "c. 1915 to 1960",
+      "room": "1900-on",
+      "summary": "\"New prints\": a revival of Japanese woodblock printing, led by the publisher Watanabe Shōzaburō. Carvers and printers worked from artists' designs as in the ukiyo-e era, but the pictures took on Western light, shadow and mood: misty harbours, moonlit blossoms and modern beauties.",
+      "cues": [
+        "Colour woodblock prints with soft gradations and visible wood grain",
+        "Atmosphere: rain, snow, mist, dusk and moonlight",
+        "Western-style light and shadow, reflections and perspective",
+        "Quiet landscapes, birds and flowers, or women and actors in close-up"
+      ],
+      "mistakes": [
+        { "vs": "Ukiyo-e", "text": "Ukiyo-e prints have flat colour, strong outlines and stylised faces. Shin-hanga keeps the woodblock method but adds Western light, shading and mood." },
+        { "vs": "Nihonga", "text": "Nihonga artists painted with brushes and mineral colours on silk or paper. Shin-hanga are woodblock prints, carved and printed by craftsmen." }
+      ],
+      "works": [
+        { "file": "Brooklyn Museum - Woman at a Hot Spring Hotel - Hashiguchi Goyo.jpg", "title": "Woman at a Hot Spring Hotel", "artist": "Hashiguchi Goyō", "year": 1920 },
+        { "file": "Calm Wind by Yoshida Hiroshi, 1937, woodblock print, Honolulu Museum of Art.jpg", "title": "Calm Wind", "artist": "Yoshida Hiroshi", "year": 1937 },
+        { "file": "Koson - cherry-on-a-moonlit-night-1932.jpg", "title": "Cherry Blossoms on a Moonlit Night", "artist": "Ohara Koson", "year": 1932 },
+        { "file": "YAMAMURA El actor Ichikawa.jpg", "title": "The Actor Ichikawa", "artist": "Yamamura Kōka" },
+        { "file": "The Sumida River in the Mist by Yoshida Hiroshi, 1926, woodblock print, Honolulu Museum of Art.jpg", "title": "The Sumida River in the Mist", "artist": "Yoshida Hiroshi", "year": 1926 }
+      ]
     },
     {
       "movement": "Q948504",
@@ -1344,7 +1648,14 @@
         { "vs": "Post-Impressionism", "text": "Uses expressive colour but keeps some naturalism; the Fauves abandon it with joy." },
         { "vs": "Expressionism", "text": "Uses similar colour for harsh, anxious effects rather than delight." }
       ],
-      "works": ["Q1437492", "Q921429", { "id": "Q2902188", "file": "La Raie verte, par Henri Matisse.jpg", "title": "The Green Stripe", "artist": "Henri Matisse", "year": 1905 }, "Q3745698", "Q16937070"]
+      "works": [
+        "Q1437492",
+        { "id": "Q2902188", "file": "La Raie verte, par Henri Matisse.jpg", "title": "The Green Stripe", "artist": "Henri Matisse", "year": 1905 },
+        "Q3745698",
+        { "id": "Q6925696", "file": "Montagnes à Collioure, par André Derain.jpg", "title": "Mountains at Collioure", "artist": "André Derain", "year": 1905 },
+        { "file": "Derain CharingCrossBridge.png", "title": "Charing Cross Bridge", "artist": "André Derain", "year": 1906 },
+        { "id": "Q61387866", "file": "Les Affiches à Trouville.jpg", "title": "Posters at Trouville", "artist": "Raoul Dufy", "year": 1906 }
+      ]
     },
     {
       "movement": "Q80113",
@@ -1395,13 +1706,19 @@
         { "vs": "Cubism", "text": "Still and analytical, where Futurism is all motion and noise." },
         { "vs": "Expressionism", "text": "Distorts for emotion rather than to show speed and machines." }
       ],
-      "works": ["Q587514", "Q3937080", "Q3230384", "Q4014789"]
+      "works": [
+        "Q587514",
+        "Q3937080",
+        "Q3230384",
+        { "id": "Q60143797", "file": "Luigi Russolo dynamism-of-a-car-1913.jpg", "title": "Dynamism of a Car", "artist": "Luigi Russolo", "year": 1913 },
+        { "id": "Q16893857", "file": "Christopher richard wynne nevinson, la mitrailleuse, 1915.jpg", "title": "La Mitrailleuse", "artist": "C. R. W. Nevinson", "year": 1915 }
+      ]
     },
     {
       "movement": "Q191970",
       "era": "c. 1915 to 1925",
       "room": "1900-on",
-      "summary": "Kazimir Malevich's radical abstraction: simple geometric shapes floating on white, in search of what he called the supremacy of pure feeling.",
+      "summary": "Kazimir Malevich's radical abstraction, soon taken up by Olga Rozanova, Lyubov Popova and Ivan Kliun: simple geometric shapes floating in space, in search of what Malevich called the supremacy of pure feeling.",
       "cues": [
         "Squares, rectangles, circles and crosses",
         "A white or off-white background, like empty space",
@@ -1412,7 +1729,14 @@
         { "vs": "De Stijl", "text": "Also geometric, but locked into a strict grid of horizontal and vertical lines. Suprematist shapes float and tilt." },
         { "vs": "Abstract art", "text": "Kandinsky's abstraction is looser, curvier and more musical." }
       ],
-      "works": ["Q1170315", "Q579455", "Q1523466", "Q28548384", "Q19934450"]
+      "works": [
+        "Q1170315",
+        "Q579455",
+        "Q19934450",
+        { "file": "Non-Objective Composition (Suprematism) (Rozanova, 1916-1917) - anagoria.jpg", "title": "Non-Objective Composition (Suprematism)", "artist": "Olga Rozanova", "year": 1916 },
+        { "file": "Lyubov Popova - Painterly Architectonic - GMA 2080 - National Galleries of Scotland.jpg", "title": "Painterly Architectonic", "artist": "Lyubov Popova", "year": 1916 },
+        { "file": "Клюн Супрематизм.jpg", "title": "Suprematism", "artist": "Ivan Kliun", "year": 1917 }
+      ]
     },
     {
       "movement": "Q207445",
@@ -1420,16 +1744,22 @@
       "room": "1900-on",
       "summary": "A Dutch movement led by Piet Mondrian and Theo van Doesburg that sought universal harmony through pure abstraction.",
       "cues": [
-        "Only horizontal and vertical lines",
+        "Horizontal and vertical lines (or, in van Doesburg's later work, the same grid tilted to 45 degrees)",
         "Primary colours (red, yellow, blue) plus black, white and grey",
         "Thick black lines dividing the canvas into rectangles",
         "Asymmetric balance"
       ],
       "mistakes": [
-        { "vs": "Suprematism", "text": "Shapes tilt and float, where De Stijl stays strictly at right angles." },
+        { "vs": "Suprematism", "text": "Shapes tilt and float at any angle. Even van Doesburg's diagonal paintings keep De Stijl's strict right-angled grid." },
         { "vs": "Abstract art", "text": "Kandinsky's abstraction is looser, curvier and more musical." }
       ],
-      "works": ["Q19609193", "Q15965694", "Q18710661", "Q2915406"]
+      "works": [
+        "Q19609193",
+        "Q18710661",
+        "Q2915406",
+        { "id": "Q1924920", "file": "Theo van Doesburg Contra-Composition XVI.jpg", "title": "Counter-Composition XVI", "artist": "Theo van Doesburg", "year": 1925 },
+        { "file": "Theo van Doesburg Counter-CompositionV (1924).jpg", "title": "Counter-Composition V", "artist": "Theo van Doesburg", "year": 1924 }
+      ]
     },
     {
       "movement": "Q173782",
@@ -1458,7 +1788,7 @@
       "movement": "Q128115",
       "era": "c. 1910 onwards",
       "room": "1900-on",
-      "summary": "Art that does not depict recognisable things and relies on colour, line and shape alone. Kandinsky is often called its pioneer.",
+      "summary": "Art that does not depict recognisable things and relies on colour, line and shape alone. Kandinsky is often called its pioneer, though Hilma af Klint was painting abstractions in private years earlier.",
       "cues": [
         "No recognisable subject, or only faint traces of one",
         "Colour and line treated like music",
@@ -1469,13 +1799,20 @@
         { "vs": "Suprematism and De Stijl", "text": "Geometric branches of abstraction with strict rules: floating shapes, or a right-angled grid." },
         { "vs": "Expressionism", "text": "Distorts the visible world but still shows it." }
       ],
-      "works": ["Q2990634", "Q16543389", "Q3609042", "Q4010255", "Q19919146"]
+      "works": [
+        "Q2990634",
+        "Q3609042",
+        "Q19919146",
+        { "file": "Hilma af Klint - The Ten Largest No. 4 - Youth - 1907.jpg", "title": "The Ten Largest, No. 4, Youth", "artist": "Hilma af Klint", "year": 1907 },
+        { "file": "Robert Delaunay - Formes circulaires, Soleil n° 2 - 1912-13 - Musée national d'art moderne.jpg", "title": "Circular Forms, Sun No. 2", "artist": "Robert Delaunay", "year": 1912 },
+        { "file": "Otto Freundlich Komposition 1930 WVZ 151.jpg", "title": "Composition", "artist": "Otto Freundlich", "year": 1930 }
+      ]
     },
     {
       "movement": "Q15838173",
       "era": "c. 1928 to 1945",
       "room": "1900-on",
-      "summary": "Midwestern American painters rejected European modernism to celebrate rural and small-town America.",
+      "summary": "Midwestern American painters, led by Grant Wood and John Steuart Curry, rejected European modernism to celebrate rural and small-town America.",
       "cues": [
         "Farmers, farmhouses and rolling cultivated hills",
         "Smooth, crisp, almost doll-like stylisation",
@@ -1486,24 +1823,37 @@
         { "vs": "American realism", "text": "Hopper's lonely modern cities are sober and observed; Regionalism is rural, stylised and folksy." },
         { "vs": "Naïve art", "text": "Regionalists were trained painters; the doll-like smoothness is a deliberate style." }
       ],
-      "works": ["Q464782", "Q5227954", "Q51829816", "Q62066852", "Q37833283"]
+      "works": [
+        "Q464782",
+        "Q5227954",
+        "Q62066852",
+        { "id": "Q106044093", "file": "Tornado Over Kansas (Curry, 1929).jpg", "title": "Tornado Over Kansas", "artist": "John Steuart Curry", "year": 1929 },
+        { "file": "Baptism in Kansas, by John Steuart Curry.jpg", "title": "Baptism in Kansas", "artist": "John Steuart Curry", "year": 1928 }
+      ]
     },
     {
       "movement": "Q4745527",
       "era": "c. 1900 to 1950",
       "room": "1900-on",
-      "summary": "American painters depicted contemporary life as they found it: cities, diners, gas stations and empty streets.",
+      "summary": "American painters depicted contemporary life as they found it, from the crowded tenements, rooftops and boxing clubs of the Ashcan School to Hopper's diners, gas stations and empty streets.",
       "cues": [
         "Ordinary urban or roadside settings",
         "Strong, raking light and long shadows",
-        "Isolated figures who do not interact",
+        "Hopper's isolated figures who do not interact, or the Ashcan painters' teeming crowds",
         "The simplified geometry of buildings and windows"
       ],
       "mistakes": [
         { "vs": "Regionalism", "text": "Rural and nostalgic, where American realism is urban and quietly lonely." },
         { "vs": "Realism", "text": "French Realism of the 1850s is darker and focused on labour." }
       ],
-      "works": ["Q83872", "Q3547037", "Q15734146", "Q21655444"]
+      "works": [
+        "Q83872",
+        "Q3547037",
+        "Q15734146",
+        { "id": "Q5132589", "file": "Bellows CliffDwellers.jpg", "title": "Cliff Dwellers", "artist": "George Bellows", "year": 1913 },
+        { "id": "Q3425144", "file": "George Bellows (American, 1882-1925) - Stag at Sharkey's - 1922.1133 - Cleveland Museum of Art.jpg", "title": "Stag at Sharkey's", "artist": "George Bellows", "year": 1909 },
+        { "id": "Q7304424", "file": "Red Kimono on the Roof by John Sloan.jpg", "title": "Red Kimono on the Roof", "artist": "John Sloan", "year": 1912 }
+      ]
     }
   ]
 }
