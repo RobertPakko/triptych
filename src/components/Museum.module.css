@@ -1,589 +1,215 @@
 /* ---------- The entrance ---------- */
 
 /*
- * A round antechamber seen from just inside its front door, drawn in CSS 3D: six bays of wall
- * around a half circle, each with a doorway into a room, and straight walls either side back to
- * the viewer. Sizes are in the view's width (cqw), so all six doors stay in sight on any screen.
- *
- * The camera is a handful of variables: how far the eye is above the floor, how far the floor's
- * near edge is above the bottom of the view, how tall the walls are, and how far the floor and
- * dome reach out toward the viewer (past the screen) to fill the top and bottom of a tall view.
- *
- * Each wall is built like a real one: a dark wooden dado at the bottom, plaster between stone
- * pilasters, a stone entablature at the top, and above it a drum of windows under a coffered dome.
+ * A panorama of the entrance hall, rendered in Blender (scripts/hall). It fills the view's height
+ * (or its width, on a very wide screen) and pans sideways when it's wider than the view. The
+ * signs over the doors are lettered here rather than in the render, and each door has a layer of
+ * light (the lit render minus the plain one) that is added on top when the door is pointed at.
  */
-.rotunda {
-  /* The half circle's radius, and how far its centre is from the viewer. */
-  --r: 60cqw;
-  --d: 52cqw;
-  /* One bay: a side of a regular 12-gon around that radius. */
-  --bay: 32.4cqw;
-  /* How high the entablature sits. */
-  --e: 54cqw;
-  /* Materials. */
-  --plaster: #9a6b55;
-  --plaster-high: #ae8670;
-  --stone: #ddd1bb;
-  --stone-shade: #b3a287;
-  --wood: #5e3f2d;
-  --wood-dark: #2e2019;
+.hall {
   position: relative;
   flex: 1;
   min-height: 0;
   overflow: hidden;
   container: hall / size;
-  background: #4a3a2e;
+  background: #2b1d17;
 }
 
-/* The camera, for a wide view: the walls fill the view's height and the eye is 24% down it. */
-.space,
-.pillarSpot {
-  --p: 60cqw;
-  --eye: 76cqh;
-  --floor: 0px;
-  --wall-h: 100cqh;
-  --ahead: 0px;
-}
-
-/* The 3D layer sits in front of everything in it, so only the doorways take clicks. */
-.space {
+.hallScroller {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.hallScroller::-webkit-scrollbar {
+  display: none;
+}
+
+.hallScroller:active {
+  cursor: grabbing;
+}
+
+.pano {
+  --h: max(100cqh, 100cqw / var(--aspect));
+  position: relative;
+  height: var(--h);
+  width: calc(var(--h) * var(--aspect));
+  /* Too tall for the view: crop a little more of the dome than of the floor. */
+  margin-top: calc((100cqh - var(--h)) * 0.45);
+  container: pano / size;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.panoImage,
+.doorLight {
+  position: absolute;
+  display: block;
   pointer-events: none;
-  perspective: var(--p);
-  perspective-origin: 50% calc(100cqh - var(--floor) - var(--eye));
 }
 
-.space * {
-  transform-style: preserve-3d;
-}
-
-.bay,
-.flank,
-.rotundaFloor,
-.rotundaCeiling {
-  position: absolute;
-}
-
-/* A bay of wall, turned to face the centre and pushed out to the circle. Pilasters at its edges. */
-.bay {
-  bottom: var(--floor);
-  left: 50%;
-  width: var(--bay);
-  height: var(--wall-h);
-  margin-left: calc(var(--bay) / -2);
-  transform: translateZ(calc(-1 * var(--d))) rotateY(var(--t)) translateZ(calc(-1 * var(--r)));
-  background:
-    linear-gradient(
-      90deg,
-      var(--stone) 0 2.2cqw,
-      var(--stone-shade) 2.2cqw 2.6cqw,
-      transparent 2.6cqw calc(100% - 2.6cqw),
-      var(--stone-shade) calc(100% - 2.6cqw) calc(100% - 2.2cqw),
-      var(--stone) calc(100% - 2.2cqw)
-    ),
-    radial-gradient(ellipse 90% 30% at 50% 0%, rgb(255 240 210 / 0.3), transparent),
-    linear-gradient(to top, rgb(0 0 0 / 0.22), transparent 45%),
-    linear-gradient(to top, var(--plaster) 0 var(--e), var(--plaster-high) var(--e));
-}
-
-/* The parts of a bay stand a hair in front of it, so they never flicker against the wall. */
-.dado,
-.entablature,
-.clerestory,
-.lintel,
-.doorway {
-  position: absolute;
-  left: 50%;
-}
-
-/* Dark wooden panelling along the bottom, with a pale rail on top. */
-.dado {
-  bottom: 0;
+.panoImage {
+  inset: 0;
   width: 100%;
-  height: 10cqw;
-  margin-left: -50%;
-  transform: translateZ(0.15cqw);
-  background:
-    linear-gradient(
-      to bottom,
-      var(--stone) 0 0.7cqw,
-      var(--stone-shade) 0.7cqw 1cqw,
-      transparent 1cqw calc(100% - 2.4cqw),
-      var(--wood-dark) calc(100% - 2.4cqw)
-    ),
-    linear-gradient(90deg, rgb(0 0 0 / 0.25) 0 0.3cqw, transparent 0.3cqw) 0 0 / 8cqw 100%,
-    var(--wood);
+  height: 100%;
 }
 
-/* The stone band at the top of the wall: cornice, a row of dentils, frieze and architrave. */
-.entablature {
-  bottom: var(--e);
+/* Added to the light already in the picture, so it brightens exactly as the lit render did. */
+.doorLight {
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.doorLight[data-on] {
+  opacity: 1;
+  transition-duration: 300ms;
+}
+
+/* A room on the model on the pillar, lit up with its door. */
+.wedgeGlow {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 5cqw;
-  margin-left: -50%;
-  transform: translateZ(0.3cqw);
-  background:
-    repeating-linear-gradient(90deg, #f1e9dc 0 0.8cqw, var(--stone-shade) 0.8cqw 1.3cqw) 0 1.6cqw / 100% 0.9cqw no-repeat,
-    linear-gradient(
-      to bottom,
-      #f3ecdf 0 1.2cqw,
-      #9e8b70 1.2cqw 1.6cqw,
-      transparent 1.6cqw 2.5cqw,
-      var(--stone) 2.5cqw 4cqw,
-      var(--stone-shade) 4cqw 4.3cqw,
-      #e9dfcf 4.3cqw
-    );
-  box-shadow: 0 1cqw 1.6cqw rgb(0 0 0 / 0.3);
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: plus-lighter;
+  filter: blur(0.35cqh);
+  opacity: 0;
+  transition: opacity 500ms ease;
 }
 
-/* An arched window in the drum above each bay, letting in daylight. */
-.clerestory {
-  bottom: calc(var(--e) + var(--window-lift, 6.5cqw));
-  width: 8cqw;
-  height: clamp(0px, var(--wall-h) - var(--e) - 9cqw, 14cqw);
-  margin-left: -4cqw;
-  transform: translateZ(0.1cqw);
-  border-radius: 4cqw 4cqw 0 0;
-  background:
-    linear-gradient(90deg, transparent calc(50% - 0.25cqw), #8c7a63 0 calc(50% + 0.25cqw), transparent 0),
-    linear-gradient(to bottom, transparent 45%, #8c7a63 0 calc(45% + 0.5cqw), transparent 0),
-    linear-gradient(to bottom, #fffdf6, #efe1c2);
-  box-shadow:
-    inset 0 0 0 0.5cqw #cdbd9f,
-    0 0 2.5cqw rgb(255 240 200 / 0.55);
+.wedgeGlow polygon {
+  fill: rgb(255 232 190 / 0.55);
 }
 
-/* A carved tablet over each door with the room's number and dates. */
-.lintel {
-  bottom: calc(var(--door-h, 34cqw) + 0.8cqw);
-  width: 24cqw;
-  margin-left: -12cqw;
-  transform: translateZ(0.3cqw);
+.wedgeGlow[data-on] {
+  opacity: 1;
+  transition-duration: 300ms;
+}
+
+/* The room's number and dates, lettered on the tablet over its door. */
+.sign {
+  position: absolute;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5cqw;
-  padding: 1.1cqw 0 1.3cqw;
-  box-sizing: border-box;
+  justify-content: center;
+  gap: calc(var(--sh) * 1.5cqh);
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 4.3cqw;
+  font-size: calc(var(--sh) * 27cqh);
+  padding-top: calc(var(--sh) * 2cqh);
   font-weight: 600;
-  line-height: 1.05;
+  line-height: 1.02;
   white-space: nowrap;
   color: #3e3024;
-  background: linear-gradient(to bottom, #f1e9dc, var(--stone));
-  border: 0.3cqw solid var(--stone-shade);
-  box-shadow: 0 0.8cqw 1.2cqw rgb(0 0 0 / 0.3);
+  pointer-events: none;
+  transition: text-shadow 400ms ease;
 }
 
-.lintelNumber {
-  font-size: 2.8cqw;
+.sign[data-on] {
+  text-shadow: 0 0 0.4em rgb(255 226 170 / 0.9);
+}
+
+.signNumber {
+  font-size: 0.6em;
+  line-height: 1;
   letter-spacing: 0.2em;
   color: #7a3a2a;
 }
 
-/* The dates on two lines ("1600" over "to 1800"), so they can be big enough to read. */
+/* The dates on two lines ("1600" over "to 1800"). */
 .lintelDates > span {
   display: block;
   text-align: center;
 }
 
-/* An arched doorway with a stone surround, looking through into the room beyond. */
-.doorway {
-  all: unset;
+.hotspots {
   position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 18cqw;
-  height: var(--door-h, 34cqw);
-  margin-left: -9cqw;
-  box-sizing: border-box;
-  overflow: hidden;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hotspot {
   cursor: pointer;
-  pointer-events: auto;
-  transform: translateZ(0.2cqw);
-  border: 1.4cqw solid var(--stone);
-  border-bottom: none;
-  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
-  background: var(--wall);
-  box-shadow: 0 0 0 0.3cqw var(--stone-shade);
-  transition: filter 150ms ease;
+  outline: none;
 }
 
-.doorway:hover {
-  filter: brightness(1.2);
+.hotspot polygon {
+  fill: transparent;
 }
 
-.doorway:focus-visible {
-  outline: 0.6cqw solid #f3dc95;
-  outline-offset: 0.5cqw;
+.hotspot:focus-visible polygon {
+  stroke: #fff;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
 }
 
-/*
- * The room beyond: its far wall in its own colour, lit from above, a wooden floor, and a few gilt
- * frames. Only frames, never the paintings, so the doorway gives nothing away.
- */
-.glimpse {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 80% 45% at 50% 10%, rgb(255 240 210 / 0.35), transparent 70%),
-    linear-gradient(to bottom, transparent 74%, color-mix(in srgb, var(--wall) 25%, #7a5638) 74%, color-mix(in srgb, var(--wall) 25%, #4e3424)),
-    var(--wall);
-}
-
-.glimpse > span {
-  position: absolute;
-  box-sizing: border-box;
-  border: 0.45cqw solid #c9a14d;
-  background: color-mix(in srgb, var(--wall) 55%, #1a1410);
-  box-shadow: 0 0.4cqw 0.6cqw rgb(0 0 0 / 0.4);
-}
-
-.glimpse > span:nth-child(1) {
-  left: 33%;
-  top: 28%;
-  width: 34%;
-  height: 28%;
-}
-
-.glimpse > span:nth-child(2) {
-  left: 4%;
-  top: 34%;
-  width: 20%;
-  height: 22%;
-}
-
-.glimpse > span:nth-child(3) {
-  left: 76%;
-  top: 32%;
-  width: 20%;
-  height: 26%;
-}
-
-/* The reveal: the doorway's depth, darkening toward its edges and the floor. */
-.glimpse::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 2.5cqw rgb(0 0 0 / 0.55);
-  background: linear-gradient(to bottom, transparent 60%, rgb(0 0 0 / 0.2));
-}
-
-/* The room's light falling out of the doorway onto the hall floor. */
-.spill {
-  position: absolute;
-  left: 50%;
-  bottom: 0.15cqw;
-  width: 34cqw;
-  height: 26cqw;
-  margin-left: -17cqw;
-  transform-origin: bottom;
-  transform: rotateX(-90deg);
-  clip-path: polygon(24% 100%, 76% 100%, 100% 0, 0 0);
-  background: linear-gradient(
-    to top,
-    color-mix(in srgb, color-mix(in srgb, var(--wall) 45%, #ffe6b8) 55%, transparent),
-    transparent
-  );
-}
-
-/* Straight walls from the ends of the half circle back toward the viewer, panelled like the bays. */
-.flank {
-  bottom: var(--floor);
-  width: var(--d);
-  height: var(--wall-h);
-  background:
-    linear-gradient(
-      to top,
-      var(--wood-dark) 0 2.4cqw,
-      var(--wood) 2.4cqw 9cqw,
-      var(--stone-shade) 9cqw 9.3cqw,
-      var(--stone) 9.3cqw 10cqw,
-      transparent 10cqw var(--e),
-      var(--stone-shade) var(--e) calc(var(--e) + 0.7cqw),
-      var(--stone) calc(var(--e) + 0.7cqw) calc(var(--e) + 3.6cqw),
-      #f3ecdf calc(var(--e) + 3.6cqw) calc(var(--e) + 5cqw),
-      transparent calc(var(--e) + 5cqw)
-    ),
-    linear-gradient(to top, rgb(0 0 0 / 0.22), transparent 45%),
-    linear-gradient(to top, var(--plaster) 0 var(--e), var(--plaster-high) var(--e));
-}
-
-.flank[data-side='left'] {
-  left: calc(50% - var(--r) * 1.035);
-  transform-origin: left;
-  transform: rotateY(90deg);
-}
-
-.flank[data-side='right'] {
-  right: calc(50% - var(--r) * 1.035);
-  transform-origin: right;
-  transform: rotateY(-90deg);
-}
-
-/* The near end of each straight wall is in shadow, away from the skylight. */
-.flank::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgb(20 12 6 / 0.45), transparent 70%);
-}
-
-.flank[data-side='right']::after {
-  background: linear-gradient(-90deg, rgb(20 12 6 / 0.45), transparent 70%);
-}
-
-/* The floor: square marble tiles, set on the diagonal, out to the front door. */
-.rotundaFloor {
-  bottom: var(--floor);
-  left: 50%;
-  width: 240cqw;
-  height: calc(var(--ahead) + var(--d) + var(--r) + 20cqw);
-  margin-left: -120cqw;
-  transform-origin: bottom;
-  transform: translateZ(var(--ahead)) rotateX(90deg);
-  background:
-    repeating-linear-gradient(45deg, transparent 0 9.6cqw, rgb(80 60 44 / 0.3) 9.6cqw 10cqw),
-    repeating-linear-gradient(-45deg, transparent 0 9.6cqw, rgb(80 60 44 / 0.3) 9.6cqw 10cqw),
-    #ddd2bf;
-}
-
-/* Inside the round hall: marble laid in rings of wedge-shaped tiles, with a dark border by the
- * walls and a pool of light under the skylight. */
-.floorDisc {
-  position: absolute;
-  left: 50%;
-  top: calc(100% - var(--d) - var(--ahead) - var(--r));
-  width: calc(2 * var(--r));
-  height: calc(2 * var(--r));
-  margin-left: calc(-1 * var(--r));
-  border-radius: 50%;
-  transform: translateZ(0.1cqw);
-  background:
-    radial-gradient(circle, rgb(255 248 228 / 0.55) 0, rgb(255 248 228 / 0.2) 22cqw, transparent 36cqw),
-    repeating-radial-gradient(circle, transparent 0 11.6cqw, rgb(80 60 44 / 0.35) 11.6cqw 12cqw),
-    radial-gradient(
-      circle closest-side,
-      transparent 0 calc(var(--r) - 9cqw),
-      #6f5848 calc(var(--r) - 9cqw) calc(var(--r) - 8.4cqw),
-      #9a8470 calc(var(--r) - 8.4cqw) calc(var(--r) - 1cqw),
-      #6f5848 calc(var(--r) - 1cqw)
-    ),
-    repeating-conic-gradient(from 7.5deg, #ece4d5 0 15deg, #d2c3ab 15deg 30deg);
-}
-
-/*
- * A dome of coffers in rings around a skylight. Ribs and rings are the coffers' frames; each ring
- * shades from dark to light, so the coffers look sunk into the dome.
- */
-.rotundaCeiling {
-  top: calc(100cqh - var(--floor) - var(--wall-h));
-  left: 50%;
-  width: 240cqw;
-  height: calc(var(--ahead) + var(--d) + var(--r) + 20cqw);
-  margin-left: -120cqw;
-  transform-origin: top;
-  transform: translateZ(var(--ahead)) rotateX(-90deg);
-  --c: 50% calc(var(--d) + var(--ahead));
-  background:
-    radial-gradient(circle at var(--c), #fffaf0 0 9cqw, #d8c6a4 9cqw 10.5cqw, transparent 10.5cqw),
-    radial-gradient(circle at var(--c), rgb(255 244 220 / 0.55), transparent 42cqw),
-    repeating-conic-gradient(from 0deg at var(--c), #d3c3a6 0 1.4deg, transparent 1.4deg 15deg),
-    repeating-radial-gradient(circle at var(--c), #d3c3a6 0 1.2cqw, #7f6c57 1.2cqw, #ab987f 9cqw);
-}
-
-/* Shade gathering toward the corners of the view, so the light reads as coming from the dome. */
-.vignette {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse 75% 70% at 50% 40%, transparent 55%, rgb(28 18 10 / 0.5));
-}
-
-/*
- * The pillar stands a little way into the antechamber, facing the viewer, with the model on top.
- * It's drawn flat, so it is shrunk by --s (how big things look that far in) and raised to where
- * the floor is at that depth, which rises toward the eye's height as it goes back.
- */
-.pillarSpot {
-  --s: 0.8;
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  bottom: calc(var(--floor) + var(--eye) * (1 - var(--s)));
-  width: min(88cqw, 52cqh);
-  translate: -50% 0;
-  scale: var(--s);
-  transform-origin: bottom center;
-}
-
-.pillar {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/*
- * Its shadows on the floor. The skylight is behind and above it, so it casts a long, soft shadow
- * forward toward the viewer (::before), and where it stands the floor is darkest (::after).
- */
-.pillar::before,
-.pillar::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  translate: -50% 0;
-  pointer-events: none;
-}
-
-.pillar::before {
-  top: calc(100% - 4px);
-  width: 118%;
-  height: 28%;
-  clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
-  background: linear-gradient(rgb(40 22 10 / 0.3), rgb(40 22 10 / 0.1) 50%, transparent);
-  filter: blur(6px);
-}
-
-.pillar::after {
-  top: calc(100% - 10px);
-  width: 128%;
-  height: 30px;
-  background: radial-gradient(closest-side, rgb(30 14 6 / 0.5), rgb(30 14 6 / 0.2) 60%, transparent);
-}
-
-/* Cut from the same warm stone as the door frames and cornice, not a whiter white. */
-.capital {
-  width: 100%;
-  height: 10px;
-  background: linear-gradient(#f0e7d8, #d2c4ad);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
-}
-
-.shaft {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 86%;
-  padding: 12px 0 14px;
-  background:
-    linear-gradient(to bottom, rgb(0 0 0 / 0.14), transparent 20%),
-    /* The floor's warmth reflected up its lower part, and shade where it meets the plinth. */
-    linear-gradient(to top, rgb(70 42 22 / 0.22), rgb(160 120 80 / 0.08) 18%, transparent 40%),
-    linear-gradient(90deg, #c4b49b, #ebe2d2 30%, #e0d4c1 70%, #b8a88e);
-}
-
-/*
- * A plinth of two steps. The eye is above the floor, so each step shows its top face, lit by the
- * skylight, above its shaded front: that is what sets the pillar down on the floor rather than
- * in front of it.
- */
-.foot {
-  position: relative;
-  width: 100%;
-  height: 30px;
-}
-
-.foot::before,
-.foot::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  translate: -50% 0;
-  clip-path: polygon(2.5% 0, 97.5% 0, 100% 7px, 100% 100%, 0 100%, 0 7px);
-}
-
-.foot::before {
-  top: 0;
-  width: 96%;
-  height: 16px;
-  background:
-    linear-gradient(#f3ebdd, #e4d8c4) top / 100% 7px no-repeat,
-    linear-gradient(#cdbfa7, #a99a80) bottom / 100% 9px no-repeat;
-}
-
-.foot::after {
-  bottom: 0;
-  width: 108%;
-  height: 14px;
-  background:
-    linear-gradient(#efe5d5, #ddd0b9) top / 100% 7px no-repeat,
-    linear-gradient(#bfb096, #9b8b70) bottom / 100% 7px no-repeat;
-}
-
-/* The handprint, framed, on the pillar's face. */
+/* The handprint on the pillar: the real image over the rendered one, so it can zoom open. */
 .hallPiece {
   all: unset;
-  display: block;
-  width: min(96px, 30%);
-  padding: 5px;
-  cursor: pointer;
-  background: #2a211b;
-  box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.3),
-    0 4px 12px rgb(0 0 0 / 0.35);
-  transition: filter 150ms ease;
-}
-
-.hallPiece:hover {
-  filter: brightness(1.12);
-}
-
-.hallPiece:focus-visible {
-  outline: 3px solid #f3dc95;
-  outline-offset: 3px;
+  position: absolute;
+  cursor: zoom-in;
 }
 
 .hallPiece img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.92) sepia(0.08);
+  transition: filter 200ms ease;
 }
 
-/*
- * A tall view (a phone): the walls would otherwise run far up the screen. Instead the walls are
- * short, as on a wide screen, and seen with a longer lens from lower down, so the doors come up
- * close; the dome above and the floor below reach out toward the viewer to fill the rest. The
- * pillar stands at the front, small.
- */
-@container hall (aspect-ratio < 1) {
-  .space,
-  .pillarSpot {
-    /* The hall set further back and seen through a lens long enough that its ends still just
-     * fit the width: the doors come up big, and the dome and floor flatten out. */
-    --d: 100cqw;
-    --p: 337cqw;
-    --eye: 75cqw;
-    /* Keeps the doors and pillar together in the middle of the view, whatever the phone. */
-    --floor: calc(50cqh - 35cqw);
-    --wall-h: 114cqw;
-    --ahead: 200cqw;
-    --e: 66cqw;
-    --door-h: 44cqw;
-    --window-lift: 17cqw;
-  }
+.hallPiece:hover img {
+  filter: brightness(1.05);
+}
 
-  .lintel {
-    width: 26cqw;
-    margin-left: -13cqw;
-    padding: 1.4cqw 0 1.6cqw;
-    gap: 0.6cqw;
-    font-size: 5.2cqw;
-  }
+.hallPiece:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
 
-  .lintelNumber {
-    font-size: 3.4cqw;
-  }
+/* On a narrow touch screen, a word that the hall goes on past the edges. */
+.lookHint {
+  display: none;
+}
 
-  /* Nearer than the floor's edge (--s above 1), so it stands below the doors rather than in front of them. */
-  .pillarSpot {
-    --s: 1.4;
-    width: 30cqw;
+@media (pointer: coarse) {
+  @container hall (aspect-ratio < 1.4) {
+    .lookHint {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      display: block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: #fff;
+      background: rgb(0 0 0 / 0.5);
+      transform: translateX(-50%);
+      pointer-events: none;
+      transition: opacity 600ms ease;
+    }
+
+    .lookHint[data-gone] {
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doorLight,
+  .wedgeGlow,
+  .sign {
+    transition: none;
   }
 }
 

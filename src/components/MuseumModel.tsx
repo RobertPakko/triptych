@@ -179,15 +179,13 @@ interface Props {
   onHall?: () => void;
   /** The most the model may be scaled up. */
   maxScale?: number;
-  /** On the entrance hall's pillar, where the signs over the hall's doors stand in for the model's labels. */
-  inHall?: boolean;
 }
 
 /**
  * The museum in miniature. Rooms show only their dates, not the movements inside, so finding the
  * right one is part of the hunt.
  */
-export function MuseumModel({ here, onEnter, onHall, maxScale = 1.3, inHall }: Props) {
+export function MuseumModel({ here, onEnter, onHall, maxScale = 1.3 }: Props) {
   const { box, stage, height, stageStyle } = useFit(maxScale);
   const boardW = BOARD_R * 2;
   const boardD = BOARD_R + FRONT;
@@ -204,7 +202,7 @@ export function MuseumModel({ here, onEnter, onHall, maxScale = 1.3, inHall }: P
   const anteStyle = { left: CX - ANTE_R, top: CY - ANTE_R, width: ANTE_R * 2, height: ANTE_R };
 
   return (
-    <nav ref={box} className={classes.box} style={{ height }} data-in-hall={inHall || undefined} aria-label="Museum model">
+    <nav ref={box} className={classes.box} style={{ height }} aria-label="Museum model">
       <div ref={stage} className={classes.stage} style={{ width: STAGE, height: STAGE, ...stageStyle }}>
         <div className={classes.scene} style={{ width: boardW, height: boardD }}>
           <div className={classes.layer} data-measure>

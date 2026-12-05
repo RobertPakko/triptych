@@ -1,12 +1,17 @@
-import { type CSSProperties, useState } from 'react';
+import { type CSSProperties, type RefObject, useEffect, useRef, useState } from 'react';
 import { ActionIcon, Button, CloseButton, Text } from '@mantine/core';
 import { IconArrowLeft, IconArrowRight, IconMap } from '@tabler/icons-react';
+import hall from '../data/hall.json';
 import { type LearnMovement, type MuseumRoom, museumEntrance, museumRooms, roomNumber } from '../game/learn';
 import { thumb } from '../game/puzzles';
 import { Lightbox } from './Lightbox';
 import { MuseumModel } from './MuseumModel';
 import { SalonWall } from './SalonWall';
 import classes from './Museum.module.css';
+
+/** The entrance hall's rendered images (see scripts/hall), by file name. */
+const hallImages = import.meta.glob<string>('../assets/hall/*.webp', { eager: true, query: '?url', import: 'default' });
+const hallImage = (file: string) => hallImages[`../assets/hall/${file}`];
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
@@ -21,80 +26,208 @@ function DatesOnSign({ label }: { label: string }) {
   );
 }
 
+type Point = number[];
+
+/** A polygon's points for an SVG drawn over the panorama in fractions of its size. */
+const svgPoints = (pts: Point[]) => pts.map(([x, y]) => `${x},${y}`).join(' ');
+
+/** The smallest box around some points, in percent of the panorama. */
+function boxStyle(pts: Point[]): CSSProperties {
+  const xs = pts.map((p) => p[0]);
+  const ys = pts.map((p) => p[1]);
+  const x0 = Math.min(...xs);
+  const y0 = Math.min(...ys);
+  return {
+    left: `${x0 * 100}%`,
+    top: `${y0 * 100}%`,
+    width: `${(Math.max(...xs) - x0) * 100}%`,
+    height: `${(Math.max(...ys) - y0) * 100}%`,
+    '--sh': Math.max(...ys) - y0,
+  } as CSSProperties;
+}
+
+const HALL_ASPECT = hall.width / hall.height;
+
 /**
- * The entrance: a round antechamber with a doorway into each room around its far side, in date
- * order from left to right like the model, and in the middle a pillar with the handprint on its
- * face and the model of the museum on top.
+ * Drag to look around with a mouse, and turn the wheel to pan, as touch screens already do by
+ * swiping. Returns whether the last press turned into a drag, so the click that ends it is ignored.
+ */
+function usePanning(scroller: RefObject<HTMLDivElement | null>) {
+  const dragged = useRef(false);
+
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    // Start in the middle, looking straight ahead at the pillar.
+    el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
+
+    let start: { x: number; left: number } | null = null;
+    const down = (e: PointerEvent) => {
+      dragged.current = false;
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      start = { x: e.clientX, left: el.scrollLeft };
+    };
+    const move = (e: PointerEvent) => {
+      if (!start) return;
+      const dx = e.clientX - start.x;
+      if (Math.abs(dx) > 5) dragged.current = true;
+      if (dragged.current) el.scrollLeft = start.left - dx;
+    };
+    const up = () => {
+      start = null;
+    };
+    const wheel = (e: WheelEvent) => {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || el.scrollWidth <= el.clientWidth) return;
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+    };
+    // Keep looking at the same spot when the view changes size.
+    let centre = 0.5;
+    const scroll = () => {
+      if (el.scrollWidth > el.clientWidth) centre = (el.scrollLeft + el.clientWidth / 2) / el.scrollWidth;
+    };
+    const resize = new ResizeObserver(() => {
+      el.scrollLeft = centre * el.scrollWidth - el.clientWidth / 2;
+    });
+    resize.observe(el);
+    el.addEventListener('pointerdown', down);
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    el.addEventListener('wheel', wheel, { passive: false });
+    el.addEventListener('scroll', scroll, { passive: true });
+    return () => {
+      resize.disconnect();
+      el.removeEventListener('pointerdown', down);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      el.removeEventListener('wheel', wheel);
+      el.removeEventListener('scroll', scroll);
+    };
+  }, [scroller]);
+
+  return dragged;
+}
+
+/**
+ * The entrance: a rendered panorama of a round hall with a doorway into each room around its far
+ * side, in date order from left to right like the model, and in the middle a pillar with the
+ * handprint on its face and the model of the museum on top (see scripts/hall). Pointing at a door
+ * lights up the room behind it; on a touch screen the first tap does that and the second goes in.
  */
 export function MuseumMap({ onEnter, onOpen }: { onEnter: (room: MuseumRoom) => void; onOpen: (movement: LearnMovement, image: HTMLImageElement | null) => void }) {
   const entrance = museumEntrance;
   const piece = entrance?.works[0];
   const rooms = museumRooms.slice(0, 6);
+  const scroller = useRef<HTMLDivElement>(null);
+  const dragged = usePanning(scroller);
+  const [lit, setLit] = useState<number | null>(null);
+  const [looked, setLooked] = useState(false);
+  const touched = useRef(false);
+
+  const door = (i: number) => {
+    if (dragged.current) return;
+    if (touched.current && lit !== i) {
+      setLit(i);
+      return;
+    }
+    onEnter(rooms[i]);
+  };
 
   return (
-    <div className={classes.rotunda}>
-      <div className={classes.space}>
-        <div className={classes.rotundaFloor} aria-hidden>
-          <div className={classes.floorDisc} />
-        </div>
-        <div className={classes.rotundaCeiling} aria-hidden />
-        <div className={classes.flank} data-side="left" aria-hidden />
-        <div className={classes.flank} data-side="right" aria-hidden />
-        {rooms.map((room, i) => {
-          const n = roomNumber(room);
-          return (
-            <div key={room.id} className={classes.bay} style={{ '--t': `${75 - 30 * i}deg` } as CSSProperties}>
-              <div className={classes.dado} aria-hidden />
-              <div className={classes.entablature} aria-hidden />
-              <div className={classes.clerestory} aria-hidden />
-              <div className={classes.lintel} aria-hidden>
-                <span className={classes.lintelNumber}>{ROMAN[n - 1]}</span>
+    <div className={classes.hall}>
+      <div
+        ref={scroller}
+        className={classes.hallScroller}
+        onPointerDown={(e) => {
+          touched.current = e.pointerType !== 'mouse';
+          setLooked(true);
+        }}
+      >
+        <div className={classes.pano} style={{ '--aspect': HALL_ASPECT } as CSSProperties} onClick={() => setLit(null)}>
+          <img
+            className={classes.panoImage}
+            src={hallImage('hall-small.webp')}
+            srcSet={`${hallImage('hall-small.webp')} ${hall.smallWidth}w, ${hallImage('hall-large.webp')} ${hall.width}w`}
+            sizes={`${Math.round(HALL_ASPECT * 100)}vh`}
+            alt=""
+            draggable={false}
+          />
+          {hall.doors.map((d, i) => (
+            <img
+              key={d.room}
+              className={classes.doorLight}
+              src={hallImage(d.light.file)}
+              data-on={lit === i || undefined}
+              style={{ left: `${d.light.x * 100}%`, top: `${d.light.y * 100}%`, width: `${d.light.w * 100}%`, height: `${d.light.h * 100}%` }}
+              alt=""
+              draggable={false}
+            />
+          ))}
+          {/* The model's rooms glow along with their doors. */}
+          {hall.model.map((wedge, i) => (
+            <svg key={i} className={classes.wedgeGlow} data-on={lit === i || undefined} viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden>
+              <polygon points={svgPoints(wedge)} />
+            </svg>
+          ))}
+          {rooms.map((room, i) => {
+            const n = roomNumber(room);
+            return (
+              <div key={room.id} className={classes.sign} style={boxStyle(hall.doors[i].sign)} data-on={lit === i || undefined} aria-hidden>
+                <span className={classes.signNumber}>{ROMAN[n - 1]}</span>
                 <DatesOnSign label={room.label} />
               </div>
-              <button
-                type="button"
-                className={classes.doorway}
-                data-wall={room.wall}
-                onClick={() => onEnter(room)}
-                aria-label={`Room ${n}: ${room.label}`}
-              >
-                <span className={classes.glimpse} aria-hidden>
-                  <span />
-                  <span />
-                  <span />
-                </span>
-              </button>
-              <div className={classes.spill} data-wall={room.wall} aria-hidden />
-            </div>
-          );
-        })}
-      </div>
-      <div className={classes.vignette} aria-hidden />
-
-      <div className={classes.pillarSpot}>
-        <MuseumModel onEnter={onEnter} inHall />
-        <div className={classes.pillar}>
-          <div className={classes.capital} aria-hidden />
-          <div className={classes.shaft}>
-            {entrance && piece && (
-              <button
-                type="button"
-                className={classes.hallPiece}
-                onClick={(e) => onOpen(entrance, e.currentTarget.querySelector('img'))}
-                aria-label={`${entrance.name}: ${piece.title}`}
-              >
-                <img
-                  src={thumb(piece.image, 300)}
-                  alt={piece.title}
-                  data-work={piece.id}
-                  draggable={false}
-                  style={{ aspectRatio: `${piece.width} / ${piece.height}` }}
-                />
-              </button>
-            )}
-          </div>
-          <div className={classes.foot} aria-hidden />
+            );
+          })}
+          <svg className={classes.hotspots} viewBox="0 0 1 1" preserveAspectRatio="none">
+            {rooms.map((room, i) => {
+              const d = hall.doors[i];
+              return (
+                <g
+                  key={room.id}
+                  role="link"
+                  tabIndex={0}
+                  className={classes.hotspot}
+                  aria-label={`Room ${roomNumber(room)}: ${room.label}`}
+                  onPointerEnter={(e) => e.pointerType === 'mouse' && setLit(i)}
+                  onPointerLeave={(e) => e.pointerType === 'mouse' && setLit((l) => (l === i ? null : l))}
+                  onFocus={() => setLit(i)}
+                  onBlur={() => setLit((l) => (l === i ? null : l))}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    door(i);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onEnter(room);
+                    }
+                  }}
+                >
+                  <polygon points={svgPoints(d.door)} />
+                  <polygon points={svgPoints(d.sign)} />
+                  <polygon points={svgPoints(hall.model[i])} />
+                </g>
+              );
+            })}
+          </svg>
+          {entrance && piece && (
+            <button
+              type="button"
+              className={classes.hallPiece}
+              style={boxStyle(hall.piece)}
+              onClick={(e) => {
+                e.stopPropagation();
+                if (!dragged.current) onOpen(entrance, e.currentTarget.querySelector('img'));
+              }}
+              aria-label={`${entrance.name}: ${piece.title}`}
+            >
+              <img src={thumb(piece.image, 300)} alt={piece.title} data-work={piece.id} draggable={false} />
+            </button>
+          )}
         </div>
+      </div>
+      <div className={classes.lookHint} data-gone={looked || undefined} aria-hidden>
+        Swipe to look around
       </div>
     </div>
   );

@@ -10,7 +10,9 @@
     "typecheck": "tsc -b",
     "data:fetch": "node scripts/fetch-candidates.mjs",
     "data:build": "node scripts/build-puzzles.mjs && node scripts/build-learn.mjs",
-    "data:sizes": "node scripts/fetch-learn-sizes.mjs"
+    "data:sizes": "node scripts/fetch-learn-sizes.mjs",
+    "hall:fetch": "node scripts/hall/fetch-art.mjs",
+    "hall:render": "sh scripts/hall/render.sh"
   },
   "dependencies": {
     "@mantine/core": "^9.8.2",

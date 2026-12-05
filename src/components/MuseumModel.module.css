@@ -284,7 +284,3 @@
   }
 }
 
-/* On the entrance pillar the signs over the hall's doors do the labelling. */
-.box[data-in-hall] .sign {
-  display: none;
-}
