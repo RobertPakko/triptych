@@ -1039,6 +1039,55 @@
       "works": ["Q29530", "Q1091086", "Q194137", "Q257580", "Q2366825", "Q1133821"]
     },
     {
+      "movement": "Q154432",
+      "era": "c. 1815 to 1848",
+      "room": "1800-1860",
+      "summary": "In Germany and Austria, between the fall of Napoleon and the revolutions of 1848, painters turned from grand history to private life: tidy parlours, family portraits, Sunday outings and gentle humour, all painted with smooth, careful precision.",
+      "cues": [
+        "Neat middle-class rooms, open windows and well-kept furniture",
+        "Smooth, highly finished surfaces with crisp detail",
+        "Sentimental or gently comic scenes of everyday life",
+        "Solid citizens and their children in their best clothes"
+      ],
+      "mistakes": [
+        { "vs": "Romanticism", "text": "Romantics look outward to stormy seas, ruins and the sublime. Biedermeier stays indoors, cosy and content." },
+        { "vs": "Danish Golden Age", "text": "Very close in date and polish. Danish painters prefer cool, clear northern daylight and views of Copenhagen and Rome; Biedermeier is warmer, more anecdotal, and German or Austrian." },
+        { "vs": "Realism", "text": "Courbet's Realism is rough, large and about labour; Biedermeier is small, smooth and comfortable." }
+      ],
+      "works": [
+        { "file": "Georg Friedrich Kersting - Die Stickerin - 1. Fassung.jpg", "title": "The Embroiderer", "artist": "Georg Friedrich Kersting", "year": 1812 },
+        { "file": "Carl Spitzweg - Der arme Poet (Neue Pinakothek).jpg", "title": "The Poor Poet", "artist": "Carl Spitzweg", "year": 1839 },
+        { "file": "Carl Spitzweg - \"The Bookworm\".jpg", "title": "The Bookworm", "artist": "Carl Spitzweg", "year": 1850 },
+        { "file": "Eduard Gaertner - Die Parochialstraße - Google Art Project.jpg", "title": "The Parochialstrasse in Berlin", "artist": "Eduard Gaertner", "year": 1831 },
+        { "file": "Friedrich von Amerling - Mädchen mit Strohhut.jpg", "title": "Girl with a Straw Hat", "artist": "Friedrich von Amerling", "year": 1835 },
+        { "file": "Ferdinand Georg Waldmüller - The Conscript’s Farewell - Google Art Project.jpg", "title": "The Conscript's Farewell", "artist": "Ferdinand Georg Waldmüller", "year": 1854 }
+      ]
+    },
+    {
+      "movement": "Q934618",
+      "era": "c. 1800 to 1850",
+      "room": "1800-1860",
+      "summary": "A flowering of Danish painting led by C. W. Eckersberg at the Copenhagen Academy. His pupils, among them Christen Købke, Wilhelm Bendz and Constantin Hansen, painted their friends, their studios and quiet views of Copenhagen and Rome in a cool, exact light.",
+      "cues": [
+        "Clear, even northern daylight and pale skies",
+        "Carefully measured buildings, harbours and lakes",
+        "Artists in their studios and portraits of fellow painters",
+        "Small, calm, balanced pictures, including Roman ruins painted on study trips"
+      ],
+      "mistakes": [
+        { "vs": "Biedermeier", "text": "Biedermeier interiors are cosier and tell little stories. Danish scenes are cooler and emptier, more about light and space." },
+        { "vs": "Romanticism", "text": "Friedrich, who trained in Copenhagen, adds mystery and longing. Danish Golden Age views are plain and sunlit." }
+      ],
+      "works": [
+        { "id": "Q3079004", "title": "View through Three Arches of the Colosseum" },
+        { "id": "Q4883392", "title": "Bella and Hanna Nathanson" },
+        { "id": "Q19630834", "title": "View of Lake Sortedam from Dosseringen" },
+        "Q2015484",
+        { "id": "Q20278308", "title": "A Young Artist Examining a Sketch in a Mirror" },
+        "Q18359104"
+      ]
+    },
+    {
       "movement": "Q3148893",
       "era": "c. 1800 to 1900",
       "room": "1800-1860",
@@ -1430,6 +1479,30 @@
       "works": [{ "id": "Q45585", "file": "Vincent van Gogh Starry Night.jpg", "title": "The Starry Night", "artist": "Vincent van Gogh", "year": 1889 }, "Q1025704", "Q682750", "Q890678", "Q3607521", "Q3873324"]
     },
     {
+      "movement": "Q503708",
+      "era": "c. 1888 to 1900",
+      "room": "1860-1900",
+      "summary": "Young Paris painters, among them Pierre Bonnard, Édouard Vuillard, Maurice Denis and Félix Vallotton, who took Gauguin's flat colour and Japanese prints as their lesson (nabi is Hebrew for prophet). They turned homes, gardens and streets into flat, patterned surfaces, and made posters and woodcuts too.",
+      "cues": [
+        "Pattern everywhere: wallpaper, dresses and leaves merging into one surface",
+        "Muted, mossy colour, or bold flat poster colour",
+        "Cosy interiors with figures half hidden in the pattern",
+        "High viewpoints and cropped scenes borrowed from Japanese prints"
+      ],
+      "mistakes": [
+        { "vs": "Pont-Aven", "text": "Pont-Aven paints Breton peasants with dark outlines. The Nabis stay in Paris homes and gardens, and melt figures into pattern instead of outlining them." },
+        { "vs": "Impressionism", "text": "Impressionists catch outdoor light with broken brushwork; the Nabis flatten everything into decoration." }
+      ],
+      "works": [
+        { "file": "Vuillard - Interior, Mother and Sister of the Artist 1893.jpg", "title": "Interior, Mother and Sister of the Artist", "artist": "Édouard Vuillard", "year": 1893 },
+        { "file": "Pierre Bonnard The Croquet Game.jpg", "title": "The Croquet Game", "artist": "Pierre Bonnard", "year": 1892 },
+        { "file": "France-Champagne - affiche - PB (Pierre Bonnard) - btv1b90038712.jpg", "title": "France-Champagne", "artist": "Pierre Bonnard", "year": 1891 },
+        { "file": "Les Muses, par Maurice Denis.jpg", "title": "The Muses", "artist": "Maurice Denis", "year": 1893 },
+        { "file": "Félix Vallotton - The Ball - Google Art Project.jpg", "title": "The Ball", "artist": "Félix Vallotton", "year": 1899 },
+        { "file": "Félix Vallotton Le bain.jpg", "title": "The Bath", "artist": "Félix Vallotton", "year": 1894 }
+      ]
+    },
+    {
       "movement": "Q164800",
       "era": "c. 1880 to 1910",
       "room": "1860-1900",
@@ -1736,6 +1809,31 @@
         { "file": "Non-Objective Composition (Suprematism) (Rozanova, 1916-1917) - anagoria.jpg", "title": "Non-Objective Composition (Suprematism)", "artist": "Olga Rozanova", "year": 1916 },
         { "file": "Lyubov Popova - Painterly Architectonic - GMA 2080 - National Galleries of Scotland.jpg", "title": "Painterly Architectonic", "artist": "Lyubov Popova", "year": 1916 },
         { "file": "Клюн Супрематизм.jpg", "title": "Suprematism", "artist": "Ivan Kliun", "year": 1917 }
+      ]
+    },
+    {
+      "movement": "Q207103",
+      "era": "c. 1915 to 1935",
+      "room": "1900-on",
+      "summary": "After the 1917 Revolution, Russian artists rejected art for art's sake and set out to build a new world with it, designing posters, books, textiles and stage sets. El Lissitzky, Lyubov Popova and Gustav Klutsis led the way, and László Moholy-Nagy carried it to the Bauhaus.",
+      "cues": [
+        "Diagonal bars, wedges and circles that look engineered",
+        "Red, black and white, often with bold lettering",
+        "Photomontage and propaganda posters",
+        "Shapes drawn like technical plans, as if built in three dimensions"
+      ],
+      "mistakes": [
+        { "vs": "Suprematism", "text": "Malevich's shapes float for pure feeling. Constructivist shapes look built and usually serve a purpose: a poster, a book, a slogan." },
+        { "vs": "De Stijl", "text": "Keeps to right angles and primary colours; Constructivism loves diagonals, red and black." },
+        { "vs": "Futurism", "text": "Futurists paint speed and blur. Constructivism is clean, hard-edged and engineered." }
+      ],
+      "works": [
+        { "file": "Beat the Whites with the Red Wedge.jpg", "title": "Beat the Whites with the Red Wedge", "artist": "El Lissitzky", "year": 1919 },
+        { "file": "Lazar El Lissitzky - Proun Study 1A (Proun S. K.) the Bridge - Google Art Project.jpg", "title": "Proun 1A, The Bridge", "artist": "El Lissitzky", "year": 1919 },
+        { "file": "Painterly-Force Construction by Lyubov Popova, 1921.jpg", "title": "Space-Force Construction", "artist": "Lyubov Popova", "year": 1921 },
+        { "file": "USSR – shock brigade of the world proletariat - Gustavs Klucis.jpg", "title": "USSR Shock Brigade of the World Proletariat", "artist": "Gustav Klutsis", "year": 1931 },
+        { "file": "Gustav Klucis, Propaganda Stand (Workers of the World Unite), 1922, NGA 133393.jpg", "title": "Design for a Propaganda Stand", "artist": "Gustav Klutsis", "year": 1922 },
+        { "file": "László Moholy-Nagy Am 3 1923.jpeg", "title": "Am 3", "artist": "László Moholy-Nagy", "year": 1923 }
       ]
     },
     {
