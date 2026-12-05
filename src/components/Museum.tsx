@@ -49,6 +49,28 @@ function boxStyle(pts: Point[]): CSSProperties {
 const HALL_ASPECT = hall.width / hall.height;
 
 /**
+ * A sign's lettering laid on its tablet: the tablet is seen at an angle, so in the picture its
+ * sides stay upright but its top and bottom slope. The text is sheared to the same slope.
+ * Corners come top left, top right, bottom right, bottom left.
+ */
+function signStyle([tl, tr, br, bl]: Point[]): CSSProperties {
+  const left = Math.min(tl[0], bl[0]);
+  const width = Math.max(tr[0], br[0]) - left;
+  const height = (bl[1] - tl[1] + (br[1] - tr[1])) / 2;
+  const centre = (tl[1] + tr[1] + br[1] + bl[1]) / 4;
+  // The average slope of the top and bottom edges, in the picture's own pixels.
+  const slope = ((tr[1] - tl[1] + (br[1] - bl[1])) / 2 / width) / HALL_ASPECT;
+  return {
+    left: `${left * 100}%`,
+    top: `${(centre - height / 2) * 100}%`,
+    width: `${width * 100}%`,
+    height: `${height * 100}%`,
+    transform: `skewY(${Math.atan(slope)}rad)`,
+    '--sh': height,
+  } as CSSProperties;
+}
+
+/**
  * Drag to look around with a mouse, and turn the wheel to pan, as touch screens already do by
  * swiping. Returns whether the last press turned into a drag, so the click that ends it is ignored.
  */
@@ -172,7 +194,7 @@ export function MuseumMap({ onEnter, onOpen }: { onEnter: (room: MuseumRoom) => 
           {rooms.map((room, i) => {
             const n = roomNumber(room);
             return (
-              <div key={room.id} className={classes.sign} style={boxStyle(hall.doors[i].sign)} data-on={lit === i || undefined} aria-hidden>
+              <div key={room.id} className={classes.sign} style={signStyle(hall.doors[i].sign)} data-on={lit === i || undefined} aria-hidden>
                 <span className={classes.signNumber}>{ROMAN[n - 1]}</span>
                 <DatesOnSign label={room.label} />
               </div>
