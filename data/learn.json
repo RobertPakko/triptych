@@ -1,9 +1,9 @@
 {
   "$comment": "Hand-written Learn page content, one entry per movement, in rough chronological order (the order of the museum). mistakes: the movements it is most often confused with (vs) and how to tell them apart. room: which room of the museum it hangs in (an id from rooms, which run in date order: hang a movement by when it flourished most). works: 4-6 iconic examples, the first hangs on the wall. Each is a Wikidata QID from candidates.json, or {file, title, artist, year} for a Commons file outside it; add {id, year} to fix a bad year. Run `npm run data:sizes` after adding works, then `npm run data:build`. Same writing rules as fun facts: no em-dashes or en-dashes.",
   "rooms": [
-    { "id": "before-1400", "label": "Before 1400", "wall": "stone" },
-    { "id": "1400-1600", "label": "1400 to 1600", "wall": "green" },
-    { "id": "1600-1800", "label": "1600 to 1800", "wall": "crimson" },
+    { "id": "before-1300", "label": "Before 1300", "wall": "stone" },
+    { "id": "1300-1550", "label": "1300 to 1550", "wall": "green" },
+    { "id": "1550-1800", "label": "1550 to 1800", "wall": "crimson" },
     { "id": "1800-1860", "label": "1800 to 1860", "wall": "blue" },
     { "id": "1860-1900", "label": "1860 to 1900", "wall": "ochre" },
     { "id": "1900-on", "label": "1900 onwards", "wall": "white" }
@@ -32,7 +32,7 @@
     {
       "movement": "Q318394",
       "era": "c. 3100 BC to 30 BC",
-      "room": "before-1400",
+      "room": "before-1300",
       "summary": "For three thousand years Egyptian painters followed strict rules, filling tombs, temples and funeral papyri with images meant to work forever in the afterlife. Clarity mattered more than how things looked from one viewpoint, so each part of a body or scene is shown from its most recognisable side.",
       "cues": [
         "Figures with head and legs in profile but shoulders and eye seen from the front",
@@ -55,7 +55,7 @@
     {
       "movement": "Q134178",
       "era": "c. 2000 BC to 1450 BC",
-      "room": "before-1400",
+      "room": "before-1300",
       "summary": "On Crete and the island of Thera, Minoan painters covered palace and house walls with lively frescoes of sport, ritual, sea life and spring flowers. Unlike their Egyptian neighbours, they loved movement, curves and the natural world.",
       "cues": [
         "Figures with tiny waists, long curling black hair and big almond eyes",
@@ -78,7 +78,7 @@
     {
       "movement": "Q28035292",
       "era": "c. 900 BC to 612 BC",
-      "room": "before-1400",
+      "room": "before-1300",
       "summary": "Assyrian kings lined their palaces at Nimrud and Nineveh with carved stone panels boasting of their wars, hunts and gods. Cut in low relief and once brightly painted, they read like a stone comic strip of royal power.",
       "cues": [
         "Shallow carving on large, flat slabs of stone",
@@ -100,9 +100,56 @@
       ]
     },
     {
+      "movement": "Q16656295",
+      "era": "c. 1900 BC to 539 BC",
+      "room": "before-1300",
+      "summary": "Babylon was Mesopotamia's great city twice: under Hammurabi around 1750 BC, and again under Nebuchadnezzar II, who rebuilt it in the 500s BC. His Ishtar Gate and Processional Way were faced with glazed bricks, moulded into rows of lions, bulls and dragons on a deep blue ground.",
+      "cues": [
+        "Glossy glazed brick in deep blue, with animals in yellow, white and turquoise",
+        "Animals in relief striding in a line, one after another, with the brick joints visible",
+        "Lions, bulls and the mushhushshu, a scaly dragon with a snake head and bird talons",
+        "Older carvings: gods with horned crowns, stiff frontal poses and long pleated robes"
+      ],
+      "mistakes": [
+        { "vs": "Assyrian", "text": "Assyrian palace slabs are grey stone, carved with crowded battles and hunts. Babylonian brick walls are glazed in bright blue and yellow, with single animals parading in rows." },
+        { "vs": "Ancient Egyptian", "text": "Egyptian walls are painted plaster or carved stone with people and hieroglyphs. Babylonian walls are glazed brick, mostly animals, with no hieroglyphs." }
+      ],
+      "works": [
+        { "file": "One dragon of the the Ishtar Gate of Babylon, colored glazed and molded bricks, 6th century BCE. Pergamon Museum.jpg", "title": "Dragon of Marduk, from the Ishtar Gate", "artist": "", "year": -575 },
+        { "file": "One of the aurochs of the the Ishtar Gate of Babylon, colored glazed and molded bricks, 6th century BCE. Pergamon Museum.jpg", "title": "Aurochs, from the Ishtar Gate", "artist": "", "year": -575 },
+        { "file": "Striding Lion 1 from Processional Way in Babylon, Neo-Babylonian Period, c. 604-562 BC, molded and glazed brick - Oriental Institute Museum, University of Chicago - DSC07255.JPG", "title": "Striding lion, from the Processional Way", "artist": "", "year": -580 },
+        { "file": "Queen of the Night BM ME 2003-7-18.1 n01.jpg", "title": "Queen of the Night (Burney Relief)", "artist": "", "year": -1775 },
+        { "file": "F0182 Louvre Code Hammourabi Bas-relief Sb8 rwk.jpg", "title": "Hammurabi before the sun god Shamash, from the Code of Hammurabi", "artist": "", "year": -1754 }
+      ]
+    },
+    {
+      "movement": "Q830331",
+      "era": "c. 700 BC to 100 BC",
+      "room": "before-1300",
+      "summary": "Before Rome took over Italy, the Etruscans ruled its centre. Their richest families were buried in rock-cut chambers at Tarquinia, painted with banquets, dancers, musicians and games so the dead could feast forever.",
+      "cues": [
+        "Fresco on rough tomb walls, often worn, cracked or patchy",
+        "Men painted reddish brown and women pale, in Greek-style profile poses",
+        "Banqueters reclining on couches, dancers and musicians playing pipes and lyres",
+        "Thin trees and leafy branches separating the figures, with bands of colour at the top"
+      ],
+      "mistakes": [
+        { "vs": "Ancient Roman", "text": "Roman wall painting is later and more illusionistic, with shading, deep space and painted architecture. Etruscan figures are flat, outlined and lively, in a tomb rather than a villa." },
+        { "vs": "Minoan", "text": "Minoan frescoes are older and from Crete, with wasp-waisted figures and sea life. Etruscan tombs show banquets and games in a Greek style." },
+        { "vs": "Ancient Egyptian", "text": "Egyptian tombs also show feasts and use dark skin for men and light for women, but in strict rows with hieroglyphs. Etruscan figures dance and move freely, with no writing." }
+      ],
+      "works": [
+        { "file": "Tomba dei leopardi, 470 ac ca. 07 simposio.jpg", "title": "Banquet, from the Tomb of the Leopards, Tarquinia", "artist": "", "year": -470 },
+        { "file": "Etruskischer Meister 002.jpg", "title": "Two dancers, from the Tomb of the Triclinium, Tarquinia", "artist": "", "year": -470 },
+        { "file": "Etruskischer Meister 001.jpg", "title": "Musician with a lyre, from the Tomb of the Triclinium, Tarquinia", "artist": "", "year": -470 },
+        { "file": "Phersu.jpg", "title": "Phersu, from the Tomb of the Augurs, Tarquinia", "artist": "", "year": -520 },
+        { "file": "Tomba dei giocolieri, 510 ac ca. 03 acrobata ai giochi funebri.jpg", "title": "Funeral games, from the Tomb of the Jugglers, Tarquinia", "artist": "", "year": -510 }
+      ]
+    },
+    {
       "movement": "Q1747689",
       "era": "c. 200 BC to AD 400",
-      "room": "before-1400",
+      "room": "before-1300",
       "summary": "Wealthy Romans covered their walls with painted gardens, gods and still lifes, and their floors with mosaics of myths, hunts and chariot races. Much of what survives was sealed under ash at Pompeii or laid in the villas of Roman North Africa.",
       "cues": [
         "Shading and highlights that give bodies and fruit real roundness",
@@ -119,7 +166,7 @@
     {
       "movement": "Q646420",
       "era": "c. 30 BC to AD 250",
-      "room": "before-1400",
+      "room": "before-1300",
       "summary": "In Roman Egypt, families had a portrait of the dead painted on a wooden panel and bound over the face of the mummy. Painted in hot wax or egg tempera, they are among the most lifelike faces to survive from the ancient world.",
       "cues": [
         "A single head and shoulders, facing straight out, on a narrow wooden panel",
@@ -140,9 +187,33 @@
       ]
     },
     {
+      "movement": "Q577622",
+      "era": "c. 300 to 900",
+      "room": "before-1300",
+      "summary": "Egypt's Christians, the Copts, carried on the Fayum painters' wide-eyed faces into the first icons, and wove some of the finest tapestry of the ancient world. Their tunics and hangings, preserved in the dry desert sand, mix saints with leftover Greek gods and dancing figures.",
+      "cues": [
+        "Large, staring eyes with heavy dark outlines",
+        "Simple, flat figures and round, doll-like faces",
+        "Woven wool tapestry: roundels, square panels and bands sewn onto linen tunics",
+        "Reds, purples and yellows, with vines, birds, hares and dancers alongside Christian scenes"
+      ],
+      "mistakes": [
+        { "vs": "Byzantine", "text": "Byzantine icons and mosaics are refined and courtly, with gold and elongated figures. Coptic figures are simpler and rounder, and more often woven than painted." },
+        { "vs": "Fayum portraits", "text": "Fayum portraits are lifelike faces of real people, shaded like Roman painting. Coptic faces are flattened into patterns, with outlined eyes and halos." },
+        { "vs": "Ethiopian", "text": "Ethiopian painting is later, in bright flat colour with almond eyes. Coptic work is older, often wool tapestry, and still full of Greek and Roman motifs." }
+      ],
+      "works": [
+        { "file": "Krisztus és Menász -ikon, 6. sz., Párizs, Louvre.jpg", "title": "Christ and Abbot Mena", "artist": "", "year": 600 },
+        { "file": "Sabina's shawl Louvre E29302 n01.jpg", "title": "Sabina's Shawl", "artist": "", "year": 550 },
+        { "file": "Portrait of a young man Louvre AF5472.jpg", "title": "Tapestry roundel with a young man", "artist": "", "year": 450 },
+        { "file": "Aphrodite and Adonis-E 29090-IMG 3362.jpg", "title": "Aphrodite and Adonis", "artist": "", "year": 450 },
+        { "file": "Fragment of a Tunic - Google Art Project.jpg", "title": "Fragment of a Tunic", "artist": "", "year": 500 }
+      ]
+    },
+    {
       "movement": "Q211884",
       "era": "c. 330 to 1453",
-      "room": "before-1400",
+      "room": "before-1300",
       "summary": "The art of the Eastern Roman Empire, centred on Constantinople, turned images into windows onto heaven. Saints and emperors look out with huge calm eyes from shimmering gold mosaics, icons and illuminated books.",
       "cues": [
         "Gold backgrounds that stand for heavenly light rather than a real place",
@@ -159,7 +230,7 @@
     {
       "movement": "Q1001041",
       "era": "c. 450 to 1000",
-      "room": "before-1400",
+      "room": "before-1300",
       "summary": "Along the trade routes of Buddhist Asia, monks and patrons covered the walls of rock-cut caves with paintings. At Ajanta in India, graceful bodhisattvas and princesses crowd the walls; at Dunhuang on China's Silk Road, nearly 500 caves hold paradises, Buddhas and the donors who paid for them.",
       "cues": [
         "Painted rock walls, often worn, flaked or darkened with age",
@@ -182,7 +253,7 @@
     {
       "movement": "Q612118",
       "era": "c. 600 to 900",
-      "room": "before-1400",
+      "room": "before-1300",
       "summary": "In the monasteries of Ireland, Scotland and northern England, monks made Gospel books whose pages are among the most intricate designs ever drawn. Celtic spirals, Germanic knotwork and Roman letters weave together into whole pages of pure ornament.",
       "cues": [
         "Endless interlace: knots, spirals and ribbons that never end",
@@ -205,7 +276,7 @@
     {
       "movement": "Q7462",
       "era": "960 to 1279",
-      "room": "before-1400",
+      "room": "before-1300",
       "summary": "Under the Song emperors, Chinese painters made landscape the highest subject in art. Towering mountains, mist and tiny travellers express the order of nature and the smallness of people within it. Later Southern Song painters pushed scenery into one corner and left the rest to empty silk.",
       "cues": [
         "Ink and pale colour on silk, now darkened to a warm brown",
@@ -228,7 +299,7 @@
     {
       "movement": "Q597365",
       "era": "c. 900 to 1400",
-      "room": "before-1400",
+      "room": "before-1300",
       "summary": "\"Japanese-style painting\": the court art of Heian and Kamakura Japan, made as Japan stepped away from Chinese models. Long handscrolls unroll stories of courtiers, monks, battles and miracles, read right to left.",
       "cues": [
         "Long horizontal handscrolls that unroll scene by scene",
@@ -251,7 +322,7 @@
     {
       "movement": "Q3122657",
       "era": "c. 900 BC to AD 1530",
-      "room": "before-1400",
+      "room": "before-1300",
       "summary": "In the Andes the most prized art was cloth, valued above gold. From Paracas burial mantles to the tunics of Wari and Inka officials, weavers made tapestries finer than any in Europe, packing their designs with birds, cats, fish and gods turned into geometry.",
       "cues": [
         "Woven or embroidered cloth: tunics, ponchos, mantles and panels",
@@ -274,7 +345,7 @@
     {
       "movement": "Q1626940",
       "era": "c. 250 to 900",
-      "room": "before-1400",
+      "room": "before-1300",
       "summary": "In the rainforest cities of southern Mexico and Guatemala, Maya artists carved and painted kings, queens and gods alongside the only fully developed writing system of the ancient Americas. Their figures are graceful and lifelike, wrapped in feathers, jade and long hieroglyphic texts.",
       "cues": [
         "Square blocks of rounded hieroglyphs set beside or around the figures",
@@ -296,7 +367,7 @@
     {
       "movement": "Q46805",
       "era": "c. 1000 to 1200",
-      "room": "before-1400",
+      "room": "before-1300",
       "summary": "The first style to spread across all of Western Europe since Rome. Monks painted churches, altar panels and great Bibles with bold, flat figures outlined in black, and an English workshop embroidered the Norman conquest on a cloth 70 metres long.",
       "cues": [
         "Stiff, flat figures with heavy black outlines and staring eyes",
@@ -319,7 +390,7 @@
     {
       "movement": "Q17001345",
       "era": "c. 1180 to 1350",
-      "room": "before-1400",
+      "room": "before-1300",
       "summary": "Painters in Baghdad, Mosul, Syria and Mamluk Cairo illustrated Arabic books: medical treatises, animal fables and above all the Maqamat of al-Hariri, comic tales of a silver-tongued rogue. Yahya al-Wasiti's 1237 copy fills its pages with camels, caravans, mosques and lively crowds.",
       "cues": [
         "Pages of Arabic script with pictures set into the text",
@@ -342,7 +413,7 @@
     {
       "movement": "Q683729",
       "era": "c. 900 to 1650",
-      "room": "before-1400",
+      "room": "before-1300",
       "summary": "Armenian monks illuminated Gospel books for centuries. The art peaked in the 13th century kingdom of Cilicia, where Toros Roslin painted delicate, jewel-coloured scenes framed by ornament full of birds and plants.",
       "cues": [
         "Small Gospel scenes on parchment in bright blue, red and gold",
@@ -365,7 +436,7 @@
     {
       "movement": "Q46825",
       "era": "c. 1150 to 1450",
-      "room": "before-1400",
+      "room": "1300-1550",
       "summary": "The age of cathedrals also gave Europe a courtly, elegant painting. Around 1400, the International Gothic spread the same refined style from Paris to Prague and Siena: swaying figures, flowing gold-edged robes, tiny flowers and calendar scenes in jewel-like colour.",
       "cues": [
         "Slender, swaying figures in long, flowing robes",
@@ -388,7 +459,7 @@
     {
       "movement": "Q5475328",
       "era": "1271 to 1368",
-      "room": "before-1400",
+      "room": "1300-1550",
       "summary": "Under Mongol rule, many Chinese scholars refused to serve the court and painted for themselves and their friends. The Four Masters of the Yuan, above all Ni Zan and Huang Gongwang, made quiet landscapes in dry ink that express the painter's mind rather than the view.",
       "cues": [
         "Ink on paper, with dry, scratchy, deliberate brushwork",
@@ -411,7 +482,7 @@
     {
       "movement": "Q979160",
       "era": "c. 1280 to 1400",
-      "room": "before-1400",
+      "room": "1300-1550",
       "summary": "Italian painters began to break away from flat, gold-ground Byzantine icons, giving figures weight, emotion and a believable space to stand in. Cimabue and Duccio led the way, and Giotto is its towering name.",
       "cues": [
         "Gold-leaf backgrounds and halos, but figures that look solid and heavy",
@@ -435,7 +506,7 @@
     {
       "movement": "Q443153",
       "era": "c. 1420 to 1520",
-      "room": "1400-1600",
+      "room": "1300-1550",
       "summary": "Painters in Bruges, Ghent and Brussels perfected oil paint, building up thin glazes to capture every reflection, fabric and hair. Religious scenes are set in contemporary Flemish rooms and towns.",
       "cues": [
         "Microscopic detail: jewels, fur, brocade and reflections in metal or mirrors",
@@ -452,7 +523,7 @@
     {
       "movement": "Q1472236",
       "era": "c. 1400 to 1490",
-      "room": "1400-1600",
+      "room": "1300-1550",
       "summary": "Florentine artists rediscovered classical antiquity and worked out linear perspective, so a painting became a window onto measured, orderly space.",
       "cues": [
         "Floor tiles and buildings that recede to a single vanishing point",
@@ -469,7 +540,7 @@
     {
       "movement": "Q678664",
       "era": "c. 1300 to 1650",
-      "room": "1400-1600",
+      "room": "1300-1550",
       "summary": "Painted for the shahs' libraries in Herat, Tabriz and Isfahan, Persian miniatures illustrate poems and epics such as the Shahnameh. Every inch is patterned: tiled palaces, flowering meadows, jewel-coloured robes, all seen from a high, floating viewpoint. Later, Reza Abbasi's generation turned to single figures of elegant young courtiers.",
       "cues": [
         "Small book pages with blocks of Persian text in neat panels",
@@ -492,7 +563,7 @@
     {
       "movement": "Q2864582",
       "era": "c. 1325 to 1550",
-      "room": "1400-1600",
+      "room": "1300-1550",
       "summary": "From their island capital Tenochtitlan, the Aztecs ruled much of Mexico until the Spanish conquest in 1521. Their painter-scribes recorded calendars, rituals, tribute and history in screenfold books, in a crisp picture language that Aztec painters kept using for the Spanish in the decades after.",
       "cues": [
         "Bright, flat colour inside thick, even black outlines",
@@ -512,32 +583,9 @@
       ]
     },
     {
-      "movement": "Q268639",
-      "era": "c. 1450 to 1750",
-      "room": "1400-1600",
-      "summary": "The court painters of Istanbul recorded the Ottoman Empire's own history: sultans' portraits, campaigns, sieges, city maps and the great festival parades. Their style is bold and documentary, with clear outlines and flat colour, less dreamlike than the Persian painting it grew from.",
-      "cues": [
-        "Crowds of soldiers, janissaries and guilds in tall white or red hats",
-        "Bold, flat colour and clear outlines with little shading",
-        "Real places and events: sieges, parades, maps of cities seen from above",
-        "Sultans in huge turbans, drawn larger than anyone around them"
-      ],
-      "mistakes": [
-        { "vs": "Persian miniature", "text": "Persian painters illustrate poems, with lush patterned gardens and tiled palaces. Ottoman painters illustrate history, plainer and more matter of fact." },
-        { "vs": "Mughal", "text": "Mughal painting has softer shading and realistic faces, with Indian dress and landscapes. Ottoman figures are flatter and more schematic." }
-      ],
-      "works": [
-        { "id": "Q7646467", "file": "Mock battle from the 1582 festivities from the Surname‑i Hümayun.jpg", "title": "Mock Battle, from the Surname-i Hümayun", "artist": "Nakkaş Osman", "year": 1583 },
-        { "id": "Q135454548", "file": "Map of Aleppo from Menazilname.jpg", "title": "Map of Aleppo, from the Menazilname", "artist": "Matrakçı Nasuh", "year": 1537 },
-        { "id": "Q16642927", "file": "Hünername II, 103b.jpg", "title": "Page from the Hünername", "artist": "Nakkaş Osman", "year": 1588 },
-        { "id": "Q12803690", "file": "Surname 51b.jpg", "title": "Page from the Surname-i Vehbi", "artist": "Levni", "year": 1720 },
-        { "id": "Q110637856", "file": "Mustafa II dressed in full armour.JPG", "title": "Sultan Mustafa II in Armour", "artist": "Levni", "year": 1715 }
-      ]
-    },
-    {
       "movement": "Q1251541",
       "era": "c. 1400 to 1700",
-      "room": "1400-1600",
+      "room": "1300-1550",
       "summary": "The great knotted carpets of Safavid Iran, Ottoman Turkey and Mughal India were made in court workshops from painters' designs, with millions of knots each. Europeans prized them so much that they appear in Renaissance paintings, which is why some types are named after Holbein and Lotto.",
       "cues": [
         "A large central medallion, often with quarter-medallions in the corners",
@@ -560,7 +608,7 @@
     {
       "movement": "Q2688661",
       "era": "c. 1400 to 1800",
-      "room": "1400-1600",
+      "room": "1300-1550",
       "summary": "Ethiopia has been Christian since the 300s, and its monasteries kept a painting tradition of their own for over a thousand years. Icons, folding diptychs and illuminated Gospels show saints and the Virgin with huge almond eyes, in strong reds, yellows and greens.",
       "cues": [
         "Large almond-shaped eyes and frontal faces, outlined in black",
@@ -583,7 +631,7 @@
     {
       "movement": "Q248101",
       "era": "c. 1500 to 1897",
-      "room": "1400-1600",
+      "room": "1300-1550",
       "summary": "The court of the Kingdom of Benin, in what is now southern Nigeria, had its guild of casters make hundreds of brass plaques to cover the wooden pillars of the palace. They show the Oba, his chiefs and warriors, and Portuguese traders. British troops looted them in 1897.",
       "cues": [
         "Rectangular brass panels cast in relief, with nail holes at the edges",
@@ -606,7 +654,7 @@
     {
       "movement": "Q1998617",
       "era": "c. 1100 to 1700",
-      "room": "1400-1600",
+      "room": "1300-1550",
       "summary": "Russia took icon painting from Byzantium and made it its own. In Novgorod and then Moscow, painters such as Theophanes the Greek, Andrei Rublev and Dionisius lightened the colours and lengthened the figures, creating calm, glowing images for church screens.",
       "cues": [
         "Paint on wooden panels, with gold or warm yellow backgrounds",
@@ -627,26 +675,9 @@
       ]
     },
     {
-      "movement": "Q1378978",
-      "era": "c. 1450 to 1700",
-      "room": "1400-1600",
-      "summary": "After Constantinople fell in 1453, Venetian-ruled Crete became the centre of Greek icon painting. Its painters could work in strict Byzantine style or mix in Italian ideas, sometimes in the same workshop. El Greco trained here before leaving for Venice and Spain.",
-      "cues": [
-        "Gold backgrounds and the long, narrow faces of Byzantine icons",
-        "Greek inscriptions naming the saints and scenes",
-        "Highlights drawn as crisp white lines on robes and faces",
-        "Italian touches: deeper space, buildings and busy crowds"
-      ],
-      "mistakes": [
-        { "vs": "Proto-Renaissance", "text": "Giotto's generation also used gold grounds, but with Latin inscriptions and heavier, rounder figures. Cretan icons are later and keep sharp Byzantine faces and Greek lettering." },
-        { "vs": "Mannerism", "text": "El Greco's later Spanish paintings stretch their figures like Mannerism, but his Cretan works still look like icons, with gold, flat space and Greek letters." }
-      ],
-      "works": ["Q109720164", "Q3078569", "Q109287241", "Q109311797", { "id": "Q109818403", "title": "Virgin of the Burning Bush" }]
-    },
-    {
       "movement": "Q558875",
       "era": "c. 1460 to 1560",
-      "room": "1400-1600",
+      "room": "1300-1550",
       "summary": "Scholar-painters in the wealthy city of Suzhou, led by Shen Zhou and his pupil Wen Zhengming, painted for themselves and their friends rather than for the imperial court. Their quiet landscapes join painting, poetry and calligraphy on one sheet.",
       "cues": [
         "Ink and pale colour on paper or silk, as hanging scrolls, handscrolls and album leaves",
@@ -656,14 +687,15 @@
       ],
       "mistakes": [
         { "vs": "Kanō School", "text": "Kanō painters learned from Chinese ink painting too, but worked on a grand scale for Japanese warlords, often on gold. Wu painting is small and private, made for fellow scholars." },
-        { "vs": "Shanghai School", "text": "Shanghai painters of the late 1800s use the same scroll formats, but with bold, wet strokes and bright colour, usually flowers rather than landscapes." }
+        { "vs": "Shanghai School", "text": "Shanghai painters of the late 1800s use the same scroll formats, but with bold, wet strokes and bright colour, usually flowers rather than landscapes." },
+        { "vs": "Qing dynasty", "text": "Qing painters a century later copied the same old masters more strictly, or broke away into odd, personal ink. Wu School scrolls are gentler and more relaxed, often with a scholar's garden or retreat." }
       ],
       "works": ["Q20268227", "Q20881262", "Q85393416", "Q49354955"]
     },
     {
       "movement": "Q756712",
       "era": "c. 1350 to 1570",
-      "room": "1400-1600",
+      "room": "1300-1550",
       "summary": "Zen monks brought Chinese ink painting to Japan, and in the Muromachi period painter-monks such as Josetsu, Shūbun and Sesshū made it their own: misty landscapes and Zen riddles in black ink on paper, painted in temples and for the shogun's circle.",
       "cues": [
         "Black ink only, or with the faintest wash of colour",
@@ -684,26 +716,9 @@
       ]
     },
     {
-      "movement": "Q252801",
-      "era": "c. 1480 to 1870",
-      "room": "1400-1600",
-      "summary": "For four centuries one family workshop painted for Japan's shoguns and warlords, filling castle halls with huge gold-leaf screens. Bold brushwork borrowed from Chinese ink painting meets Japanese colour and scale. It flourished most around 1600.",
-      "cues": [
-        "Folding screens and sliding doors, often covered in gold leaf",
-        "Powerful, thick brush outlines on trees, rocks and animals",
-        "Chinese subjects: lions, tigers, sages and misty mountains",
-        "Bands of gold cloud that hide and divide parts of the scene"
-      ],
-      "mistakes": [
-        { "vs": "Rinpa", "text": "Rinpa uses gold too, but flattens nature into decorative pattern in soft colour with few outlines. Kanō keeps strong, calligraphic brush lines and solid forms." },
-        { "vs": "Wu School", "text": "Wu painters worked in ink on small scrolls for private enjoyment. Kanō screens are big, public and often blaze with colour and gold." }
-      ],
-      "works": ["Q81818937", "Q20982926", "Q44461289", "Q20880892"]
-    },
-    {
       "movement": "Q1474884",
       "era": "c. 1490 to 1527",
-      "room": "1400-1600",
+      "room": "1300-1550",
       "summary": "The brief peak of Leonardo, Raphael and Michelangelo in Florence and Rome, when harmony, balance and idealised beauty were pushed as far as they would go.",
       "cues": [
         "Stable, pyramid-shaped groups of figures",
@@ -720,7 +735,7 @@
     {
       "movement": "Q610687",
       "era": "c. 1470 to 1600",
-      "room": "1400-1600",
+      "room": "1300-1550",
       "summary": "Venice built its art on colour and light rather than drawing: Bellini, Giorgione, Titian, Tintoretto and Veronese painted in rich oils on canvas.",
       "cues": [
         "Warm, glowing colour: deep reds, golds and luminous skin",
@@ -735,26 +750,9 @@
       "works": ["Q727875", "Q930137", "Q1206860", "Q185255", "Q2472983", "Q2269343"]
     },
     {
-      "movement": "Q131808",
-      "era": "c. 1520 to 1600",
-      "room": "1400-1600",
-      "summary": "After the High Renaissance, painters exaggerated its ideals on purpose: elongated bodies, strained poses, odd spaces and acid colours.",
-      "cues": [
-        "Long necks, small heads and stretched limbs",
-        "Twisting, serpentine poses that look uncomfortable",
-        "Crowded or illogical space with no clear focal point",
-        "Cool, artificial colours such as pinks, lime greens and icy blues"
-      ],
-      "mistakes": [
-        { "vs": "High Renaissance", "text": "It aims for calm balance; Mannerism unsettles it on purpose." },
-        { "vs": "Baroque", "text": "The Baroque keeps the drama but returns to believable bodies and uses strong light to guide the eye." }
-      ],
-      "works": ["Q867403", "Q1430990", "Q94802", "Q1220013", "Q1328065", "Q699319"]
-    },
-    {
       "movement": "Q610877",
       "era": "c. 1490 to 1600",
-      "room": "1400-1600",
+      "room": "1300-1550",
       "summary": "Renaissance ideas crossed the Alps to Germany, the Low Countries and England. Dürer, Cranach, Holbein and Bruegel paired Italian proportion and perspective with the North's sharp, unidealised detail, painting portraits, landscapes, peasants and moral satire as well as saints.",
       "cues": [
         "Precise, wiry line, as if drawn by an engraver",
@@ -777,9 +775,83 @@
       ]
     },
     {
+      "movement": "Q131808",
+      "era": "c. 1520 to 1600",
+      "room": "1550-1800",
+      "summary": "After the High Renaissance, painters exaggerated its ideals on purpose: elongated bodies, strained poses, odd spaces and acid colours.",
+      "cues": [
+        "Long necks, small heads and stretched limbs",
+        "Twisting, serpentine poses that look uncomfortable",
+        "Crowded or illogical space with no clear focal point",
+        "Cool, artificial colours such as pinks, lime greens and icy blues"
+      ],
+      "mistakes": [
+        { "vs": "High Renaissance", "text": "It aims for calm balance; Mannerism unsettles it on purpose." },
+        { "vs": "Baroque", "text": "The Baroque keeps the drama but returns to believable bodies and uses strong light to guide the eye." }
+      ],
+      "works": ["Q867403", "Q1430990", "Q94802", "Q1220013", "Q1328065", "Q699319"]
+    },
+    {
+      "movement": "Q268639",
+      "era": "c. 1450 to 1750",
+      "room": "1550-1800",
+      "summary": "The court painters of Istanbul recorded the Ottoman Empire's own history: sultans' portraits, campaigns, sieges, city maps and the great festival parades. Their style is bold and documentary, with clear outlines and flat colour, less dreamlike than the Persian painting it grew from.",
+      "cues": [
+        "Crowds of soldiers, janissaries and guilds in tall white or red hats",
+        "Bold, flat colour and clear outlines with little shading",
+        "Real places and events: sieges, parades, maps of cities seen from above",
+        "Sultans in huge turbans, drawn larger than anyone around them"
+      ],
+      "mistakes": [
+        { "vs": "Persian miniature", "text": "Persian painters illustrate poems, with lush patterned gardens and tiled palaces. Ottoman painters illustrate history, plainer and more matter of fact." },
+        { "vs": "Mughal", "text": "Mughal painting has softer shading and realistic faces, with Indian dress and landscapes. Ottoman figures are flatter and more schematic." }
+      ],
+      "works": [
+        { "id": "Q7646467", "file": "Mock battle from the 1582 festivities from the Surname‑i Hümayun.jpg", "title": "Mock Battle, from the Surname-i Hümayun", "artist": "Nakkaş Osman", "year": 1583 },
+        { "id": "Q135454548", "file": "Map of Aleppo from Menazilname.jpg", "title": "Map of Aleppo, from the Menazilname", "artist": "Matrakçı Nasuh", "year": 1537 },
+        { "id": "Q16642927", "file": "Hünername II, 103b.jpg", "title": "Page from the Hünername", "artist": "Nakkaş Osman", "year": 1588 },
+        { "id": "Q12803690", "file": "Surname 51b.jpg", "title": "Page from the Surname-i Vehbi", "artist": "Levni", "year": 1720 },
+        { "id": "Q110637856", "file": "Mustafa II dressed in full armour.JPG", "title": "Sultan Mustafa II in Armour", "artist": "Levni", "year": 1715 }
+      ]
+    },
+    {
+      "movement": "Q252801",
+      "era": "c. 1480 to 1870",
+      "room": "1550-1800",
+      "summary": "For four centuries one family workshop painted for Japan's shoguns and warlords, filling castle halls with huge gold-leaf screens. Bold brushwork borrowed from Chinese ink painting meets Japanese colour and scale. It flourished most around 1600.",
+      "cues": [
+        "Folding screens and sliding doors, often covered in gold leaf",
+        "Powerful, thick brush outlines on trees, rocks and animals",
+        "Chinese subjects: lions, tigers, sages and misty mountains",
+        "Bands of gold cloud that hide and divide parts of the scene"
+      ],
+      "mistakes": [
+        { "vs": "Rinpa", "text": "Rinpa uses gold too, but flattens nature into decorative pattern in soft colour with few outlines. Kanō keeps strong, calligraphic brush lines and solid forms." },
+        { "vs": "Wu School", "text": "Wu painters worked in ink on small scrolls for private enjoyment. Kanō screens are big, public and often blaze with colour and gold." }
+      ],
+      "works": ["Q81818937", "Q20982926", "Q44461289", "Q20880892"]
+    },
+    {
+      "movement": "Q1378978",
+      "era": "c. 1450 to 1700",
+      "room": "1550-1800",
+      "summary": "After Constantinople fell in 1453, Venetian-ruled Crete became the centre of Greek icon painting. Its painters could work in strict Byzantine style or mix in Italian ideas, sometimes in the same workshop. El Greco trained here before leaving for Venice and Spain.",
+      "cues": [
+        "Gold backgrounds and the long, narrow faces of Byzantine icons",
+        "Greek inscriptions naming the saints and scenes",
+        "Highlights drawn as crisp white lines on robes and faces",
+        "Italian touches: deeper space, buildings and busy crowds"
+      ],
+      "mistakes": [
+        { "vs": "Proto-Renaissance", "text": "Giotto's generation also used gold grounds, but with Latin inscriptions and heavier, rounder figures. Cretan icons are later and keep sharp Byzantine faces and Greek lettering." },
+        { "vs": "Mannerism", "text": "El Greco's later Spanish paintings stretch their figures like Mannerism, but his Cretan works still look like icons, with gold, flat space and Greek letters." }
+      ],
+      "works": ["Q109720164", "Q3078569", "Q109287241", "Q109311797", { "id": "Q109818403", "title": "Virgin of the Burning Bush" }]
+    },
+    {
       "movement": "Q37853",
       "era": "c. 1600 to 1730",
-      "room": "1600-1800",
+      "room": "1550-1800",
       "summary": "Counter-Reformation Rome and the royal courts of Europe wanted art that overwhelmed the senses: theatrical light, motion and emotion.",
       "cues": [
         "Strong contrast of light and dark, often a spotlight from one side",
@@ -796,7 +868,7 @@
     {
       "movement": "Q2352880",
       "era": "c. 1600 to 1700",
-      "room": "1600-1800",
+      "room": "1550-1800",
       "summary": "In the newly independent, Protestant Dutch Republic, merchants rather than churches bought art, so painters specialised in portraits, interiors, landscapes and still lifes.",
       "cues": [
         "Quiet domestic interiors lit by a window, usually on the left",
@@ -811,9 +883,33 @@
       "works": ["Q185372", "Q219831", "Q167605", "Q523974", "Q764831", "Q17319913"]
     },
     {
+      "movement": "Q8733",
+      "era": "1644 to 1912",
+      "room": "1550-1800",
+      "summary": "Under the Manchu Qing emperors Chinese painting split several ways. Court painters followed the old masters, loyalists of the fallen Ming such as Bada Shanren and Shitao painted strange, personal ink pictures, and the Italian Jesuit Giuseppe Castiglione blended Western shading into court painting.",
+      "cues": [
+        "Ink landscapes built from old masters, or wildly free brushwork with blank paper around it",
+        "Odd, deliberately awkward birds and fish with sharp, staring eyes (Bada Shanren)",
+        "Court scrolls in bright colour with Western shading and perspective (Castiglione)",
+        "Long inscriptions and many red collectors' seals, including the emperors' own"
+      ],
+      "mistakes": [
+        { "vs": "Wu School", "text": "Wu School paintings are Ming, calmer and gentler scholar landscapes. Qing ink is either stricter copying of old masters, or much odder and more personal." },
+        { "vs": "Song dynasty", "text": "Song landscapes are grand and misty, with real-looking mountains. Qing painters reworked earlier styles rather than looking at nature." },
+        { "vs": "Shanghai School", "text": "The Shanghai School is late Qing and modern, with loud colour and calligraphic flowers. Earlier Qing painting is drier and more restrained." }
+      ],
+      "works": [
+        { "file": "Peacock Spreads Its Tail.jpg", "title": "Peacock Spreading Its Tail Feathers", "artist": "Giuseppe Castiglione", "year": 1758 },
+        { "file": "Bada Shanren (Zhu Da) - Fish and rocks - 1989.363.137 - Metropolitan Museum of Art.jpg", "title": "Fish and Rocks", "artist": "Bada Shanren", "year": 1699 },
+        { "file": "清 石濤(朱若極) 山水人物圖 冊頁-Landscape with Figure MET DP153922.jpg", "title": "Landscape with Figure", "artist": "Shitao", "year": 1678 },
+        { "id": "Q22343433", "title": "The Kangxi Emperor's Southern Inspection Tour, Scroll Four", "year": 1698 },
+        "Q78865996"
+      ]
+    },
+    {
       "movement": "Q3179819",
       "era": "c. 1600 to 1850",
-      "room": "1600-1800",
+      "room": "1550-1800",
       "summary": "Rinpa turned nature into bold, flat design: irises, waves and plum branches set against shining gold. It was never a workshop, but a style revived by admirers a century apart, from Sōtatsu and Kōrin to Hōitsu and Kiitsu.",
       "cues": [
         "Flowers, waves and grasses simplified into rhythmic, repeating shapes",
@@ -830,7 +926,7 @@
     {
       "movement": "Q2928221",
       "era": "c. 1700 to 1850",
-      "room": "1600-1800",
+      "room": "1550-1800",
       "summary": "\"Southern painting\", also called bunjinga, was Japan's literati art. Doctors, poets and merchants who had never been to China painted dreamy versions of Chinese scholar landscapes, freer and more personal than the official schools.",
       "cues": [
         "Ink and soft colour on paper, in hanging scrolls and fans",
@@ -853,7 +949,7 @@
     {
       "movement": "Q1049336",
       "era": "c. 1560 to 1720",
-      "room": "1600-1800",
+      "room": "1550-1800",
       "summary": "In the workshops of Akbar, Jahangir and Shah Jahan, Persian and Indian painters (and a few European prints) came together. They painted crowded histories, glowing royal portraits and studies of animals so exact that they still serve naturalists.",
       "cues": [
         "Small, jewel-bright pages with wide decorated borders",
@@ -876,7 +972,7 @@
     {
       "movement": "Q2988788",
       "era": "c. 1600 to 1850",
-      "room": "1600-1800",
+      "room": "1550-1800",
       "summary": "In the courts of Rajasthan and the Himalayan hill states, painters illustrated love poems, Hindu epics and their rulers' daily lives. Krishna and Radha meet in glowing groves under fiery skies. Each court had its own look, from the hot flat colour of Mewar to the cool, delicate hill painting of Nainsukh.",
       "cues": [
         "Blazing flat colour: orange, red, saffron and deep green",
@@ -899,7 +995,7 @@
     {
       "movement": "Q916651",
       "era": "c. 1100 to today",
-      "room": "1600-1800",
+      "room": "1550-1800",
       "summary": "Tibetan Buddhist paintings on cotton, mounted in silk so they can be rolled up and carried between monasteries. Painters followed strict measurements for every deity, and used the paintings for teaching and meditation.",
       "cues": [
         "One large central figure, ringed by many smaller deities and teachers",
@@ -922,7 +1018,7 @@
     {
       "movement": "Q3108623",
       "era": "c. 1650 to 1800",
-      "room": "1600-1800",
+      "room": "1550-1800",
       "summary": "In the old Inca capital of Cusco, Indigenous and mestizo painters made Catholic images their own. Virgins stand stiff as statues in triangular gowns brocaded with gold, and Andean birds, fruits and even guinea pigs appear in Bible scenes.",
       "cues": [
         "Gold patterns stamped all over robes, laid on top of the paint",
@@ -945,7 +1041,7 @@
     {
       "movement": "Q12199969",
       "era": "c. 1710 to 1800",
-      "room": "1600-1800",
+      "room": "1550-1800",
       "summary": "In New Spain (colonial Mexico), painters made sets of pictures that sorted families of mixed Spanish, Indigenous and African descent into named categories, ranked by the colonial order. They show careful portraits, clothes, food and trades, and record how colonial society saw itself.",
       "cues": [
         "Family groups: a father, a mother and a child, labelled with a category",
@@ -968,7 +1064,7 @@
     {
       "movement": "Q1187814",
       "era": "c. 1400 to 1900",
-      "room": "1600-1800",
+      "room": "1550-1800",
       "summary": "Korean painting came into its own in the 1700s, when Jeong Seon painted Korea's real mountains instead of imagined Chinese ones, and Kim Hong-do and Shin Yun-bok sketched everyday life: wrestlers, schoolboys, washerwomen and flirting nobles.",
       "cues": [
         "Ink on paper with light washes of colour",
@@ -991,7 +1087,7 @@
     {
       "movement": "Q982897",
       "era": "c. 1650 to 1900",
-      "room": "1600-1800",
+      "room": "1550-1800",
       "summary": "Cheap, hand-coloured woodcuts and engravings sold at Russian markets and pinned on peasant walls. Lubki told folk tales, saints' lives, jokes and satire, like the mice burying the cat (often read as a jab at Peter the Great), with text carved right into the picture.",
       "cues": [
         "Bold black outlines filled with bright, splashy hand colouring",
@@ -1014,7 +1110,7 @@
     {
       "movement": "Q122960",
       "era": "c. 1720 to 1780",
-      "room": "1600-1800",
+      "room": "1550-1800",
       "summary": "French aristocrats traded Baroque grandeur for intimacy and pleasure: flirtation, parties in parks and pastel-coloured mythology.",
       "cues": [
         "Pastel palette of powder blue, pink, pistachio and cream",
@@ -1031,7 +1127,7 @@
     {
       "movement": "Q14378",
       "era": "c. 1760 to 1830",
-      "room": "1600-1800",
+      "room": "1550-1800",
       "summary": "Inspired by the excavations at Pompeii and by Enlightenment ideals, painters returned to the clarity and virtue of ancient Greece and Rome.",
       "cues": [
         "Smooth, invisible brushwork with a polished finish",
@@ -1174,6 +1270,29 @@
         { "file": "Adiparwa (I Ketut Gedé).jpg", "title": "Scenes from the Adiparwa", "artist": "I Ketut Gedé", "year": 1890 },
         { "file": "Smaradahana (I Ketut Gedé).jpg", "title": "Scenes from the Smaradahana", "artist": "I Ketut Gedé", "year": 1890 },
         { "file": "Bedawang Nala (I Ketut Gedé).jpg", "title": "Bedawang Nala, the cosmic turtle", "artist": "I Ketut Gedé", "year": 1890 }
+      ]
+    },
+    {
+      "movement": "Q7059995",
+      "era": "c. 1750 to today",
+      "room": "1800-1860",
+      "summary": "The peoples of the Pacific Northwest, among them the Tlingit, Haida and Tsimshian, paint and weave their clan crests in formline: thick, swelling outlines that divide an animal into ovals and U shapes. Chilkat robes, woven from mountain goat wool and cedar bark, show the style at its most intricate.",
+      "cues": [
+        "Bold black outlines that swell and taper, forming rounded rectangles called ovoids",
+        "Animals split down the middle and spread out flat, with faces and eyes packed into every joint",
+        "A limited palette of black, white, yellow and blue-green",
+        "A five-sided robe with a long fringe along the bottom (Chilkat weaving)"
+      ],
+      "mistakes": [
+        { "vs": "Navajo weaving", "text": "Navajo blankets have stripes, diamonds and zigzags. Northwest Coast robes are full of animal faces and eyes, drawn in curved formline." },
+        { "vs": "Ledger art", "text": "Ledger drawings show people and horses in action on paper. Northwest Coast art turns crest animals into tight, symmetrical designs." }
+      ],
+      "works": [
+        { "file": "Unknown artist - Ceremonial Garment (Naaxein) (Chilkat Blanket) - 1981.69 - Cleveland Museum of Art.jpg", "title": "Chilkat Robe (Naaxein)", "artist": "", "year": 1880 },
+        { "file": "Chilkat robe by Mary Ebbetts Hunt (Anisalaga), Tlingit people, Honolulu Museum of Art, 4183.JPG", "title": "Chilkat Robe", "artist": "Mary Ebbetts Hunt", "year": 1890 },
+        { "file": "Naaxein (Chilkat Robe), Tlingit, Peabody Essex Museum.JPG", "title": "Chilkat Robe (Naaxein)", "artist": "", "year": 1880 },
+        { "file": "Sheldon Jackson Museum - Tlingit blanket 01.jpg", "title": "Tlingit Blanket", "artist": "", "year": 1880 },
+        { "file": "Chilkat Blanket - Royal Ontario Museum (8032220562).jpg", "title": "Chilkat Blanket", "artist": "", "year": 1880 }
       ]
     },
     {
@@ -1490,29 +1609,6 @@
       ]
     },
     {
-      "movement": "Q420716",
-      "era": "tens of thousands of years to today",
-      "room": "1860-1900",
-      "summary": "The world's oldest continuous art tradition. In Arnhem Land, artists paint ancestral beings and animals on sheets of stringybark in ochre, often in 'x-ray' style showing bones and organs. In the 1880s, Tommy McRae of the Kwatkwat people drew ceremonies and hunts in ink silhouettes.",
-      "cues": [
-        "Earth colours only: red and yellow ochre, white clay and charcoal black",
-        "Fine cross-hatching (rarrk) filling the bodies of animals and spirits",
-        "X-ray views of kangaroos, fish and anteaters showing their insides",
-        "Figures floating on a plain ground, with no horizon"
-      ],
-      "mistakes": [
-        { "vs": "Tapa", "text": "Tapa is bark beaten into cloth and stamped with repeating patterns. Aboriginal bark paintings are painted directly on a flattened sheet of bark, with animals and ancestral beings." },
-        { "vs": "Ledger art", "text": "Plains ledger art shows warriors and horses in crayon on account-book pages. Aboriginal painting uses ochres and cross-hatching, and McRae's drawings are black silhouettes." }
-      ],
-      "works": [
-        { "file": "Unknown ARTIST - Kunwinjku people - Wambiddyer anteater - Google Art Project.jpg", "title": "Wambiddyer (Anteater), Kunwinjku", "artist": "", "year": 1912 },
-        { "file": "Tommy McRae - Ceremony; Hunting possum - Google Art Project.jpg", "title": "Ceremony; Hunting Possum", "artist": "Tommy McRae", "year": 1880 },
-        { "file": "Australie Aborigene ancetre totemique kangourou.jpg", "title": "Kangaroo Ancestor", "artist": "", "year": 1915 },
-        { "file": "Tommy McRAE - Kwatkwat people - (Corroboree) Sketchbook mainly of activities of Aborigines and Whites - Google Art Project.jpg", "title": "Corroboree", "artist": "Tommy McRae", "year": 1890 },
-        { "file": "Tommy McRAE - Kwatkwat people - (Men boxing) Sketchbook mainly of activities of Aborigines and Whites - Google Art Project.jpg", "title": "Men Boxing", "artist": "Tommy McRae", "year": 1890 }
-      ]
-    },
-    {
       "movement": "Q109260",
       "era": "c. 1870 to 1923",
       "room": "1860-1900",
@@ -1718,6 +1814,30 @@
       ]
     },
     {
+      "movement": "Q330369",
+      "era": "c. 1860 to 1920",
+      "room": "1860-1900",
+      "summary": "William Morris and his followers rebelled against cheap factory goods, reviving hand printing, weaving and embroidery. Their wallpapers and fabrics turned English hedgerows, birds and garden flowers into dense, endlessly repeating patterns.",
+      "cues": [
+        "A pattern that repeats across the whole surface rather than one picture",
+        "Twisting leaves, willow, acanthus and garden flowers, with songbirds tucked in",
+        "Flat shapes with no shadows, in soft natural dye colours: indigo, madder red, olive and ochre",
+        "Leaves and stems that interlace and overlap, filling every gap"
+      ],
+      "mistakes": [
+        { "vs": "Art Nouveau", "text": "Art Nouveau uses long whiplash curves and stylised women. Arts and Crafts patterns are denser and more medieval, built from real English plants and birds." },
+        { "vs": "Islamic carpets", "text": "Morris studied Persian carpets closely, but his designs use English flowers and birds and are printed on cloth or paper rather than knotted." },
+        { "vs": "Pre-Raphaelites", "text": "Pre-Raphaelites paint stories with figures. Arts and Crafts designs, often by the same circle, are patterns for walls and furniture." }
+      ],
+      "works": [
+        { "file": "Morris Strawberry Thief 1883.jpg", "title": "Strawberry Thief", "artist": "William Morris", "year": 1883 },
+        { "file": "Willow Bough MET DP306734.jpg", "title": "Willow Bough", "artist": "William Morris", "year": 1887 },
+        { "file": "Swan and Rush and Iris wallpaper Walter Crane.jpg", "title": "Swan, Rush and Iris", "artist": "Walter Crane", "year": 1875 },
+        { "file": "Charles Francis Annesley Voysey - Tulip - Google Art Project.jpg", "title": "Tulip", "artist": "C. F. A. Voysey", "year": 1894 },
+        { "file": "Morris & COMPANY, London - Acanthus portière - Google Art Project.jpg", "title": "Acanthus Portière", "artist": "Morris & Co.", "year": 1895 }
+      ]
+    },
+    {
       "movement": "Q34636",
       "era": "c. 1890 to 1910",
       "room": "1860-1900",
@@ -1895,6 +2015,29 @@
         { "file": "Ewe kente stripes, Ghana.jpg", "title": "Ewe Kente", "artist": "" },
         { "file": "Ewe Kente Pattern.jpg", "title": "Ewe Kente Pattern", "artist": "" },
         { "file": "Ewe kente 2, Ghana.JPG", "title": "Ewe Kente Cloth", "artist": "" }
+      ]
+    },
+    {
+      "movement": "Q420716",
+      "era": "tens of thousands of years to today",
+      "room": "1900-on",
+      "summary": "The world's oldest continuous art tradition. In Arnhem Land, artists paint ancestral beings and animals on sheets of stringybark in ochre, often in 'x-ray' style showing bones and organs. In the 1880s, Tommy McRae of the Kwatkwat people drew ceremonies and hunts in ink silhouettes.",
+      "cues": [
+        "Earth colours only: red and yellow ochre, white clay and charcoal black",
+        "Fine cross-hatching (rarrk) filling the bodies of animals and spirits",
+        "X-ray views of kangaroos, fish and anteaters showing their insides",
+        "Figures floating on a plain ground, with no horizon"
+      ],
+      "mistakes": [
+        { "vs": "Tapa", "text": "Tapa is bark beaten into cloth and stamped with repeating patterns. Aboriginal bark paintings are painted directly on a flattened sheet of bark, with animals and ancestral beings." },
+        { "vs": "Ledger art", "text": "Plains ledger art shows warriors and horses in crayon on account-book pages. Aboriginal painting uses ochres and cross-hatching, and McRae's drawings are black silhouettes." }
+      ],
+      "works": [
+        { "file": "Unknown ARTIST - Kunwinjku people - Wambiddyer anteater - Google Art Project.jpg", "title": "Wambiddyer (Anteater), Kunwinjku", "artist": "", "year": 1912 },
+        { "file": "Tommy McRae - Ceremony; Hunting possum - Google Art Project.jpg", "title": "Ceremony; Hunting Possum", "artist": "Tommy McRae", "year": 1880 },
+        { "file": "Australie Aborigene ancetre totemique kangourou.jpg", "title": "Kangaroo Ancestor", "artist": "", "year": 1915 },
+        { "file": "Tommy McRAE - Kwatkwat people - (Corroboree) Sketchbook mainly of activities of Aborigines and Whites - Google Art Project.jpg", "title": "Corroboree", "artist": "Tommy McRae", "year": 1890 },
+        { "file": "Tommy McRAE - Kwatkwat people - (Men boxing) Sketchbook mainly of activities of Aborigines and Whites - Google Art Project.jpg", "title": "Men Boxing", "artist": "Tommy McRae", "year": 1890 }
       ]
     },
     {

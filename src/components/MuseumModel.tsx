@@ -51,9 +51,24 @@ const angleOf = (n: number) => -90 + SPREAD * (n - 0.5);
 const DOOR_MASK = `linear-gradient(90deg, #000 calc(50% - ${DOOR}px), transparent 0 calc(50% + ${DOOR}px), #000 0)`;
 
 /** A sign standing over a spot on the model, turned to face the viewer. */
-function Sign({ x, y, z = WALL_H + 2, className, children }: { x: number; y: number; z?: number; className?: string; children: ReactNode }) {
+function Sign({
+  x,
+  y,
+  z = WALL_H + 2,
+  anchor = 50,
+  className,
+  children,
+}: {
+  x: number;
+  y: number;
+  z?: number;
+  /** Where along the sign (in %) its stand is, so a sign can hang to one side of its spot. */
+  anchor?: number;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <div className={`${classes.sign} ${className ?? ''}`} style={{ left: x, top: y, '--z': `${z}px` } as CSSProperties}>
+    <div className={`${classes.sign} ${className ?? ''}`} style={{ left: x, top: y, '--z': `${z}px`, '--anchor': `${anchor}%` } as CSSProperties}>
       {children}
     </div>
   );
@@ -91,7 +106,8 @@ function Wedge({ room, here, onEnter }: { room: MuseumRoom; here?: MuseumRoom; o
         <div className={classes.edge} style={{ left: `${100 - inset}%`, top: depth, '--e': `${HALF_ANGLE}deg` } as CSSProperties}>
           <div className={classes.sideWall} data-side="right" style={{ width: WALL_H, height: SIDE_L }} />
         </div>
-        <Sign x={W_OUT / 2} y={depth * 0.06} className={classes.label}>
+        {/* Rooms 3 and 4 meet at the middle, so their signs hang outward to keep clear of each other. */}
+        <Sign x={W_OUT / 2} y={depth * 0.06} anchor={n === 3 ? 72 : n === 4 ? 28 : 50} className={classes.label}>
           <span className={classes.dates}>
             <span className={classes.number}>{n}</span>
             {room.label}

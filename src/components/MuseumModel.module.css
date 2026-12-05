@@ -221,7 +221,7 @@
 .sign {
   position: absolute;
   transform-origin: 0 0;
-  transform: translateZ(var(--z)) rotateZ(calc(-1 * var(--a, 0deg))) rotateX(calc(-1 * var(--tilt))) translate(-50%, -100%);
+  transform: translateZ(var(--z)) rotateZ(calc(-1 * var(--a, 0deg))) rotateX(calc(-1 * var(--tilt))) translate(calc(-1 * var(--anchor, 50%)), -100%);
   pointer-events: none;
 }
 
@@ -237,7 +237,7 @@
   content: '';
   position: absolute;
   bottom: 0;
-  left: 50%;
+  left: var(--anchor, 50%);
   width: 1.5px;
   height: 8px;
   background: rgb(42 36 32 / 0.6);
