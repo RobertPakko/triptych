@@ -15,7 +15,7 @@ export function AboutPage() {
           <Anchor href={`mailto:${EMAIL}`} inherit>
             {EMAIL}
           </Anchor>
-          ). It's just for fun and it’s not monetized.
+          ). It's just for fun and it’s not monetized. Featured art may not always align to a specific movement precisely. The history of art is diverse and it is impossible to generalize the past without losing nuance. I hope you enjoy the game and learn something new along the way!
         </Text>
       </Stack>
 
