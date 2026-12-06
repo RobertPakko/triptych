@@ -28,7 +28,7 @@ Not freestanding sculpture, vessels, masks, jewellery, weapons or tools. If you 
 
 **The image has to be flat too.** Use only images that are taken straight on, cropped to the work, evenly lit, and show the whole work (or a deliberate, well-known detail). No museum-case shots, angled walls, frames that dominate, or people in front. For textiles and reliefs this matters most: skip a work rather than use a poor photo of it.
 
-**Spread it around.** Aim for every day to mix regions and eras, with at least one round from outside Europe and North America whenever the data allows. Over a week, try to reach East Asia, South Asia and the Islamic world, Africa, the Americas and Oceania, and both pre-1500 and modern work. Don't pad a thin tradition with weak examples: one strong Ethiopian or barkcloth round beats three dull ones.
+**Pick strong examples.** Don't pad a thin tradition with weak examples: one strong Ethiopian or barkcloth round beats three dull ones.
 
 **Where the data comes from.** `npm run data:fetch` writes:
 
