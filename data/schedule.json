@@ -164,6 +164,9 @@
         "label": "Gustav Klimt — Art Nouveau",
         "artist": "Q34661",
         "movement": "Q34636",
+        "accept": [
+          "Q208208"
+        ],
         "fact": "Klimt used real gold leaf in his 'Golden Phase' works like The Kiss. He was inspired partly by his father's trade as a gold engraver and by the Byzantine mosaics he saw in Ravenna.",
         "works": [
           "Q698487",
