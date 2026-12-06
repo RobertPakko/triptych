@@ -132,10 +132,12 @@
   bottom: calc(var(--frame) / 2);
   translate: -50% 50%;
   max-width: calc(100% - 10px);
+  width: max-content;
   padding: 3px 13px 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* Long names wrap onto two even lines rather than being cut off (see plaqueSize). */
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 600;
   line-height: 1.1;

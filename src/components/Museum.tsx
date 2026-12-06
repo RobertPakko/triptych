@@ -432,9 +432,29 @@ export function MuseumRoomView({ room, movements, inOverlay, onEntrance, onRoom,
         </div>
       )}
       <div className={classes.roomBar} data-overlay={inOverlay || undefined}>
-        <Button variant="white" color="dark" radius="xl" size="sm" leftSection={<IconMap size={16} />} onClick={() => setMapOpen(true)}>
+        <Button
+          className={classes.mapButton}
+          variant="white"
+          color="dark"
+          radius="xl"
+          size="sm"
+          leftSection={<IconMap size={16} />}
+          onClick={() => setMapOpen(true)}
+        >
           Map
         </Button>
+        {/* Phones get the map as an icon, so the room's dates fit beside the arrows. */}
+        <ActionIcon
+          className={classes.mapIcon}
+          variant="white"
+          color="dark"
+          radius="xl"
+          size={36}
+          onClick={() => setMapOpen(true)}
+          aria-label="Map"
+        >
+          <IconMap size={18} />
+        </ActionIcon>
         <div className={classes.roomTitle} aria-live="polite">
           <span className={classes.roomTitleNumber}>Room {i + 1}</span>
           <span>{room.label}</span>

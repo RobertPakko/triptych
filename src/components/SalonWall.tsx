@@ -24,8 +24,23 @@ const MIN_WALL = 960;
 /**
  * Plaque text size that fits the frame: engraved capitals at most 13px, smaller on narrow frames.
  * Spaced serif capitals run up to about 0.9em each; the plate has 12px of padding a side.
+ * A name too long to fit on one line even at the smallest size wraps onto two instead (the
+ * plate's CSS balances the lines), sized so the longer line fits.
  */
-const plaqueSize = (name: string, frameWidth: number) => Math.max(7, Math.min(13, (frameWidth - 10 - 24) / (name.length * 0.9)));
+const PLAQUE_MAX = 13;
+const PLAQUE_MIN = 7;
+const fitSize = (chars: number, room: number) => room / (chars * 0.9);
+const plaqueSize = (name: string, frameWidth: number) => {
+  const room = frameWidth - 10 - 24;
+  let size = fitSize(name.length, room);
+  const words = name.split(' ');
+  if (size < PLAQUE_MIN && words.length > 1) {
+    // The longer of the two balanced lines: at least half the name, and never shorter than its longest word.
+    const line = Math.max(Math.ceil(name.length / 2), ...words.map((w) => w.length));
+    size = fitSize(line, room);
+  }
+  return Math.max(PLAQUE_MIN, Math.min(PLAQUE_MAX, size));
+};
 
 /**
  * Every movement's signature painting, hung frame to frame on a gallery wall the player can

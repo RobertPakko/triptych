@@ -154,8 +154,12 @@ const days = schedule.days.map((rounds, dayIndex) => {
       const shared = [...(workMovements.get(works[0]?.id) ?? [])].filter((m) =>
         works.every((w) => workMovements.get(w.id)?.has(m)),
       );
+      // `reject` drops a shared movement the works carry that is wrong for this round
+      // (Klimt's works are all tagged Art Nouveau, but his round answers Vienna Secession).
+      const reject = new Set((r.reject ?? []).map(canon));
       const accept = new Set();
-      for (const m of [movement, ...shared, ...(r.accept ?? []).map(canon)]) withParents(m, accept);
+      for (const m of [movement, ...shared.filter((m) => !reject.has(m)), ...(r.accept ?? []).map(canon)]) withParents(m, accept);
+      for (const m of reject) if (m !== movement) accept.delete(m);
       for (const m of accept) answerMovements.add(m);
       if (g) answerArtists.set(r.artist, g.artistName);
 
