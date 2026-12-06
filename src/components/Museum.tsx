@@ -27,6 +27,9 @@ function DatesOnSign({ label }: { label: string }) {
 
 type Point = number[];
 
+/** The middle of a polygon's points, good enough for placing a label. */
+const middle = (pts: Point[]) => [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
+
 /** A polygon's points for an SVG drawn over the panorama in fractions of its size. */
 const svgPoints = (pts: Point[]) => pts.map(([x, y]) => `${x},${y}`).join(' ');
 
@@ -46,6 +49,42 @@ function boxStyle(pts: Point[]): CSSProperties {
 }
 
 const HALL_ASPECT = hall.width / hall.height;
+
+/** Across the panorama, the middle of each door, and then of the pillar (which lights no door). */
+const LOOK_TARGETS = [...hall.doors.map((d) => middle(d.door)[0]), middle(hall.piece)[0]];
+
+/**
+ * Without a mouse to point with, light up whichever door the visitor stops in front of: once a
+ * swipe settles, the door nearest the middle of the view comes on, as if they had pointed at it.
+ * Facing the pillar lights nothing. Only on screens that can't hover and only when the hall pans.
+ */
+function useLightWhereLooking(scroller: RefObject<HTMLDivElement | null>, setLit: (i: number | null) => void) {
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const noHover = window.matchMedia('(hover: none)');
+    let timer = 0;
+    const settle = () => {
+      if (!noHover.matches || el.scrollWidth <= el.clientWidth + 1) return;
+      const centre = (el.scrollLeft + el.clientWidth / 2) / el.scrollWidth;
+      let nearest = 0;
+      LOOK_TARGETS.forEach((x, i) => {
+        if (Math.abs(x - centre) < Math.abs(LOOK_TARGETS[nearest] - centre)) nearest = i;
+      });
+      setLit(nearest < hall.doors.length ? nearest : null);
+    };
+    // Momentum keeps scroll events coming, so a short quiet spell means the view has come to rest.
+    const scroll = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(settle, 140);
+    };
+    el.addEventListener('scroll', scroll, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      el.removeEventListener('scroll', scroll);
+    };
+  }, [scroller, setLit]);
+}
 
 /**
  * A sign's lettering laid on its tablet: the tablet is seen at an angle, so in the picture its
@@ -135,7 +174,8 @@ function usePanning(scroller: RefObject<HTMLDivElement | null>) {
  * The entrance: a rendered panorama of a round hall with a doorway into each room around its far
  * side, in date order from left to right like the model, and in the middle a pillar with the
  * handprint on its face and the model of the museum on top (see scripts/hall). Pointing at a door
- * lights up the room behind it; on a touch screen the first tap does that and the second goes in.
+ * lights up the room behind it. On a touch screen the door the visitor swipes round to face lights
+ * up by itself, and tapping a lit door goes in; tapping an unlit one turns to it and lights it.
  */
 export function MuseumMap({ onEnter, onOpen }: { onEnter: (room: MuseumRoom) => void; onOpen: (movement: LearnMovement, image: HTMLImageElement | null) => void }) {
   const entrance = museumEntrance;
@@ -146,11 +186,18 @@ export function MuseumMap({ onEnter, onOpen }: { onEnter: (room: MuseumRoom) => 
   const [lit, setLit] = useState<number | null>(null);
   const [looked, setLooked] = useState(false);
   const touched = useRef(false);
+  useLightWhereLooking(scroller, setLit);
 
   const door = (i: number) => {
     if (dragged.current) return;
     if (touched.current && lit !== i) {
       setLit(i);
+      // Turn to face it, so the door that's lit is the one in front of the visitor.
+      const el = scroller.current;
+      if (el) {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollTo({ left: LOOK_TARGETS[i] * el.scrollWidth - el.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+      }
       return;
     }
     onEnter(rooms[i]);
@@ -213,7 +260,9 @@ export function MuseumMap({ onEnter, onOpen }: { onEnter: (room: MuseumRoom) => 
                   aria-label={`Room ${roomNumber(room)}: ${room.label}`}
                   onPointerEnter={(e) => e.pointerType === 'mouse' && setLit(i)}
                   onPointerLeave={(e) => e.pointerType === 'mouse' && setLit((l) => (l === i ? null : l))}
-                  onFocus={() => setLit(i)}
+                  // Only from the keyboard: a tap focuses the door too, and lighting it then would
+                  // make that same tap walk straight in.
+                  onFocus={(e) => e.currentTarget.matches(':focus-visible') && setLit(i)}
                   onBlur={() => setLit((l) => (l === i ? null : l))}
                   onClick={(e) => {
                     e.stopPropagation();
@@ -280,9 +329,6 @@ function MapOverlay({ here, onEnter, onHall, onClose }: { here: MuseumRoom; onEn
 }
 
 const mini = hall.miniature;
-
-/** The middle of a polygon's points, good enough for placing a label. */
-const middle = (pts: Point[]) => [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
 
 /**
  * The model of the museum from the entrance hall's pillar, rendered on its own (see scripts/hall):
