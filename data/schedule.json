@@ -130,7 +130,10 @@
         "movement": "Q191970",
         "fact": "Malevich first exhibited Black Square in 1915, hung high across the corner of the room: the spot traditionally reserved for an Orthodox icon in Russian homes.",
         "works": [
-          "Q1170315",
+          {
+            "id": "Q1170315",
+            "title": "Black Square"
+          },
           "Q579455",
           "Q17086791"
         ]

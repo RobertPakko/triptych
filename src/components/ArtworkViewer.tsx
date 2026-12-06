@@ -52,8 +52,9 @@ export function ArtworkViewer({ work, revealed, onClose, morph = true, low, aspe
             <div className={classes.toolbar}>
               <Text c="gray.3" fz="sm" lineClamp={1} style={{ flex: 1 }}>
                 {work.title}
-                {work.year && `, ${formatYear(work.year)}`}
-                {/* Commons file names often name the artist, so the link waits for the reveal. */}
+                {/* The year would point to the right museum room, and Commons file names often
+                    name the artist, so both wait for the reveal. */}
+                {revealed && work.year && `, ${formatYear(work.year)}`}
                 {revealed && (
                   <>
                     {' · '}
