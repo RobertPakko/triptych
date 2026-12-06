@@ -1,5 +1,5 @@
 {
-  "$comment": "Curated daily schedule. Each day has 5 rounds (easiest first). artist/movement are Wikidata QIDs; label is for humans. Optional: works (QIDs or exact titles) to override the default top-3-by-sitelinks; accept (extra movement QIDs counted as correct); reject (movements every work carries that should still count as wrong). Run `npm run data:build` after editing. excludeWorks: QIDs never shown. workOverrides: per-work fixes for bad Wikidata values (e.g. year).",
+  "$comment": "Curated daily schedule. Each day has 5 rounds (easiest first). artist/movement are Wikidata QIDs; label is for humans. Optional: works (QIDs or exact titles) to override the default top-3-by-sitelinks; accept (extra movement QIDs counted as correct). Run `npm run data:build` after editing. excludeWorks: QIDs never shown. workOverrides: per-work fixes for bad Wikidata values (e.g. year).",
   "startDate": "2026-12-04",
   "excludeWorks": [
     "Q334138",
@@ -164,9 +164,6 @@
         "label": "Gustav Klimt — Vienna Secession",
         "artist": "Q34661",
         "movement": "Q208208",
-        "reject": [
-          "Q34636"
-        ],
         "fact": "Klimt used real gold leaf in his 'Golden Phase' works like The Kiss. He was inspired partly by his father's trade as a gold engraver and by the Byzantine mosaics he saw in Ravenna.",
         "works": [
           "Q698487",
