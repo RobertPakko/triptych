@@ -54,33 +54,39 @@ const HALL_ASPECT = hall.width / hall.height;
 const LOOK_TARGETS = [...hall.doors.map((d) => middle(d.door)[0]), middle(hall.piece)[0]];
 
 /**
- * Without a mouse to point with, light up whichever door the visitor stops in front of: once a
- * swipe settles, the door nearest the middle of the view comes on, as if they had pointed at it.
- * Facing the pillar lights nothing. Only on screens that can't hover and only when the hall pans.
+ * Without a mouse to point with, light up whichever door the visitor is facing: as the view pans,
+ * the door nearest the middle of it comes on, as if they were pointing at it, and the light moves
+ * along with them. Facing the pillar lights nothing. Only on screens that can't hover and only
+ * when the hall pans.
  */
 function useLightWhereLooking(scroller: RefObject<HTMLDivElement | null>, setLit: (i: number | null) => void) {
   useEffect(() => {
     const el = scroller.current;
     if (!el) return;
     const noHover = window.matchMedia('(hover: none)');
-    let timer = 0;
-    const settle = () => {
+    let facing = LOOK_TARGETS.length - 1;
+    let frame = 0;
+    const look = () => {
+      frame = 0;
       if (!noHover.matches || el.scrollWidth <= el.clientWidth + 1) return;
       const centre = (el.scrollLeft + el.clientWidth / 2) / el.scrollWidth;
-      let nearest = 0;
-      LOOK_TARGETS.forEach((x, i) => {
-        if (Math.abs(x - centre) < Math.abs(LOOK_TARGETS[nearest] - centre)) nearest = i;
+      const away = (i: number) => Math.abs(LOOK_TARGETS[i] - centre);
+      let nearest = facing;
+      LOOK_TARGETS.forEach((_, i) => {
+        if (away(i) < away(nearest)) nearest = i;
       });
+      // Hold on to the door already lit until another is clearly nearer, so the light doesn't
+      // flicker between two doors when the view stops halfway.
+      if (nearest === facing || away(facing) - away(nearest) < 0.01) return;
+      facing = nearest;
       setLit(nearest < hall.doors.length ? nearest : null);
     };
-    // Momentum keeps scroll events coming, so a short quiet spell means the view has come to rest.
     const scroll = () => {
-      clearTimeout(timer);
-      timer = window.setTimeout(settle, 140);
+      if (!frame) frame = requestAnimationFrame(look);
     };
     el.addEventListener('scroll', scroll, { passive: true });
     return () => {
-      clearTimeout(timer);
+      cancelAnimationFrame(frame);
       el.removeEventListener('scroll', scroll);
     };
   }, [scroller, setLit]);
@@ -174,8 +180,8 @@ function usePanning(scroller: RefObject<HTMLDivElement | null>) {
  * The entrance: a rendered panorama of a round hall with a doorway into each room around its far
  * side, in date order from left to right like the model, and in the middle a pillar with the
  * handprint on its face and the model of the museum on top (see scripts/hall). Pointing at a door
- * lights up the room behind it. On a touch screen the door the visitor swipes round to face lights
- * up by itself, and tapping a lit door goes in; tapping an unlit one turns to it and lights it.
+ * lights up the room behind it; on a touch screen, the door the visitor is facing lights up as
+ * they look around. Either way, one click or tap on a door goes in.
  */
 export function MuseumMap({ onEnter, onOpen }: { onEnter: (room: MuseumRoom) => void; onOpen: (movement: LearnMovement, image: HTMLImageElement | null) => void }) {
   const entrance = museumEntrance;
@@ -185,22 +191,10 @@ export function MuseumMap({ onEnter, onOpen }: { onEnter: (room: MuseumRoom) => 
   const dragged = usePanning(scroller);
   const [lit, setLit] = useState<number | null>(null);
   const [looked, setLooked] = useState(false);
-  const touched = useRef(false);
   useLightWhereLooking(scroller, setLit);
 
   const door = (i: number) => {
-    if (dragged.current) return;
-    if (touched.current && lit !== i) {
-      setLit(i);
-      // Turn to face it, so the door that's lit is the one in front of the visitor.
-      const el = scroller.current;
-      if (el) {
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        el.scrollTo({ left: LOOK_TARGETS[i] * el.scrollWidth - el.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
-      }
-      return;
-    }
-    onEnter(rooms[i]);
+    if (!dragged.current) onEnter(rooms[i]);
   };
 
   return (
@@ -208,12 +202,9 @@ export function MuseumMap({ onEnter, onOpen }: { onEnter: (room: MuseumRoom) => 
       <div
         ref={scroller}
         className={classes.hallScroller}
-        onPointerDown={(e) => {
-          touched.current = e.pointerType !== 'mouse';
-          setLooked(true);
-        }}
+        onPointerDown={() => setLooked(true)}
       >
-        <div className={classes.pano} style={{ '--aspect': HALL_ASPECT } as CSSProperties} onClick={() => setLit(null)}>
+        <div className={classes.pano} style={{ '--aspect': HALL_ASPECT } as CSSProperties}>
           <img
             className={classes.panoImage}
             src={hallImage('hall-small.webp')}
@@ -260,8 +251,7 @@ export function MuseumMap({ onEnter, onOpen }: { onEnter: (room: MuseumRoom) => 
                   aria-label={`Room ${roomNumber(room)}: ${room.label}`}
                   onPointerEnter={(e) => e.pointerType === 'mouse' && setLit(i)}
                   onPointerLeave={(e) => e.pointerType === 'mouse' && setLit((l) => (l === i ? null : l))}
-                  // Only from the keyboard: a tap focuses the door too, and lighting it then would
-                  // make that same tap walk straight in.
+                  // Only from the keyboard: on a touch screen the lit door is the one being faced.
                   onFocus={(e) => e.currentTarget.matches(':focus-visible') && setLit(i)}
                   onBlur={() => setLit((l) => (l === i ? null : l))}
                   onClick={(e) => {
