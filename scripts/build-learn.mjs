@@ -124,7 +124,6 @@ for (const day of puzzles.days)
 const rooms = (learn.rooms ?? [])
   .map((r) => ({ id: r.id, label: r.label, wall: r.wall, count: out.filter((m) => m.room === r.id).length }))
   .filter((r) => r.count > 0);
-for (const r of rooms) if (r.count > 18) console.warn(`Note: room ${r.label} has ${r.count} movements; consider splitting it.`);
 
 if (errors.length) {
   console.error(`Learn data has ${errors.length} problem(s):\n  ` + [...new Set(errors)].join('\n  '));

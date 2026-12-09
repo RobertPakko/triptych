@@ -30,6 +30,29 @@
   },
   "movements": [
     {
+      "movement": "Q420716",
+      "era": "tens of thousands of years to today",
+      "room": "before-1300",
+      "summary": "The world's oldest continuous art tradition. In Arnhem Land, artists paint ancestral beings and animals on sheets of stringybark in ochre, often in 'x-ray' style showing bones and organs. In the 1880s, Tommy McRae of the Kwatkwat people drew ceremonies and hunts in ink silhouettes.",
+      "cues": [
+        "Earth colours only: red and yellow ochre, white clay and charcoal black",
+        "Fine cross-hatching (rarrk) filling the bodies of animals and spirits",
+        "X-ray views of kangaroos, fish and anteaters showing their insides",
+        "Figures floating on a plain ground, with no horizon"
+      ],
+      "mistakes": [
+        { "vs": "Tapa", "text": "Tapa is bark beaten into cloth and stamped with repeating patterns. Aboriginal bark paintings are painted directly on a flattened sheet of bark, with animals and ancestral beings." },
+        { "vs": "Ledger art", "text": "Plains ledger art shows warriors and horses in crayon on account-book pages. Aboriginal painting uses ochres and cross-hatching, and McRae's drawings are black silhouettes." }
+      ],
+      "works": [
+        { "file": "Unknown ARTIST - Kunwinjku people - Wambiddyer anteater - Google Art Project.jpg", "title": "Wambiddyer (Anteater), Kunwinjku", "artist": "", "year": 1912 },
+        { "file": "Tommy McRae - Ceremony; Hunting possum - Google Art Project.jpg", "title": "Ceremony; Hunting Possum", "artist": "Tommy McRae", "year": 1880 },
+        { "file": "Australie Aborigene ancetre totemique kangourou.jpg", "title": "Kangaroo Ancestor", "artist": "", "year": 1915 },
+        { "file": "Tommy McRAE - Kwatkwat people - (Corroboree) Sketchbook mainly of activities of Aborigines and Whites - Google Art Project.jpg", "title": "Corroboree", "artist": "Tommy McRae", "year": 1890 },
+        { "file": "Tommy McRAE - Kwatkwat people - (Men boxing) Sketchbook mainly of activities of Aborigines and Whites - Google Art Project.jpg", "title": "Men Boxing", "artist": "Tommy McRae", "year": 1890 }
+      ]
+    },
+    {
       "movement": "Q318394",
       "era": "c. 3100 BC to 30 BC",
       "room": "before-1300",
@@ -332,13 +355,13 @@
       ],
       "mistakes": [
         { "vs": "Aztec", "text": "Aztec codices are painted on deerskin or bark paper with outlined gods and day signs. Andean art is mostly woven, and its figures dissolve into pattern." },
-        { "vs": "Abstract art", "text": "A grid of stepped colour can look modern, but Andean tapestries are wool and cotton, often with tiny birds or faces hidden in the pattern." }
+        { "vs": "Abstract", "text": "A grid of stepped colour can look modern, but Andean tapestries are wool and cotton, often with tiny birds or faces hidden in the pattern." }
       ],
       "works": [
         { "id": "Q60753301", "title": "Tapestry Square Panel (Wari)" },
-        { "id": "Q60758878", "title": "Two Tapestry-Woven Panel Fragments (Chimú)" },
+        { "file": "Chimú style - Ceremonial textile - Google Art Project.jpg", "title": "Ceremonial Textile (Chimú)", "artist": "", "year": 1400 },
         { "id": "Q60778475", "title": "Tunic (Paracas)" },
-        { "id": "Q140161942", "title": "Inka Poncho", "year": 1500 },
+        { "file": "Inca Tunic.jpg", "title": "Inka Tunic", "artist": "", "year": 1500 },
         { "id": "Q140161929", "title": "Cloth with Animal Pattern (Chancay)" }
       ]
     },
@@ -601,8 +624,8 @@
         { "file": "The Ardabil Carpet - Google Art Project.jpg", "title": "The Ardabil Carpet", "artist": "Maqsud of Kashan", "year": 1540 },
         { "file": "'Animal fighting' carpet (MCG T100).jpg", "title": "Animal Combat Carpet", "artist": "", "year": 1550 },
         { "file": "Star Ushak Carpet MET DP270096.jpg", "title": "Star Ushak Carpet", "artist": "" },
-        { "file": "Carpet - Iran - 16th century - MET - Inventory number 17.120.127.jpg", "title": "Medallion Carpet", "artist": "" },
-        { "file": "Polonaise carpet - Kashan (Iran) - 17th century - MET - Inventory number 31.70.jpg", "title": "Polonaise Carpet", "artist": "" }
+        { "file": "Hunting Carpet, XVI century, Museo Poldi Pezzoli.jpg", "title": "Hunting Carpet", "artist": "Ghiyath al-Din Jami", "year": 1543 },
+        { "file": "Floral Carpet - Google Art Project.jpg", "title": "Floral Carpet", "artist": "" }
       ]
     },
     {
@@ -1138,7 +1161,7 @@
       "mistakes": [
         { "vs": "Rococo", "text": "Soft, pastel and playful, where Neoclassicism is hard-edged and serious." },
         { "vs": "Romanticism", "text": "Its rival favours emotion, wild nature and loose, expressive paint." },
-        { "vs": "Academic art", "text": "Later academic painting keeps the polish but is softer, more sensual and less moralising." }
+        { "vs": "Academic", "text": "Later academic painting keeps the polish but is softer, more sensual and less moralising." }
       ],
       "works": ["Q476458", "Q1752990", "Q636537", "Q2619037", "Q1282840", "Q5818528"]
     },
@@ -1241,7 +1264,7 @@
       ],
       "mistakes": [
         { "vs": "Andean", "text": "Andean textiles are woven from wool and cotton in bright reds and golds. Tapa is beaten bark, not woven, and coloured in earthy browns and blacks." },
-        { "vs": "Abstract art", "text": "A grid of brown and black can look modern, but tapa is soft cloth with stencilled, slightly irregular patterns made for ceremonies." }
+        { "vs": "Abstract", "text": "A grid of brown and black can look modern, but tapa is soft cloth with stencilled, slightly irregular patterns made for ceremonies." }
       ],
       "works": [
         { "file": "Wedding Tapa (Gatu Vakaviti) LACMA M.2010.160.jpg", "title": "Wedding Tapa (Gatu Vakaviti), Fiji", "artist": "", "year": 1850 },
@@ -1266,7 +1289,7 @@
         { "vs": "Thangka", "text": "A thangka centres on one calm deity. A Balinese cloth tells a busy story across many scenes." }
       ],
       "works": [
-        { "file": "Sumanasāntaka.jpg", "title": "Scenes from the Sumanasāntaka", "artist": "", "year": 1833 },
+        { "file": "Indonesia, bali, la battaglia, senza data.JPG", "title": "Battle from the Ramayana", "artist": "" },
         { "file": "Adiparwa (I Ketut Gedé).jpg", "title": "Scenes from the Adiparwa", "artist": "I Ketut Gedé", "year": 1890 },
         { "file": "Smaradahana (I Ketut Gedé).jpg", "title": "Scenes from the Smaradahana", "artist": "I Ketut Gedé", "year": 1890 },
         { "file": "Bedawang Nala (I Ketut Gedé).jpg", "title": "Bedawang Nala, the cosmic turtle", "artist": "I Ketut Gedé", "year": 1890 }
@@ -1289,10 +1312,9 @@
       ],
       "works": [
         { "file": "Unknown artist - Ceremonial Garment (Naaxein) (Chilkat Blanket) - 1981.69 - Cleveland Museum of Art.jpg", "title": "Chilkat Robe (Naaxein)", "artist": "", "year": 1880 },
-        { "file": "Chilkat robe by Mary Ebbetts Hunt (Anisalaga), Tlingit people, Honolulu Museum of Art, 4183.JPG", "title": "Chilkat Robe", "artist": "Mary Ebbetts Hunt", "year": 1890 },
-        { "file": "Naaxein (Chilkat Robe), Tlingit, Peabody Essex Museum.JPG", "title": "Chilkat Robe (Naaxein)", "artist": "", "year": 1880 },
-        { "file": "Sheldon Jackson Museum - Tlingit blanket 01.jpg", "title": "Tlingit Blanket", "artist": "", "year": 1880 },
-        { "file": "Chilkat Blanket - Royal Ontario Museum (8032220562).jpg", "title": "Chilkat Blanket", "artist": "", "year": 1880 }
+        { "file": "Pared Tlingit Seattle.JPG", "title": "Painted House Screen (Tlingit)", "artist": "" },
+        { "file": "Dance Cape, known as a Button Blanket MET DT255978.jpg", "title": "Button Blanket (Tsimshian)", "artist": "", "year": 1855 },
+        { "file": "Sheldon Jackson Museum - Tlingit blanket 01.jpg", "title": "Tlingit Blanket", "artist": "", "year": 1880 }
       ]
     },
     {
@@ -1459,7 +1481,7 @@
         "Polished, near-photographic finish (many were academic painters)"
       ],
       "mistakes": [
-        { "vs": "Academic art", "text": "Orientalism is a choice of subject more than a style, usually painted with academic polish. If the setting is ancient Rome or Greece rather than the Islamic world, think Academic art." },
+        { "vs": "Academic", "text": "Orientalism is a choice of subject more than a style, usually painted with academic polish. If the setting is ancient Rome or Greece rather than the Islamic world, think Academic." },
         { "vs": "Romanticism", "text": "Delacroix's North African scenes are looser and more vivid than the glassy finish of later Orientalists." }
       ],
       "works": ["Q18393790", "Q11938897", "Q19861886", "Q2909909", "Q2980775"]
@@ -1476,7 +1498,7 @@
         "Thick paint, sometimes laid on with a palette knife"
       ],
       "mistakes": [
-        { "vs": "Academic art", "text": "Same skill, but academic painters idealise gods and heroes instead of ordinary people." },
+        { "vs": "Academic", "text": "Same skill, but academic painters idealise gods and heroes instead of ordinary people." },
         { "vs": "Impressionism", "text": "Grew out of Realism, then lightened the palette and broke up the brushwork to catch fleeting light." }
       ],
       "works": ["Q2914912", { "id": "Q540488", "year": 1849 }, { "id": "Q1167178", "year": 1855 }, "Q3642171", "Q737062", "Q1213936"]
@@ -1493,7 +1515,7 @@
         "Pale women with long, flowing auburn hair"
       ],
       "mistakes": [
-        { "vs": "Academic art", "text": "Smoother and more classical; Pre-Raphaelite work is flatter, more intensely detailed and more medieval." },
+        { "vs": "Academic", "text": "Smoother and more classical; Pre-Raphaelite work is flatter, more intensely detailed and more medieval." },
         { "vs": "Symbolism", "text": "Shares the dreamy mood but is vaguer and more mystical." }
       ],
       "works": ["Q1065493", "Q2445726", "Q977777", "Q1757920", "Q4188993", "Q7739744"]
@@ -1621,7 +1643,7 @@
       ],
       "mistakes": [
         { "vs": "Realism", "text": "French Realists such as Courbet painted rural France. The Peredvizhniki did the same for Russia, often with more storytelling and a sharper social or national message." },
-        { "vs": "Academic art", "text": "Academic painters favoured classical myths and polished ideal bodies. The Wanderers left the Academy to paint ordinary Russians and their history." }
+        { "vs": "Academic", "text": "Academic painters favoured classical myths and polished ideal bodies. The Wanderers left the Academy to paint ordinary Russians and their history." }
       ],
       "works": [
         { "file": "Ilya Repin - Barge Haulers on the Volga - Google Art Project.jpg", "id": "Q175628", "title": "Barge Haulers on the Volga", "artist": "Ilya Repin", "year": 1870 },
@@ -1801,7 +1823,7 @@
         "Otherworldly light and ornamental surfaces"
       ],
       "mistakes": [
-        { "vs": "Academic art", "text": "Paints myths clearly and literally; Symbolism makes them strange and ambiguous." },
+        { "vs": "Academic", "text": "Paints myths clearly and literally; Symbolism makes them strange and ambiguous." },
         { "vs": "Pre-Raphaelites", "text": "Shares the themes but is sharper and more naturalistic." }
       ],
       "works": [
@@ -1984,7 +2006,7 @@
       ],
       "mistakes": [
         { "vs": "Tapa", "text": "Tapa is beaten bark with stencilled patterns. Kuba cloth is woven raffia with embroidered, often velvety patterns." },
-        { "vs": "Abstract art", "text": "The bold geometry looks modern, and modern painters admired it, but Kuba cloth is embroidered palm fibre, a royal tradition centuries old." }
+        { "vs": "Abstract", "text": "The bold geometry looks modern, and modern painters admired it, but Kuba cloth is embroidered palm fibre, a royal tradition centuries old." }
       ],
       "works": [
         { "file": "Brooklyn Museum 1989.11.5 Raffia Cloth Panel Marked D51.jpg", "title": "Raffia Cloth Panel", "artist": "" },
@@ -2013,31 +2035,8 @@
         { "file": "Kente cloth gh.jpg", "title": "Kente Cloth", "artist": "" },
         { "file": "Kente Cloth MET 1972.56.1 d2.jpg", "title": "Kente Cloth (detail)", "artist": "" },
         { "file": "Ewe kente stripes, Ghana.jpg", "title": "Ewe Kente", "artist": "" },
-        { "file": "Ewe Kente Pattern.jpg", "title": "Ewe Kente Pattern", "artist": "" },
+        { "file": "Kente-kleed voor een man- Stichting Nationaal Museum van Wereldculturen - RV-5899-44.jpg", "title": "Man's Kente Cloth", "artist": "", "year": 1925 },
         { "file": "Ewe kente 2, Ghana.JPG", "title": "Ewe Kente Cloth", "artist": "" }
-      ]
-    },
-    {
-      "movement": "Q420716",
-      "era": "tens of thousands of years to today",
-      "room": "1900-on",
-      "summary": "The world's oldest continuous art tradition. In Arnhem Land, artists paint ancestral beings and animals on sheets of stringybark in ochre, often in 'x-ray' style showing bones and organs. In the 1880s, Tommy McRae of the Kwatkwat people drew ceremonies and hunts in ink silhouettes.",
-      "cues": [
-        "Earth colours only: red and yellow ochre, white clay and charcoal black",
-        "Fine cross-hatching (rarrk) filling the bodies of animals and spirits",
-        "X-ray views of kangaroos, fish and anteaters showing their insides",
-        "Figures floating on a plain ground, with no horizon"
-      ],
-      "mistakes": [
-        { "vs": "Tapa", "text": "Tapa is bark beaten into cloth and stamped with repeating patterns. Aboriginal bark paintings are painted directly on a flattened sheet of bark, with animals and ancestral beings." },
-        { "vs": "Ledger art", "text": "Plains ledger art shows warriors and horses in crayon on account-book pages. Aboriginal painting uses ochres and cross-hatching, and McRae's drawings are black silhouettes." }
-      ],
-      "works": [
-        { "file": "Unknown ARTIST - Kunwinjku people - Wambiddyer anteater - Google Art Project.jpg", "title": "Wambiddyer (Anteater), Kunwinjku", "artist": "", "year": 1912 },
-        { "file": "Tommy McRae - Ceremony; Hunting possum - Google Art Project.jpg", "title": "Ceremony; Hunting Possum", "artist": "Tommy McRae", "year": 1880 },
-        { "file": "Australie Aborigene ancetre totemique kangourou.jpg", "title": "Kangaroo Ancestor", "artist": "", "year": 1915 },
-        { "file": "Tommy McRAE - Kwatkwat people - (Corroboree) Sketchbook mainly of activities of Aborigines and Whites - Google Art Project.jpg", "title": "Corroboree", "artist": "Tommy McRae", "year": 1890 },
-        { "file": "Tommy McRAE - Kwatkwat people - (Men boxing) Sketchbook mainly of activities of Aborigines and Whites - Google Art Project.jpg", "title": "Men Boxing", "artist": "Tommy McRae", "year": 1890 }
       ]
     },
     {
@@ -2094,7 +2093,7 @@
       ],
       "mistakes": [
         { "vs": "Futurism", "text": "Borrows the fragmented look but adds motion and speed." },
-        { "vs": "Abstract art", "text": "Goes further and drops recognisable objects altogether." }
+        { "vs": "Abstract", "text": "Goes further and drops recognisable objects altogether." }
       ],
       "works": ["Q6461080", "Q3399451", "Q19922091", "Q6529190", "Q17003030"]
     },
@@ -2134,7 +2133,7 @@
       ],
       "mistakes": [
         { "vs": "De Stijl", "text": "Also geometric, but locked into a strict grid of horizontal and vertical lines. Suprematist shapes float and tilt." },
-        { "vs": "Abstract art", "text": "Kandinsky's abstraction is looser, curvier and more musical." }
+        { "vs": "Abstract", "text": "Kandinsky's abstraction is looser, curvier and more musical." }
       ],
       "works": [
         "Q1170315",
@@ -2183,7 +2182,7 @@
       ],
       "mistakes": [
         { "vs": "Suprematism", "text": "Shapes tilt and float at any angle. Even van Doesburg's diagonal paintings keep De Stijl's strict right-angled grid." },
-        { "vs": "Abstract art", "text": "Kandinsky's abstraction is looser, curvier and more musical." }
+        { "vs": "Abstract", "text": "Kandinsky's abstraction is looser, curvier and more musical." }
       ],
       "works": [
         "Q19609193",
