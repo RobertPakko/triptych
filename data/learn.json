@@ -45,8 +45,8 @@
         { "vs": "Ledger art", "text": "Plains ledger art shows warriors and horses in crayon on account-book pages. Aboriginal painting uses ochres and cross-hatching, and McRae's drawings are black silhouettes." }
       ],
       "works": [
-        { "file": "Unknown ARTIST - Kunwinjku people - Wambiddyer anteater - Google Art Project.jpg", "title": "Wambiddyer (Anteater), Kunwinjku", "artist": "", "year": 1912 },
         { "file": "Tommy McRae - Ceremony; Hunting possum - Google Art Project.jpg", "title": "Ceremony; Hunting Possum", "artist": "Tommy McRae", "year": 1880 },
+        { "file": "Unknown ARTIST - Kunwinjku people - Wambiddyer anteater - Google Art Project.jpg", "title": "Wambiddyer (Anteater), Kunwinjku", "artist": "", "year": 1912 },
         { "file": "Australie Aborigene ancetre totemique kangourou.jpg", "title": "Kangaroo Ancestor", "artist": "", "year": 1915 },
         { "file": "Tommy McRAE - Kwatkwat people - (Corroboree) Sketchbook mainly of activities of Aborigines and Whites - Google Art Project.jpg", "title": "Corroboree", "artist": "Tommy McRae", "year": 1890 },
         { "file": "Tommy McRAE - Kwatkwat people - (Men boxing) Sketchbook mainly of activities of Aborigines and Whites - Google Art Project.jpg", "title": "Men Boxing", "artist": "Tommy McRae", "year": 1890 }
@@ -162,10 +162,10 @@
         { "vs": "Ancient Egyptian", "text": "Egyptian tombs also show feasts and use dark skin for men and light for women, but in strict rows with hieroglyphs. Etruscan figures dance and move freely, with no writing." }
       ],
       "works": [
-        { "file": "Tomba dei leopardi, 470 ac ca. 07 simposio.jpg", "title": "Banquet, from the Tomb of the Leopards, Tarquinia", "artist": "", "year": -470 },
         { "file": "Etruskischer Meister 002.jpg", "title": "Two dancers, from the Tomb of the Triclinium, Tarquinia", "artist": "", "year": -470 },
+        { "file": "Tomba dei leopardi, 470 ac ca. 07 simposio.jpg", "title": "Banquet, from the Tomb of the Leopards, Tarquinia", "artist": "", "year": -470 },
         { "file": "Etruskischer Meister 001.jpg", "title": "Musician with a lyre, from the Tomb of the Triclinium, Tarquinia", "artist": "", "year": -470 },
-        { "file": "Phersu.jpg", "title": "Phersu, from the Tomb of the Augurs, Tarquinia", "artist": "", "year": -520 },
+        { "file": "Danseurs et musiciens, tombe des léopards.jpg", "title": "Dancers and musicians, from the Tomb of the Leopards, Tarquinia", "artist": "", "year": -475 },
         { "file": "Tomba dei giocolieri, 510 ac ca. 03 acrobata ai giochi funebri.jpg", "title": "Funeral games, from the Tomb of the Jugglers, Tarquinia", "artist": "", "year": -510 }
       ]
     },
@@ -358,8 +358,8 @@
         { "vs": "Abstract", "text": "A grid of stepped colour can look modern, but Andean tapestries are wool and cotton, often with tiny birds or faces hidden in the pattern." }
       ],
       "works": [
-        { "id": "Q60753301", "title": "Tapestry Square Panel (Wari)" },
         { "file": "Chimú style - Ceremonial textile - Google Art Project.jpg", "title": "Ceremonial Textile (Chimú)", "artist": "", "year": 1400 },
+        { "id": "Q60753301", "title": "Tapestry Square Panel (Wari)" },
         { "id": "Q60778475", "title": "Tunic (Paracas)" },
         { "file": "Inca Tunic.jpg", "title": "Inka Tunic", "artist": "", "year": 1500 },
         { "id": "Q140161929", "title": "Cloth with Animal Pattern (Chancay)" }
@@ -1311,10 +1311,10 @@
         { "vs": "Ledger art", "text": "Ledger drawings show people and horses in action on paper. Northwest Coast art turns crest animals into tight, symmetrical designs." }
       ],
       "works": [
+        { "file": "Sheldon Jackson Museum - Tlingit blanket 01.jpg", "title": "Tlingit Blanket", "artist": "", "year": 1880 },
         { "file": "Unknown artist - Ceremonial Garment (Naaxein) (Chilkat Blanket) - 1981.69 - Cleveland Museum of Art.jpg", "title": "Chilkat Robe (Naaxein)", "artist": "", "year": 1880 },
         { "file": "Pared Tlingit Seattle.JPG", "title": "Painted House Screen (Tlingit)", "artist": "" },
-        { "file": "Dance Cape, known as a Button Blanket MET DT255978.jpg", "title": "Button Blanket (Tsimshian)", "artist": "", "year": 1855 },
-        { "file": "Sheldon Jackson Museum - Tlingit blanket 01.jpg", "title": "Tlingit Blanket", "artist": "", "year": 1880 }
+        { "file": "Dance Cape, known as a Button Blanket MET DT255978.jpg", "title": "Button Blanket (Tsimshian)", "artist": "", "year": 1855 }
       ]
     },
     {
@@ -1558,7 +1558,7 @@
         "Q106769541",
         { "file": "清 任頤 鍾馗 軸-Zhong Kui MET 2002 208 2 O.jpg", "title": "Zhong Kui", "artist": "Ren Bonian", "year": 1883 },
         "Q49359092",
-        { "file": "Ren Yi - Birds on Red Plum - 1943.148 - Art Institute of Chicago.jpg", "title": "Birds on Red Plum", "artist": "Ren Bonian", "year": 1892 }
+        { "file": "Xugu (Zhu Huairen) - Cat and Butterfly - 1986.267.52 - Metropolitan Museum of Art.jpg", "title": "Cat and Butterfly", "artist": "Xugu" }
       ]
     },
     {
@@ -2009,11 +2009,11 @@
         { "vs": "Abstract", "text": "The bold geometry looks modern, and modern painters admired it, but Kuba cloth is embroidered palm fibre, a royal tradition centuries old." }
       ],
       "works": [
-        { "file": "Brooklyn Museum 1989.11.5 Raffia Cloth Panel Marked D51.jpg", "title": "Raffia Cloth Panel", "artist": "" },
+        { "file": "Brooklyn Museum 1989.11.3 Raffia Cloth Panel Marked D56.jpg", "title": "Raffia Cloth Panel with Zigzags", "artist": "" },
         { "file": "Raffia cloth, Kuba kingdom, c. 1909, HMA.JPG", "title": "Raffia Cloth", "artist": "", "year": 1909 },
         { "file": "Brooklyn Museum 1989.11.2 Raffia Cloth Panel Marked K313.jpg", "title": "Raffia Cloth Panel with Maze Pattern", "artist": "" },
         { "file": "Man's status cloth, Shoowa people, early 20th century, raffia palm fiber, plain weave, cut-pile embroidery, HMA.jpg", "title": "Man's Status Cloth (Shoowa)", "artist": "" },
-        { "file": "Brooklyn Museum 1989.11.3 Raffia Cloth Panel Marked D56.jpg", "title": "Raffia Cloth Panel with Zigzags", "artist": "" }
+        { "file": "Brooklyn Museum 1989.11.5 Raffia Cloth Panel Marked D51.jpg", "title": "Raffia Cloth Panel", "artist": "" }
       ]
     },
     {
