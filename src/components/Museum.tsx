@@ -27,6 +27,9 @@ function DatesOnSign({ label }: { label: string }) {
 
 type Point = number[];
 
+/** The middle of a polygon's points, good enough for placing a label. */
+const middle = (pts: Point[]) => [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
+
 /** A polygon's points for an SVG drawn over the panorama in fractions of its size. */
 const svgPoints = (pts: Point[]) => pts.map(([x, y]) => `${x},${y}`).join(' ');
 
@@ -46,6 +49,48 @@ function boxStyle(pts: Point[]): CSSProperties {
 }
 
 const HALL_ASPECT = hall.width / hall.height;
+
+/** Across the panorama, the middle of each door, and then of the pillar (which lights no door). */
+const LOOK_TARGETS = [...hall.doors.map((d) => middle(d.door)[0]), middle(hall.piece)[0]];
+
+/**
+ * Without a mouse to point with, light up whichever door the visitor is facing: as the view pans,
+ * the door nearest the middle of it comes on, as if they were pointing at it, and the light moves
+ * along with them. Facing the pillar lights nothing. Only on screens that can't hover and only
+ * when the hall pans.
+ */
+function useLightWhereLooking(scroller: RefObject<HTMLDivElement | null>, setLit: (i: number | null) => void) {
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const noHover = window.matchMedia('(hover: none)');
+    let facing = LOOK_TARGETS.length - 1;
+    let frame = 0;
+    const look = () => {
+      frame = 0;
+      if (!noHover.matches || el.scrollWidth <= el.clientWidth + 1) return;
+      const centre = (el.scrollLeft + el.clientWidth / 2) / el.scrollWidth;
+      const away = (i: number) => Math.abs(LOOK_TARGETS[i] - centre);
+      let nearest = facing;
+      LOOK_TARGETS.forEach((_, i) => {
+        if (away(i) < away(nearest)) nearest = i;
+      });
+      // Hold on to the door already lit until another is clearly nearer, so the light doesn't
+      // flicker between two doors when the view stops halfway.
+      if (nearest === facing || away(facing) - away(nearest) < 0.01) return;
+      facing = nearest;
+      setLit(nearest < hall.doors.length ? nearest : null);
+    };
+    const scroll = () => {
+      if (!frame) frame = requestAnimationFrame(look);
+    };
+    el.addEventListener('scroll', scroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      el.removeEventListener('scroll', scroll);
+    };
+  }, [scroller, setLit]);
+}
 
 /**
  * A sign's lettering laid on its tablet: the tablet is seen at an angle, so in the picture its
@@ -135,7 +180,8 @@ function usePanning(scroller: RefObject<HTMLDivElement | null>) {
  * The entrance: a rendered panorama of a round hall with a doorway into each room around its far
  * side, in date order from left to right like the model, and in the middle a pillar with the
  * handprint on its face and the model of the museum on top (see scripts/hall). Pointing at a door
- * lights up the room behind it; on a touch screen the first tap does that and the second goes in.
+ * lights up the room behind it; on a touch screen, the door the visitor is facing lights up as
+ * they look around. Either way, one click or tap on a door goes in.
  */
 export function MuseumMap({ onEnter, onOpen }: { onEnter: (room: MuseumRoom) => void; onOpen: (movement: LearnMovement, image: HTMLImageElement | null) => void }) {
   const entrance = museumEntrance;
@@ -145,15 +191,10 @@ export function MuseumMap({ onEnter, onOpen }: { onEnter: (room: MuseumRoom) => 
   const dragged = usePanning(scroller);
   const [lit, setLit] = useState<number | null>(null);
   const [looked, setLooked] = useState(false);
-  const touched = useRef(false);
+  useLightWhereLooking(scroller, setLit);
 
   const door = (i: number) => {
-    if (dragged.current) return;
-    if (touched.current && lit !== i) {
-      setLit(i);
-      return;
-    }
-    onEnter(rooms[i]);
+    if (!dragged.current) onEnter(rooms[i]);
   };
 
   return (
@@ -161,12 +202,9 @@ export function MuseumMap({ onEnter, onOpen }: { onEnter: (room: MuseumRoom) => 
       <div
         ref={scroller}
         className={classes.hallScroller}
-        onPointerDown={(e) => {
-          touched.current = e.pointerType !== 'mouse';
-          setLooked(true);
-        }}
+        onPointerDown={() => setLooked(true)}
       >
-        <div className={classes.pano} style={{ '--aspect': HALL_ASPECT } as CSSProperties} onClick={() => setLit(null)}>
+        <div className={classes.pano} style={{ '--aspect': HALL_ASPECT } as CSSProperties}>
           <img
             className={classes.panoImage}
             src={hallImage('hall-small.webp')}
@@ -213,7 +251,8 @@ export function MuseumMap({ onEnter, onOpen }: { onEnter: (room: MuseumRoom) => 
                   aria-label={`Room ${roomNumber(room)}: ${room.label}`}
                   onPointerEnter={(e) => e.pointerType === 'mouse' && setLit(i)}
                   onPointerLeave={(e) => e.pointerType === 'mouse' && setLit((l) => (l === i ? null : l))}
-                  onFocus={() => setLit(i)}
+                  // Only from the keyboard: on a touch screen the lit door is the one being faced.
+                  onFocus={(e) => e.currentTarget.matches(':focus-visible') && setLit(i)}
                   onBlur={() => setLit((l) => (l === i ? null : l))}
                   onClick={(e) => {
                     e.stopPropagation();
@@ -280,9 +319,6 @@ function MapOverlay({ here, onEnter, onHall, onClose }: { here: MuseumRoom; onEn
 }
 
 const mini = hall.miniature;
-
-/** The middle of a polygon's points, good enough for placing a label. */
-const middle = (pts: Point[]) => [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
 
 /**
  * The model of the museum from the entrance hall's pillar, rendered on its own (see scripts/hall):
@@ -396,9 +432,29 @@ export function MuseumRoomView({ room, movements, inOverlay, onEntrance, onRoom,
         </div>
       )}
       <div className={classes.roomBar} data-overlay={inOverlay || undefined}>
-        <Button variant="white" color="dark" radius="xl" size="sm" leftSection={<IconMap size={16} />} onClick={() => setMapOpen(true)}>
+        <Button
+          className={classes.mapButton}
+          variant="white"
+          color="dark"
+          radius="xl"
+          size="sm"
+          leftSection={<IconMap size={16} />}
+          onClick={() => setMapOpen(true)}
+        >
           Map
         </Button>
+        {/* Phones get the map as an icon, so the room's dates fit beside the arrows. */}
+        <ActionIcon
+          className={classes.mapIcon}
+          variant="white"
+          color="dark"
+          radius="xl"
+          size={36}
+          onClick={() => setMapOpen(true)}
+          aria-label="Map"
+        >
+          <IconMap size={18} />
+        </ActionIcon>
         <div className={classes.roomTitle} aria-live="polite">
           <span className={classes.roomTitleNumber}>Room {i + 1}</span>
           <span>{room.label}</span>

@@ -214,6 +214,7 @@ export function GamePage() {
           <WorkGallery
             key={index}
             works={round.works}
+            revealed={revealed}
             onExpand={expand}
             tileClassNames={[classes.a, classes.b, classes.c]}
           />

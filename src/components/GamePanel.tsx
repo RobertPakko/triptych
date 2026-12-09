@@ -205,6 +205,12 @@ function Verdict({ label, correct, answer, guess, bonus }: VerdictProps) {
             {guess ? `You guessed ${guess}` : 'No guess this time'}
           </Text>
         )}
+        {/* A guess the round also accepts (Art Nouveau for Klimt's Vienna Secession round). */}
+        {correct && guess && guess !== answer && (
+          <Text fz="sm" c="dimmed">
+            You guessed {guess}, which also counts
+          </Text>
+        )}
       </Box>
     </Group>
   );
