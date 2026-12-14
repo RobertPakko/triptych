@@ -43,8 +43,8 @@ export function RoundDots({ results, current, onSelect }: { results: RoundResult
     <Group gap={onSelect ? 2 : 6} aria-label={`Round ${current + 1} of ${ROUNDS_PER_DAY}`}>
       {Array.from({ length: ROUNDS_PER_DAY }, (_, i) => {
         const r = results[i];
-        // A round with no artist counts the movement twice, so a right answer looks as good as a full round.
-        const pts = r ? Number(r.artistCorrect || (!!r.noArtist && r.movementCorrect)) + Number(r.movementCorrect) : -1;
+        // The gold star is only for the bonus artist; a round with no artist tops out at a green dot.
+        const pts = r ? Number(r.artistCorrect) + Number(r.movementCorrect) : -1;
         const dot = <span className={classes.dot} data-points={pts} data-current={i === current || undefined} />;
         return onSelect ? (
           <UnstyledButton key={i} className={classes.dotButton} onClick={() => onSelect(i)} aria-label={`Show round ${i + 1}`}>
@@ -223,7 +223,7 @@ interface RevealProps {
   onNext: () => void;
   /** Icon for the button; defaults to a forward arrow on the right. */
   backIcon?: boolean;
-  /** Opens the movement's explainer; offered when the movement guess was wrong. */
+  /** Opens the movement's explainer: "How can you tell?" after a miss, "Learn more" after a hit. */
   onExplain?: () => void;
 }
 
@@ -231,9 +231,14 @@ export function RoundReveal({ round, result, nextLabel, onNext, backIcon, onExpl
   return (
     <Stack gap="md">
       <Verdict label="Movement" correct={result.movementCorrect} answer={round.movement.name} guess={nameOf(movements, result.movementGuess)} />
-      {!result.movementCorrect && onExplain && (
-        <Button variant="light" leftSection={<IconBulb size={18} />} onClick={onExplain} className={classes.explain}>
-          How can you tell?
+      {onExplain && (
+        <Button
+          variant="light"
+          leftSection={result.movementCorrect ? <IconBuildingBank size={18} /> : <IconBulb size={18} />}
+          onClick={onExplain}
+          className={classes.explain}
+        >
+          {result.movementCorrect ? 'Learn more' : 'How can you tell?'}
         </Button>
       )}
       {round.artist && (
