@@ -75,7 +75,7 @@ function resolveRef(ref, pool) {
     return { id: ref.id ?? `file:${ref.file}`, title: ref.title, year: ref.year ?? null, image: ref.file };
   }
   const id = typeof ref === 'string' ? ref : ref.id;
-  const w = pool ? pool.find((w) => w.id === id || w.title === id) : allWorks.get(id);
+  const w = pool?.length ? pool.find((w) => w.id === id || w.title === id) : allWorks.get(id);
   if (!w) return undefined;
   return typeof ref === 'object' ? { ...w, ...ref } : w;
 }
@@ -113,6 +113,11 @@ const days = schedule.days.map((rounds, dayIndex) => {
       if (r.artist) {
         // A round that lists its works needs no group for this exact movement (see below).
         g = groups.get(`${r.artist}|${movement}`) ?? (r.works ? [...groups.values()].find((x) => x.artist === r.artist) : undefined);
+        // An artist with no fetched group (most non-European painters have few works on
+        // Wikidata) can still have a round of hand-picked works: the name comes from
+        // artists.json, or from the round's own artistName.
+        const knownName = r.artistName ?? artists.find((a) => a.id === r.artist)?.name;
+        if (!g && r.works && knownName) g = { artist: r.artist, artistName: knownName, movement, works: new Map() };
         if (!g) {
           errors.push(`${where}: no candidate group`);
           return null;

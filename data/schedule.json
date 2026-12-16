@@ -976,6 +976,1375 @@
           "Q4015930"
         ]
       }
+    ],
+    [
+      {
+        "label": "Peter Paul Rubens — Baroque",
+        "artist": "Q5599",
+        "movement": "Q37853",
+        "fact": "Rubens ran one of the busiest workshops in Europe, with assistants and specialists helping on big commissions. He was also a diplomat, and Charles I of England knighted him in 1630.",
+        "works": [
+          "Q644936",
+          "Q1195238",
+          "Q2653851"
+        ]
+      },
+      {
+        "label": "Minoan (no artist)",
+        "movement": "Q134178",
+        "fact": "The Akrotiri frescoes survived because a volcanic eruption on Thera (Santorini) buried the town in ash around 1600 BC. 'La Parisienne' got her nickname from excavators at Knossos who thought she looked like a fashionable Parisian.",
+        "works": [
+          {
+            "file": "Cueilleuse de safran, fresque, Akrotiri, Grèce.jpg",
+            "title": "Saffron Gatherers, from Akrotiri",
+            "year": -1600
+          },
+          {
+            "file": "Akrotiri Antelopes fresco.jpg",
+            "title": "Antelopes, from Akrotiri",
+            "year": -1600
+          },
+          {
+            "file": "La Parisienne Fresco, Knossos, Final Palatial period, AMH, T27, 258455.jpg",
+            "title": "La Parisienne, from Knossos",
+            "year": -1400
+          }
+        ]
+      },
+      {
+        "label": "Paul Signac — Pointillism",
+        "artist": "Q151573",
+        "movement": "Q200034",
+        "fact": "Signac's portrait of the critic Félix Fénéon has one of the longest titles in art, beginning 'Opus 217'. He was also a keen sailor and painted many harbours from his own boats.",
+        "works": [
+          "Q19883434",
+          "Q5748612",
+          "Q18744757"
+        ]
+      },
+      {
+        "label": "Andrei Rublev — Russian icons",
+        "artist": "Q838",
+        "movement": "Q1998617",
+        "fact": "Andrei Rublev was canonised as a saint by the Russian Orthodox Church in 1988. The three Zvenigorod icons, including the Saviour, were found in 1918 in a woodshed near Zvenigorod.",
+        "works": [
+          {
+            "file": "Andrey Rublev - Христос Вседержитель - Google Art Project.jpg",
+            "title": "The Saviour (Zvenigorod Deesis)",
+            "year": 1410
+          },
+          {
+            "file": "Andrey Rublev - Архангел Михаил. Из Деисусного чина (\"Звенигородский\") - Google Art Project.jpg",
+            "title": "Archangel Michael (Zvenigorod Deesis)",
+            "year": 1410
+          },
+          {
+            "file": "Ascension (1410-20s, GTG).jpg",
+            "title": "The Ascension",
+            "year": 1408
+          }
+        ]
+      },
+      {
+        "label": "Tang Yin — Wu School",
+        "artist": "Q2248916",
+        "movement": "Q558875",
+        "fact": "Tang Yin is one of the Four Masters of the Ming dynasty, alongside Shen Zhou, Wen Zhengming and Qiu Ying. A cheating scandal in the imperial exams ended his official career, so he lived by selling paintings in Suzhou.",
+        "works": [
+          {
+            "file": "Court Ladies of the Former Shu by Tang Yin.jpg",
+            "title": "Court Ladies of the Former Shu",
+            "year": 1510
+          },
+          {
+            "file": "Tao Gu Presents a Poem by Tang Yin.JPG",
+            "title": "Tao Gu Presents a Poem",
+            "year": 1515
+          },
+          {
+            "file": "Tang Yin Whispering Pines.jpg",
+            "title": "Whispering Pines on a Mountain Path",
+            "year": 1516
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "label": "Pierre-Auguste Renoir — Impressionism",
+        "artist": "Q39931",
+        "movement": "Q40415",
+        "fact": "For Bal du moulin de la Galette, Renoir's friends posed as dancers at a Sunday dance hall in Montmartre. In old age, with badly arthritic hands, he kept painting with the brush placed between his fingers.",
+        "works": [
+          "Q683274",
+          "Q1167907",
+          "Q1118456"
+        ]
+      },
+      {
+        "label": "Kitagawa Utamaro — ukiyo-e",
+        "artist": "Q272045",
+        "movement": "Q185905",
+        "fact": "Utamaro was famous for ōkubi-e, 'large head' portraits of beautiful women. In 1804 he was put in handcuffs for 50 days for prints of the warlord Hideyoshi, which broke the censorship rules.",
+        "works": [
+          "Q18210019",
+          {
+            "file": "Kitagawa Utamaro - Ten physiognomic types of women, Coquettish type - Google Art Project.jpg",
+            "title": "The Coquettish Type, from Ten Studies of Women’s Physiognomy",
+            "year": 1793
+          },
+          {
+            "file": "Kitagawa Utamaro I, Japanese - Two Geishas and a Tipsy Client - Google Art Project.jpg",
+            "title": "Two Geishas and a Tipsy Client",
+            "year": 1795
+          }
+        ]
+      },
+      {
+        "label": "Franz Marc — Expressionism",
+        "artist": "Q44054",
+        "movement": "Q80113",
+        "fact": "Franz Marc gave colours meanings: blue for the spiritual and masculine, yellow for the gentle and feminine. He founded Der Blaue Reiter with Kandinsky and was killed at Verdun in 1916.",
+        "works": [
+          "Q2592400",
+          "Q1218349",
+          "Q15461864"
+        ]
+      },
+      {
+        "label": "Gentile da Fabriano — Gothic",
+        "artist": "Q312393",
+        "movement": "Q46825",
+        "fact": "Gentile da Fabriano's Adoration of the Magi glitters with gold leaf, some of it raised and tooled to look like embroidery. It was paid for by Palla Strozzi, one of the richest men in Florence.",
+        "works": [
+          {
+            "file": "Gentile da Fabriano - Adorazione dei Magi - Google Art Project.jpg",
+            "title": "Adoration of the Magi",
+            "year": 1423
+          },
+          "Q3907532",
+          "Q3842654"
+        ]
+      },
+      {
+        "label": "Islamic carpets (no artist)",
+        "movement": "Q1251541",
+        "fact": "Mamluk carpets were woven in Egypt from only a few colours, mostly red, green and blue, in kaleidoscopic star patterns. They were prized in Europe, where many arrived through Venice.",
+        "works": [
+          {
+            "file": "Mamluk Carpet, Egypt - Google Art Project.jpg",
+            "title": "Mamluk Carpet",
+            "year": 1500
+          },
+          {
+            "file": "The Baillet-Latour Mamluk Carpet.jpg",
+            "title": "The Baillet-Latour Mamluk Carpet",
+            "year": 1500
+          },
+          {
+            "file": "Silk Mamluk Carpet (MAK T 8332).jpg",
+            "title": "Silk Mamluk Carpet",
+            "year": 1500
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "label": "Eugène Delacroix — Romanticism",
+        "artist": "Q33477",
+        "movement": "Q37068",
+        "fact": "Liberty Leading the People celebrates the July Revolution of 1830. The French state bought it, then hid it from view for years because it seemed too likely to stir up revolt.",
+        "works": [
+          "Q29530",
+          "Q1133821",
+          "Q2290433"
+        ]
+      },
+      {
+        "label": "Lucas Cranach the Elder — Northern Renaissance",
+        "artist": "Q191748",
+        "movement": "Q610877",
+        "fact": "Lucas Cranach was a close friend of Martin Luther and painted the best-known portraits of him. In Wittenberg he also ran a pharmacy and a printing press.",
+        "works": [
+          "Q20828882",
+          "Q2805058",
+          "Q4289290"
+        ]
+      },
+      {
+        "label": "Assyrian (no artist)",
+        "movement": "Q28035292",
+        "fact": "These carved panels lined the palace walls of Assyrian kings, and were once painted. The deer and lion hunts of Ashurbanipal from Nineveh are now in the British Museum.",
+        "works": [
+          {
+            "file": "Ashurnasirpal II relief, British Museum, London, UK julesvernex2.jpg",
+            "title": "Two Winged Spirits, from the North-West Palace at Nimrud",
+            "year": -870
+          },
+          {
+            "file": "Hunt of Ashurbanipal - netting deer.jpg",
+            "title": "Netting Deer, from the Hunts of Ashurbanipal, Nineveh",
+            "year": -645
+          },
+          {
+            "file": "Alabaster bas-relief showing Ashurnasirpal II, from the North-West Palace at Nimrud, Iraq. Iraq Museum.jpg",
+            "title": "Ashurnasirpal II Holding a Bucket, from Nimrud",
+            "year": -870
+          }
+        ]
+      },
+      {
+        "label": "Sesshū Tōyō — Muromachi ink",
+        "artist": "Q48514",
+        "movement": "Q756712",
+        "fact": "Sesshū travelled to Ming China in 1467 to study ink painting, then came home and made the style his own. Six of his paintings are National Treasures of Japan, more than any other artist.",
+        "works": [
+          {
+            "file": "Landscape by Sesshu (Ryoan Keigo).jpeg",
+            "title": "Landscape",
+            "year": 1507
+          },
+          {
+            "file": "Huang Chuping by Sesshu (Kyoto National Museum).jpg",
+            "title": "Huang Chuping",
+            "year": 1500
+          },
+          {
+            "file": "Landscape in Imitation of Xia Gui (倣夏珪山水図) by Sesshu.jpg",
+            "title": "Landscape in the Manner of Xia Gui",
+            "year": 1480
+          }
+        ]
+      },
+      {
+        "label": "Kim Hong-do — Joseon",
+        "artist": "Q494712",
+        "artistName": "Kim Hong-do",
+        "movement": "Q1187814",
+        "fact": "Kim Hong-do, known as Danwon, painted lively scenes of ordinary Koreans at work and play. His album of genre scenes, including Ssireum (wrestling), is an official Treasure of Korea.",
+        "works": [
+          {
+            "file": "Danwon-Ssireum.jpg",
+            "title": "Ssireum (Wrestling)",
+            "year": 1780
+          },
+          {
+            "file": "빨래터.jpg",
+            "title": "Laundry by the Stream",
+            "year": 1780
+          },
+          {
+            "file": "대장간.jpg",
+            "title": "The Smithy",
+            "year": 1780
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "label": "John William Waterhouse — Pre-Raphaelites",
+        "artist": "Q212754",
+        "movement": "Q184814",
+        "fact": "Waterhouse painted Tennyson's Lady of Shalott three times. The 1888 version, with her drifting downriver towards Camelot, is one of the most popular paintings at Tate Britain.",
+        "works": [
+          "Q2445726",
+          "Q5332757",
+          "Q39537"
+        ]
+      },
+      {
+        "label": "Jacopo Tintoretto — Venetian school",
+        "artist": "Q9319",
+        "movement": "Q610687",
+        "fact": "Tintoretto's nickname means 'little dyer', after his father's trade. His Miracle of the Slave, with the saint diving headfirst from the sky, made his name in Venice in 1548.",
+        "works": [
+          "Q2273890",
+          "Q2274267",
+          "Q2472983"
+        ]
+      },
+      {
+        "label": "Pierre Bonnard — Nabis",
+        "artist": "Q26408",
+        "movement": "Q503708",
+        "fact": "The Nabis took their name from the Hebrew word for 'prophets'. Bonnard often painted from memory and kept retouching finished pictures, once even after one was hanging in a museum.",
+        "works": [
+          "Q17492795",
+          "Q83507975",
+          "Q54898452"
+        ]
+      },
+      {
+        "label": "Reza Abbasi — Persian miniature",
+        "artist": "Q380726",
+        "movement": "Q678664",
+        "fact": "Reza Abbasi led the royal workshop of Shah Abbas I in Isfahan. Rather than illustrating books, he painted single pages of fashionable young people for collectors' albums.",
+        "works": [
+          {
+            "file": "Riza-i Abbasi Young Portuguese - Detroit Institute of Arts.jpg",
+            "title": "A Young Portuguese",
+            "year": 1634
+          },
+          {
+            "file": "Girl in a Fur Hat by Reza Abbasi.jpg",
+            "title": "Girl in a Fur Hat",
+            "year": 1602
+          },
+          {
+            "file": "Reza Abbasi - Young Man in a Blue Cloak - 1936.27 - Arthur M. Sackler Museum.jpg",
+            "title": "Young Man in a Blue Cloak",
+            "year": 1590
+          }
+        ]
+      },
+      {
+        "label": "Ethiopian (no artist)",
+        "movement": "Q2688661",
+        "fact": "Ethiopia has been Christian since the 4th century, and its painters developed their own style with large almond eyes and bold flat colour. Gunda Gunde monastery kept one of the richest collections of early Ethiopian manuscripts.",
+        "works": [
+          {
+            "file": "Ethiopian - Front of a Double-Sided Diptych with Mary and Her Son, and Saint George - Walters 365 - Open A.jpg",
+            "title": "Diptych with the Virgin and Child and Saint George",
+            "year": 1500
+          },
+          {
+            "file": "Ethiopian - Triptych with Mary and Her Son, Archangels, Scenes from Life of Christ and Saints - Walters 366 - Open.jpg",
+            "title": "Triptych with the Virgin and Child, Archangels and Saints",
+            "year": 1700
+          },
+          {
+            "file": "Ethiopian - Leaf from Gunda Gunde Gospels - Walters W850197R - Open Obverse.jpg",
+            "title": "Leaf from the Gunda Gunde Gospels",
+            "year": 1540
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "label": "Henri de Toulouse-Lautrec — Post-impressionism",
+        "artist": "Q82445",
+        "movement": "Q166713",
+        "fact": "Toulouse-Lautrec was a regular at the Moulin Rouge, which opened in 1889, and his dance painting hung in its entrance hall. His posters for it made him famous.",
+        "works": [
+          "Q3607521",
+          "Q3633443",
+          "Q3607539"
+        ]
+      },
+      {
+        "label": "Artemisia Gentileschi — Baroque",
+        "artist": "Q212657",
+        "movement": "Q37853",
+        "fact": "Artemisia Gentileschi was the first woman admitted to Florence's Accademia delle Arti del Disegno, in 1616. She painted Judith beheading Holofernes more than once.",
+        "works": [
+          "Q2247406",
+          "Q3630745",
+          "Q3978274"
+        ]
+      },
+      {
+        "label": "Fayum portraits (no artist)",
+        "movement": "Q646420",
+        "fact": "Fayum portraits were painted on wooden panels and placed over the faces of mummies in Roman Egypt. Many were painted in encaustic, pigment mixed with hot wax, which keeps the colours bright after almost 2,000 years.",
+        "works": [
+          {
+            "file": "Mummy Portrait of a Woman - Google Art Project.jpg",
+            "title": "Portrait of a Woman",
+            "year": 185
+          },
+          {
+            "file": "A man in a blue cloak - Google Art Project.jpg",
+            "title": "A Man in a Blue Cloak",
+            "year": 75
+          },
+          {
+            "file": "Boy with a Floral Garland in His Hair - Google Art Project.jpg",
+            "title": "Boy with a Floral Garland in His Hair",
+            "year": 215
+          }
+        ]
+      },
+      {
+        "label": "Christen Købke — Danish Golden Age",
+        "artist": "Q381458",
+        "movement": "Q934618",
+        "fact": "Christen Købke spent nearly his whole life in and around Copenhagen, painting its lakes, streets and his friends. He is one of the leading painters of the Danish Golden Age.",
+        "works": [
+          "Q4276901",
+          "Q20268761",
+          "Q21061223"
+        ]
+      },
+      {
+        "label": "Emperor Huizong — Song dynasty",
+        "artist": "Q7486",
+        "movement": "Q7462",
+        "fact": "Emperor Huizong was a gifted painter and invented his own 'slender gold' style of calligraphy. He neglected the army for the arts, and died a prisoner of Jurchen invaders.",
+        "works": [
+          {
+            "file": "Emperor Huizong - Five-colored parakeet on a blossoming apricot tree - Google Art Project.jpg",
+            "title": "Five-Coloured Parakeet on a Blossoming Apricot Tree",
+            "year": 1110
+          },
+          {
+            "file": "北宋 徽宗 竹禽圖 卷-Finches and bamboo MET DP151504 CRD.jpg",
+            "title": "Finches and Bamboo",
+            "year": 1110
+          },
+          {
+            "file": "赵佶芙蓉锦鸡图轴.png",
+            "title": "Golden Pheasant and Hibiscus",
+            "year": 1110
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "label": "Hans Holbein the Younger — Northern Renaissance",
+        "artist": "Q48319",
+        "movement": "Q610877",
+        "fact": "The Ambassadors hides a stretched skull across the floor that only looks right when seen from the side. Holbein became court painter to Henry VIII, and his portraits created the king's famous image.",
+        "works": [
+          {
+            "file": "Hans Holbein the Younger - The Ambassadors - Google Art Project.jpg",
+            "title": "The Ambassadors",
+            "year": 1533
+          },
+          {
+            "file": "Hans Holbein, the Younger, Around 1497-1543 - Portrait of Henry VIII of England - Google Art Project.jpg",
+            "title": "Portrait of Henry VIII",
+            "year": 1537
+          },
+          "Q18685969"
+        ]
+      },
+      {
+        "label": "Utagawa Kuniyoshi — ukiyo-e",
+        "artist": "Q317736",
+        "movement": "Q185905",
+        "fact": "Kuniyoshi adored cats, kept many in his studio and slipped them into his prints. His Water Margin heroes started a craze for full-body tattoos in Edo.",
+        "works": [
+          "Q7678417",
+          {
+            "file": "Katten voor de 53 stations van de Tokaido-Rijksmuseum AK-MAK-909.jpeg",
+            "title": "Cats for the Fifty-three Stations of the Tōkaidō",
+            "year": 1850
+          },
+          {
+            "file": "Utagawa Kuniyoshi - One Hundred and Eight Heroes from the Chinese Tale, The Water Margin- Zhang Shun, alias White Stripe... - Google Art Project.jpg",
+            "title": "Zhang Shun, from the 108 Heroes of the Water Margin",
+            "year": 1827
+          }
+        ]
+      },
+      {
+        "label": "Mikhail Vrubel — Symbolism",
+        "artist": "Q215100",
+        "movement": "Q164800",
+        "fact": "Vrubel became obsessed with the Demon from Lermontov's poem and painted it again and again. His wife, a soprano, sang the Swan Princess in Rimsky-Korsakov's opera The Tale of Tsar Saltan.",
+        "works": [
+          "Q4157667",
+          "Q4503153",
+          "Q4343804"
+        ]
+      },
+      {
+        "label": "Levni — Ottoman miniature",
+        "artist": "Q4665830",
+        "artistName": "Levni",
+        "movement": "Q268639",
+        "fact": "Levni was the leading painter at the Ottoman court during the Tulip Period. He illustrated the Surname-i Vehbi, the record of a festival in 1720 for the circumcision of Sultan Ahmed III's sons.",
+        "works": [
+          {
+            "file": "Young man holding a tulip, Levnî, Album, Ottoman 1720-30.png",
+            "title": "Young Man Holding a Tulip",
+            "year": 1725
+          },
+          {
+            "file": "Sleeping young woman, Tulip Period artist Levni (Topkapı Palace Museum, Treasury 2169, folio 11b).jpg",
+            "title": "Sleeping Young Woman",
+            "year": 1720
+          },
+          {
+            "file": "Surname-ı Hümayun fireworks.png",
+            "title": "Fireworks over the Golden Horn, from the Surname-i Vehbi",
+            "year": 1720
+          }
+        ]
+      },
+      {
+        "label": "Yamato-e (no artist)",
+        "movement": "Q597365",
+        "fact": "Yamato-e means 'Japanese painting', as opposed to painting in Chinese styles. Handscrolls like the Tale of Ban Dainagon were unrolled a little at a time, so the story moves from right to left.",
+        "works": [
+          {
+            "file": "Ban Dainagon Ekotoba - People watching fire 7.jpg",
+            "title": "Crowd Watching the Fire, Tale of Ban Dainagon",
+            "year": 1170
+          },
+          {
+            "file": "Ban Dainagon Ekotoba - Court of Emperor Seiwa B.jpg",
+            "title": "The Court of Emperor Seiwa, Tale of Ban Dainagon",
+            "year": 1170
+          },
+          {
+            "file": "Kitano Tenjin Engi Emaki Michizane in exil.jpg",
+            "title": "Sugawara no Michizane in Exile, Legends of the Kitano Tenjin Shrine",
+            "year": 1219
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "label": "Alphonse Mucha — Art Nouveau",
+        "artist": "Q146691",
+        "movement": "Q34636",
+        "fact": "Mucha's poster for Gismonda went up in Paris at New Year 1895 and made him famous overnight. Sarah Bernhardt was so pleased that she signed him to a six-year contract.",
+        "works": [
+          {
+            "file": "Alphonse Mucha - Poster for Victorien Sardou's Gismonda starring Sarah Bernhardt - Original.jpg",
+            "title": "Gismonda",
+            "year": 1894
+          },
+          {
+            "file": "Alphonse Mucha - Zodiac, 1869.jpg",
+            "title": "Zodiac",
+            "year": 1896
+          },
+          {
+            "file": "Alfons Mucha - Rêverie, 1898.jpg",
+            "title": "Reverie",
+            "year": 1897
+          }
+        ]
+      },
+      {
+        "label": "Fra Angelico — Early Renaissance",
+        "artist": "Q5664",
+        "movement": "Q1472236",
+        "fact": "Fra Angelico was a Dominican friar who painted frescoes in the cells of his own convent, San Marco in Florence. He was beatified in 1982 and is the patron saint of artists.",
+        "works": [
+          {
+            "id": "Q2378534",
+            "year": 1442
+          },
+          {
+            "id": "Q2529591",
+            "year": 1434
+          },
+          "Q3223807"
+        ]
+      },
+      {
+        "label": "Carl Larsson — Arts and Crafts",
+        "artist": "Q187310",
+        "movement": "Q330369",
+        "fact": "Carl Larsson painted his family and his home in Sundborn, Sweden. Published as books, these pictures shaped the Swedish ideal of a cosy, light-filled home.",
+        "works": [
+          "Q10543635",
+          "Q10697904",
+          "Q17189257"
+        ]
+      },
+      {
+        "label": "Tawara Sōtatsu — Rinpa",
+        "artist": "Q1281252",
+        "movement": "Q3179819",
+        "fact": "Sōtatsu's Wind God and Thunder God screens were so admired that Ogata Kōrin copied them, and Sakai Hōitsu later copied Kōrin's copy. Sōtatsu is seen as the founder of the Rinpa school.",
+        "works": [
+          {
+            "id": "Q105086910",
+            "year": 1630
+          },
+          {
+            "id": "Q11530118",
+            "year": 1628
+          },
+          {
+            "id": "Q107046877",
+            "year": 1630
+          }
+        ]
+      },
+      {
+        "label": "Cusco School (no artist)",
+        "movement": "Q3108623",
+        "fact": "Painters in Cusco mixed European prints with Andean taste, laying gold brocade patterns over the paint. Archangels dressed as Spanish noblemen with muskets were a local speciality.",
+        "works": [
+          {
+            "file": "Archangel Eliel with Harquebus.jpg",
+            "title": "Archangel Eliel with a Harquebus",
+            "year": 1690
+          },
+          {
+            "file": "Anonymous Cusco School - Trifacial Trinity - Google Art Project.jpg",
+            "title": "Trifacial Trinity",
+            "year": 1750
+          },
+          {
+            "file": "Anonymous Cusco School - Saint Thomas Aquinas, Protector of the University of Cusco - Google Art Project.jpg",
+            "title": "Saint Thomas Aquinas, Protector of the University of Cusco",
+            "year": 1700
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "label": "Giotto — Proto-Renaissance",
+        "artist": "Q7814",
+        "movement": "Q979160",
+        "fact": "Giotto's Lamentation is one of the frescoes covering the Scrovegni Chapel in Padua with the lives of Mary and Christ. His solid, emotional figures broke with flat Byzantine painting.",
+        "works": [
+          "Q2067212",
+          "Q2016193",
+          "Q3798718"
+        ]
+      },
+      {
+        "label": "Rogier van der Weyden — Early Netherlandish",
+        "artist": "Q68631",
+        "movement": "Q443153",
+        "fact": "Rogier van der Weyden's Descent from the Cross was painted for the crossbowmen's guild of Leuven, and tiny crossbows hide in its corners. The Magdalen Reading is a fragment cut from a larger altarpiece.",
+        "works": [
+          "Q568847",
+          "Q2439462",
+          "Q3039856"
+        ]
+      },
+      {
+        "label": "Insular (no artist)",
+        "movement": "Q612118",
+        "fact": "The Book of Kells was made by monks around 800, probably begun on the Scottish island of Iona. Its Virgin and Child is the oldest surviving picture of Mary in a Western manuscript.",
+        "works": [
+          {
+            "file": "KellsFol007vMadonnaChild V2.jpg",
+            "title": "Virgin and Child, Book of Kells",
+            "year": 800
+          },
+          {
+            "file": "KellsFol027v4Evang.jpg",
+            "title": "The Four Evangelist Symbols, Book of Kells",
+            "year": 800
+          },
+          {
+            "file": "KellsFol032vChristEnthroned.jpg",
+            "title": "Christ Enthroned, Book of Kells",
+            "year": 800
+          }
+        ]
+      },
+      {
+        "label": "Jan Steen — Dutch Golden Age",
+        "artist": "Q205863",
+        "movement": "Q2352880",
+        "fact": "In Dutch, a messy household is still called 'a Jan Steen household'. Steen ran a tavern for a time and often painted himself as a grinning drunk in his own scenes.",
+        "works": [
+          "Q764831",
+          "Q4014797",
+          "Q17322404"
+        ]
+      },
+      {
+        "label": "Nainsukh — Rajput",
+        "artist": "Q1252229",
+        "artistName": "Nainsukh",
+        "movement": "Q2988788",
+        "fact": "Nainsukh worked for Raja Balwant Singh of Jasrota for years and painted him doing everything from bathing to listening to music. In one picture the painter shows himself presenting his patron with a painting.",
+        "works": [
+          {
+            "file": "Raja Balwant Singh of Jasrota examining a painting with Nainsukh.jpg",
+            "title": "Raja Balwant Singh Examining a Painting with Nainsukh",
+            "year": 1745
+          },
+          {
+            "file": "Nainsukh - Two Elephants Fighting in a Courtyard Before Muhammad Shah - 2005.1 - Cleveland Museum of Art.jpg",
+            "title": "Two Elephants Fighting Before Muhammad Shah",
+            "year": 1740
+          },
+          {
+            "file": "Music in the Night - Balwant Singh Listening to Music.jpg",
+            "title": "Balwant Singh Listening to Music at Night",
+            "year": 1750
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "label": "Gustave Caillebotte — Impressionism",
+        "artist": "Q295144",
+        "movement": "Q40415",
+        "fact": "Caillebotte was wealthy and bought his friends' paintings to support them. His bequest to the French state became the core of the Impressionist collection now in the Musée d'Orsay.",
+        "works": [
+          "Q1452762",
+          "Q2335560",
+          "Q8058274"
+        ]
+      },
+      {
+        "label": "Bronzino — Mannerism",
+        "artist": "Q7803",
+        "movement": "Q131808",
+        "fact": "Bronzino was court painter to Cosimo I de' Medici. His portrait of Cosimo's wife, Eleanor of Toledo, paints her brocade gown in such detail that it became one of the most famous dresses in art.",
+        "works": [
+          "Q1430990",
+          "Q1328065",
+          "Q1990128"
+        ]
+      },
+      {
+        "label": "Jean-Léon Gérôme — Orientalism",
+        "artist": "Q212499",
+        "movement": "Q42865",
+        "fact": "Gérôme travelled in Egypt and Turkey but often staged his Middle Eastern scenes in his Paris studio. Critics now see them as a European fantasy of the 'Orient' more than a record.",
+        "works": [
+          "Q18393790",
+          "Q28666504",
+          "Q19861886"
+        ]
+      },
+      {
+        "label": "Kanō Eitoku — Kanō school",
+        "artist": "Q536696",
+        "movement": "Q252801",
+        "fact": "Kanō Eitoku painted huge gold screens for the warlords Oda Nobunaga and Toyotomi Hideyoshi. Most of his work burned with their castles, so only a few pieces survive.",
+        "works": [
+          "Q20982926",
+          {
+            "id": "Q81818937",
+            "year": 1585
+          },
+          {
+            "id": "Q107044831",
+            "year": 1565
+          }
+        ]
+      },
+      {
+        "label": "Buddhist cave murals (no artist)",
+        "movement": "Q1001041",
+        "fact": "The Mogao Caves near Dunhuang hold nearly 500 painted cave temples cut into a cliff on the Silk Road. India's Ajanta caves are older, painted between the 2nd century BC and about AD 480.",
+        "works": [
+          {
+            "file": "Vimalakirti debating Manjusri, Tang Dynasty.jpg",
+            "title": "Vimalakirti Debating Manjushri, Mogao Caves",
+            "year": 650
+          },
+          {
+            "file": "Meister des Mahâjanaka Jâtaka 001.jpg",
+            "title": "The Mahajanaka Jataka, Ajanta Cave 1",
+            "year": 475
+          },
+          {
+            "file": "莫高窟第112窟-南壁东侧-观无量寿经变之反弹琵琶乐舞-中唐.jpg",
+            "title": "Dancer Playing the Pipa Behind Her Back, Mogao Cave 112",
+            "year": 790
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "label": "Jean-Auguste-Dominique Ingres — Neoclassicism",
+        "artist": "Q23380",
+        "movement": "Q14378",
+        "fact": "Ingres saw himself as a history painter and grumbled about doing portraits, yet his portraits are now among his most loved works. 'Violon d'Ingres', French for a hobby, comes from his love of the violin.",
+        "works": [
+          "Q1215604",
+          "Q1282840",
+          "Q3137278"
+        ]
+      },
+      {
+        "label": "Arnold Böcklin — Symbolism",
+        "artist": "Q123071",
+        "movement": "Q164800",
+        "fact": "Böcklin painted five versions of the Isle of the Dead. Rachmaninoff wrote a tone poem inspired by it, and Hitler owned the third version.",
+        "works": [
+          {
+            "file": "Böcklin - Die Toteninsel (Erste Fassung), GKS588, Kunstmuseum Basel.jpg",
+            "title": "Isle of the Dead",
+            "year": 1880
+          },
+          "Q1523789",
+          "Q30068812"
+        ]
+      },
+      {
+        "label": "Yoshida Hiroshi — Shin-hanga",
+        "artist": "Q2916723",
+        "artistName": "Yoshida Hiroshi",
+        "movement": "Q842183",
+        "fact": "Yoshida Hiroshi travelled the world and made woodblock prints of India, the Alps and American national parks. Unlike earlier print designers, he supervised the carving and printing himself.",
+        "works": [
+          {
+            "file": "Hiroshi Yoshida - Kumoi-Zakura (Kumoi Cherry Trees) - Google Art Project.jpg",
+            "title": "Kumoi Cherry Trees",
+            "year": 1926
+          },
+          {
+            "file": "De Sarusawa vijver Sarusawa pond (titel op object) Sarusawa ike (titel op object), AK-MAK-1632.jpg",
+            "title": "Sarusawa Pond",
+            "year": 1933
+          },
+          {
+            "file": "Morning Mist in Taj Mahal, no. 5, Hiroshi yoshida.jpg",
+            "title": "Morning Mist in the Taj Mahal",
+            "year": 1932
+          }
+        ]
+      },
+      {
+        "label": "Charles-François Daubigny — Barbizon School",
+        "artist": "Q252357",
+        "movement": "Q143357",
+        "fact": "Daubigny turned a boat into a floating studio, called Le Botin, and painted river views from it. Monet liked the idea so much that he built one too.",
+        "works": [
+          "Q13107489",
+          "Q19015277",
+          "Q18683780"
+        ]
+      },
+      {
+        "label": "Shaikh Zain al-Din — Company School",
+        "artist": "Q23617388",
+        "artistName": "Shaikh Zain al-Din",
+        "movement": "Q861297",
+        "fact": "Shaikh Zain al-Din painted birds and animals for Lady Impey, wife of the British chief justice in Calcutta. His pictures blend Mughal painting with the look of European natural history books.",
+        "works": [
+          {
+            "file": "Sheikh Zain ud-Din - Indian Roller on Sandalwood.jpg",
+            "title": "Indian Roller on a Sandalwood Branch",
+            "year": 1778
+          },
+          {
+            "file": "Painted stork Zayn al Din.jpg",
+            "title": "Painted Stork",
+            "year": 1779
+          },
+          {
+            "file": "Malabar Squirrel - Shaikh Zain ud-Din.jpg",
+            "title": "Malabar Giant Squirrel",
+            "year": 1778
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "label": "Jean-François Millet — Realism",
+        "artist": "Q148458",
+        "movement": "Q10857409",
+        "fact": "The Angelus shows a couple pausing to pray at the evening bell. It sold for a record price in 1889, and Salvador Dalí became obsessed with it.",
+        "works": [
+          "Q2571560",
+          "Q3212566",
+          "Q21715858"
+        ]
+      },
+      {
+        "label": "Giuseppe Arcimboldo — Mannerism",
+        "artist": "Q7751",
+        "movement": "Q131808",
+        "fact": "Arcimboldo painted Emperor Rudolf II as Vertumnus, Roman god of the seasons, made entirely of fruit, vegetables and flowers. The emperor reportedly loved it.",
+        "works": [
+          "Q16333797",
+          "Q17021187",
+          "Q18572318"
+        ]
+      },
+      {
+        "label": "Etruscan (no artist)",
+        "movement": "Q830331",
+        "fact": "Etruscan nobles at Tarquinia were buried in rock-cut chambers painted with feasts, dancing and sport. Around 200 painted tombs are known there.",
+        "works": [
+          {
+            "file": "Tomba delle leonesse, 520 ac ca., 02 danzatrice.jpg",
+            "title": "Dancer, from the Tomb of the Lionesses, Tarquinia",
+            "year": -520
+          },
+          {
+            "file": "Achilles ambushing Troilus (on horseback) Etruscan fresco, Tomb of the Bulls, Tarquinia, 530–520 BCE.jpg",
+            "title": "Achilles Ambushing Troilus, from the Tomb of the Bulls, Tarquinia",
+            "year": -530
+          },
+          {
+            "file": "Tomb of hunting and fishing, Monterozzi necropolis, Tarquinia, Italy.jpg",
+            "title": "Hunting and Fishing, from the Tomb of Hunting and Fishing, Tarquinia",
+            "year": -515
+          }
+        ]
+      },
+      {
+        "label": "Theo van Doesburg — De Stijl",
+        "artist": "Q160422",
+        "movement": "Q207445",
+        "fact": "Van Doesburg founded De Stijl with Mondrian in 1917, but they fell out once he began using diagonal lines. He called his tilted paintings 'Counter-Compositions'.",
+        "works": [
+          {
+            "file": "Simultaneous Counter-Composition 1929-30 Theo van Doesburg.jpg",
+            "title": "Simultaneous Counter-Composition",
+            "year": 1930
+          },
+          {
+            "file": "Theo van Doesburg Counter-composition VIII 2.jpg",
+            "title": "Counter-Composition VIII",
+            "year": 1924
+          },
+          {
+            "file": "Theo van Doesburg - Kontrkompozycja XV.jpg",
+            "title": "Counter-Composition XV",
+            "year": 1925
+          }
+        ]
+      },
+      {
+        "label": "Shitao — Qing dynasty",
+        "artist": "Q469439",
+        "movement": "Q8733",
+        "fact": "Shitao was born a prince of the Ming royal family and became a Buddhist monk after the dynasty fell. He wrote that a true painter should have no fixed method.",
+        "works": [
+          {
+            "file": "清 石濤(朱若極) 廬山草堂圖 軸-Hermitage in Mount Lu MET DT375238.jpg",
+            "title": "Hermitage on Mount Lu",
+            "year": 1697
+          },
+          {
+            "file": "清 石濤 (朱若極) 野色圖 冊-Wilderness Colors MET DP161021.jpg",
+            "title": "Wilderness Colours",
+            "year": 1700
+          },
+          {
+            "file": "Tao Chi 003.jpg",
+            "title": "Landscape",
+            "year": 1700
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "label": "Berthe Morisot — Impressionism",
+        "artist": "Q105320",
+        "movement": "Q40415",
+        "fact": "Berthe Morisot showed in seven of the eight Impressionist exhibitions. Her sister Edma was the model for The Cradle, watching over her sleeping baby.",
+        "works": [
+          "Q5966403",
+          "Q14942039",
+          "Q9498617"
+        ]
+      },
+      {
+        "label": "Hilma af Klint — Abstract",
+        "artist": "Q436267",
+        "movement": "Q128115",
+        "fact": "Hilma af Klint painted abstract works years before Kandinsky, but asked that they not be shown until 20 years after her death. The Ten Largest are each over three metres tall.",
+        "works": [
+          "Q104917962",
+          "Q105008927",
+          "Q105009168"
+        ]
+      },
+      {
+        "label": "Carl Spitzweg — Biedermeier",
+        "artist": "Q164979",
+        "movement": "Q154432",
+        "fact": "Spitzweg was a pharmacist before he became a painter. He gently poked fun at the quiet lives of bachelors, bookworms and hobbyists, most famously in The Poor Poet.",
+        "works": [
+          "Q1198247",
+          "Q187065",
+          "Q104127444"
+        ]
+      },
+      {
+        "label": "Bichitr — Mughal",
+        "artist": "Q856754",
+        "artistName": "Bichitr",
+        "movement": "Q1049336",
+        "fact": "Bichitr worked for the Mughal emperors Jahangir and Shah Jahan, and his portraits glow with halos and fine detail. He contributed to the Padshahnama, a royal chronicle now at Windsor Castle.",
+        "works": [
+          {
+            "file": "Jujhar Singh Bundela Kneels in Submission to Shah Jahan (CBL In 07A.16).jpg",
+            "title": "Jujhar Singh Bundela Kneels before Shah Jahan",
+            "year": 1630
+          },
+          {
+            "file": "\"Portrait of Raja Bikramajit (Sundar Das)\", Folio from the Shah Jahan Album MET DP256231.jpg",
+            "title": "Raja Bikramajit",
+            "year": 1620
+          },
+          {
+            "file": "Bichitr. Shah Shuja Enthroned with Maharaja Gaj Singh of Marvar, ca. 1638 LACMA.jpg",
+            "title": "Shah Shuja Enthroned with Maharaja Gaj Singh",
+            "year": 1638
+          }
+        ]
+      },
+      {
+        "label": "Kuba cloth (no artist)",
+        "movement": "Q17108881",
+        "fact": "Kuba raffia cloths from the Congo are embroidered and cut-pile woven, with patterns improvised rather than repeated exactly. Henri Matisse collected them and hung them in his studio.",
+        "works": [
+          {
+            "file": "Brooklyn Museum 1989.11.7 Raffia Cloth Panel Marked K307.jpg",
+            "title": "Raffia Cloth Panel",
+            "year": 1920
+          },
+          {
+            "file": "Brooklyn Museum 1989.11.1 Raffia Cloth Panel Marked D43.jpg",
+            "title": "Raffia Cloth Panel",
+            "year": 1920
+          },
+          {
+            "file": "Brooklyn Museum 1990.130.2 Raffia Cloth.jpg",
+            "title": "Raffia Cloth",
+            "year": 1920
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "label": "William-Adolphe Bouguereau — Academic",
+        "artist": "Q483992",
+        "movement": "Q189458",
+        "fact": "Bouguereau was one of the most successful painters of his day, famous for smooth surfaces that hide every brushstroke. He married his student, the American painter Elizabeth Jane Gardner.",
+        "works": [
+          "Q1283024",
+          "Q3555076",
+          "Q512971"
+        ]
+      },
+      {
+        "label": "C. R. W. Nevinson — Futurism",
+        "artist": "Q185850",
+        "movement": "Q131221",
+        "fact": "Nevinson drove ambulances in the First World War and later became an official war artist. When Paths of Glory, showing dead soldiers, was censored in 1918, he showed it anyway with a strip of paper reading 'Censored'.",
+        "works": [
+          "Q16893857",
+          "Q17016223",
+          "Q28552114"
+        ]
+      },
+      {
+        "label": "John Steuart Curry — Regionalism",
+        "artist": "Q3290532",
+        "movement": "Q15838173",
+        "fact": "Tornado Over Kansas shows a farm family rushing to their storm cellar. Curry, with Grant Wood and Thomas Hart Benton, was one of the three leaders of American Regionalism.",
+        "works": [
+          "Q106044093",
+          "Q29468907",
+          "Q19923626"
+        ]
+      },
+      {
+        "label": "Ike no Taiga — Nanga",
+        "artist": "Q2661041",
+        "artistName": "Ike no Taiga",
+        "movement": "Q2928221",
+        "fact": "Ike no Taiga was a leading painter of nanga, inspired by Chinese scholar painting. He sometimes painted with his fingers and fingernails instead of a brush.",
+        "works": [
+          {
+            "file": "蘭亭曲水図屏風. 秋社図屏風-Orchid Pavilion Gathering; Autumn Landscape MET DP362631.jpg",
+            "title": "The Orchid Pavilion Gathering",
+            "year": 1763
+          },
+          {
+            "file": "Ike Taiga, Japanese - Flowering Plum Trees in Mist - Google Art Project.jpg",
+            "title": "Flowering Plum Trees in Mist",
+            "year": 1760
+          },
+          {
+            "file": "Ike Taiga - Cycad - 2015.300.168 - Metropolitan Museum of Art.jpg",
+            "title": "Cycad",
+            "year": 1765
+          }
+        ]
+      },
+      {
+        "label": "Lubok (no artist)",
+        "movement": "Q982897",
+        "fact": "Lubki were cheap Russian folk prints sold at markets, often hand-coloured and full of jokes, saints and fairy tales. Some, like The Mice Burying the Cat, were read as satires on Peter the Great.",
+        "works": [
+          {
+            "file": "Farnos.jpg",
+            "title": "Farnos the Red Nose",
+            "year": 1750
+          },
+          {
+            "file": "Бык сделался мясником.jpg",
+            "title": "The Bull Turned Butcher",
+            "year": 1750
+          },
+          {
+            "file": "A pair of dwarfs Lubok.jpg",
+            "title": "A Pair of Dwarfs",
+            "year": 1740
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "label": "Jean-Antoine Watteau — Rococo",
+        "artist": "Q183221",
+        "movement": "Q122960",
+        "fact": "Watteau invented the fête galante, showing elegant couples at leisure in parks. The Shop Sign of Gersaint really was a shop sign, for his friend's art shop in Paris.",
+        "works": [
+          "Q531329",
+          "Q3387944",
+          "Q766011"
+        ]
+      },
+      {
+        "label": "Albert Gleizes — Cubism",
+        "artist": "Q711903",
+        "movement": "Q42934",
+        "fact": "Gleizes and Jean Metzinger wrote the first book on Cubism, Du Cubisme, in 1912. Unlike Picasso and Braque, Gleizes showed his Cubist work in big public salons.",
+        "works": [
+          "Q6529190",
+          "Q17009394",
+          "Q19882566"
+        ]
+      },
+      {
+        "label": "Ilya Repin — Peredvizhniki",
+        "artist": "Q172911",
+        "movement": "Q109260",
+        "fact": "Reply of the Zaporozhian Cossacks shows Cossacks roaring with laughter as they write a rude letter to the Ottoman sultan. Repin worked on it for over ten years.",
+        "works": [
+          "Q478271",
+          "Q11791202",
+          "Q4404599"
+        ]
+      },
+      {
+        "label": "Mihr Ali — Qajar",
+        "artist": "Q4298226",
+        "artistName": "Mihr Ali",
+        "movement": "Q2864726",
+        "fact": "Mihr Ali was court painter to Fath Ali Shah, the Qajar king famous for his waist-length beard. The shah sent life-size portraits like these as diplomatic gifts to rulers abroad.",
+        "works": [
+          {
+            "file": "Mihr 'Ali, Iran, 1816 - Portrait of Fath 'Ali Shah - Google Art Project.jpg",
+            "title": "Portrait of Fath Ali Shah",
+            "year": 1816
+          },
+          {
+            "file": "Portrait of Fath Ali Shah Seated.jpg",
+            "title": "Fath Ali Shah Seated",
+            "year": 1813
+          },
+          {
+            "file": "A monumental portrait of King Jamshid, signed by Mihr ‘Ali, Persia, Qajar, dated 1218 AH 1803 AD Sotheby's.jpg",
+            "title": "The Legendary King Jamshid",
+            "year": 1803
+          }
+        ]
+      },
+      {
+        "label": "Épinal prints (no artist)",
+        "movement": "Q3148893",
+        "fact": "The Pellerin workshop in Épinal printed bright, cheap pictures from 1796, coloured by hand through stencils. 'Image d'Épinal' is still French for a naive, idealised view of something.",
+        "works": [
+          {
+            "file": "Degrés des âges 1826.jpg",
+            "title": "The Stages of Life",
+            "year": 1826
+          },
+          {
+            "file": "Come et Damien Image d'Epinal.jpg",
+            "title": "Saints Cosmas and Damian",
+            "year": 1830
+          },
+          {
+            "file": "105 Le Vengeur Combat naval Image d'Epinal.jpg",
+            "title": "The Sinking of the Vengeur",
+            "year": 1835
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "label": "Thomas Cole — Hudson River School",
+        "artist": "Q334001",
+        "movement": "Q943853",
+        "fact": "Thomas Cole founded the Hudson River School, America's first homegrown landscape movement. The Oxbow shows a bend in the Connecticut River, with wilderness on one side and farmland on the other.",
+        "works": [
+          "Q3172259",
+          "Q7769468",
+          "Q17512050"
+        ]
+      },
+      {
+        "label": "Albert Marquet — Fauvism",
+        "artist": "Q267858",
+        "movement": "Q166593",
+        "fact": "Marquet showed beside Matisse at the 1905 Salon d'Automne, in the room that earned them the name Fauves. His colours later calmed, and he became best known for views of quays and harbours.",
+        "works": [
+          "Q20184222",
+          "Q47296805",
+          "Q47214855"
+        ]
+      },
+      {
+        "label": "Émile Bernard — Pont-Aven School",
+        "artist": "Q264193",
+        "movement": "Q382056",
+        "fact": "Émile Bernard and Gauguin worked together in Pont-Aven, Brittany, in 1888, building a style of flat colour and dark outlines. Bernard later felt that Gauguin took all the credit.",
+        "works": [
+          {
+            "file": "Emile Bernard - Breton Women with Umbrellas - Google Art Project.jpg",
+            "title": "Breton Women with Umbrellas",
+            "year": 1892
+          },
+          {
+            "file": "Émile Bernard Breton Women at a Wall.jpg",
+            "title": "Breton Women at a Wall",
+            "year": 1892
+          },
+          {
+            "file": "Émile Bernard Breton Women with Seaweed.jpg",
+            "title": "Breton Women with Seaweed",
+            "year": 1892
+          }
+        ]
+      },
+      {
+        "label": "Ren Bonian — Shanghai School",
+        "artist": "Q3028266",
+        "artistName": "Ren Bonian",
+        "movement": "Q3376676",
+        "fact": "Ren Bonian sold his paintings in the booming art market of Shanghai, where merchants wanted lively, colourful subjects. He was one of the leading painters of the Shanghai School.",
+        "works": [
+          {
+            "file": "Three Knights in Wind and Dust, by Ren Yi.jpg",
+            "title": "Three Heroes of the Wind and Dust",
+            "year": 1888
+          },
+          {
+            "file": "Wang Xizhi Admiring Geese.jpg",
+            "title": "Wang Xizhi Admiring Geese",
+            "year": 1890
+          },
+          {
+            "file": "Ren Yi. Portrait of Gao Yongzhi as a Calligraphy Beggar. 1887. Shanghai Museum.jpg",
+            "title": "Gao Yongzhi as a Calligraphy Beggar",
+            "year": 1887
+          }
+        ]
+      },
+      {
+        "label": "Basawan — Mughal",
+        "artist": "Q728311",
+        "artistName": "Basawan",
+        "movement": "Q1049336",
+        "fact": "Basawan was one of Emperor Akbar's leading painters, admired for his sense of depth and character. Akbar's workshop often split a page between artists, one drawing the design and another adding colour.",
+        "works": [
+          {
+            "file": "Basawan - Akbar visits the tomb of Khwajah Mu'in ad-Din Chishti at Ajmer - Google Art Project.jpg",
+            "title": "Akbar Visits the Tomb of Mu’in ad-Din Chishti, from the Akbarnama",
+            "year": 1590
+          },
+          {
+            "file": "Basawan. Battle of rival ascetics. Akbarnama, ca. 1590, V&A Museum.jpg",
+            "title": "Battle of Rival Ascetics, from the Akbarnama",
+            "year": 1590
+          },
+          {
+            "file": "\"Tumanba Khan, His Wife, and His Nine Sons\", Folio from a Chingiznama (Book of Genghis Khan) MET DP164680.jpg",
+            "title": "Tumanba Khan, His Wife and His Nine Sons, from a Chingiznama",
+            "year": 1596
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "label": "Ivan Aivazovsky — Romanticism",
+        "artist": "Q181568",
+        "movement": "Q37068",
+        "fact": "Aivazovsky painted about 6,000 works, nearly all of the sea, and painted them from memory rather than outdoors. The Ninth Wave refers to the sailors' belief that the ninth wave is the biggest.",
+        "works": [
+          "Q1070896",
+          "Q1982719",
+          "Q4387907"
+        ]
+      },
+      {
+        "label": "Raja Ravi Varma — Academic",
+        "artist": "Q333453",
+        "movement": "Q189458",
+        "fact": "Raja Ravi Varma used oil paint and European realism to paint Hindu gods and heroines from the epics. He set up a printing press, and cheap prints of his paintings spread across India.",
+        "works": [
+          {
+            "file": "Raja Ravi Varma, Sakunthala Pathralekhan.jpg",
+            "title": "Shakuntala Writing a Love Letter",
+            "year": 1876
+          },
+          {
+            "file": "There Comes Papa, by Raja Ravi Varma.jpg",
+            "title": "There Comes Papa",
+            "year": 1893
+          },
+          {
+            "file": "Ravi Varma-Lady playing the swarbat.jpg",
+            "title": "Lady Playing the Swarbat",
+            "year": 1890
+          }
+        ]
+      },
+      {
+        "label": "Giovanni Fattori — Macchiaioli",
+        "artist": "Q710089",
+        "movement": "Q574985",
+        "fact": "The Macchiaioli, from macchia ('patch'), painted in patches of light and shade in Florence in the 1850s and 1860s, before the Impressionists. Fattori painted soldiers, horses and the Maremma countryside.",
+        "works": [
+          "Q1121644",
+          "Q28547106",
+          "Q3795550"
+        ]
+      },
+      {
+        "label": "Anton Mauve — Hague School",
+        "artist": "Q591907",
+        "movement": "Q1232633",
+        "fact": "Anton Mauve was Vincent van Gogh's cousin by marriage and gave him his first painting lessons in The Hague. Van Gogh dedicated his Pink Peach Tree to Mauve's memory.",
+        "works": [
+          "Q13099109",
+          "Q27031779",
+          "Q116298806"
+        ]
+      },
+      {
+        "label": "Armenian manuscripts (no artist)",
+        "movement": "Q683729",
+        "fact": "Armenian manuscript painters filled gospel books with bright reds, blues and gold, and drew birds and animals into the margins. Armenia was the first country to adopt Christianity as its state religion, in 301.",
+        "works": [
+          {
+            "file": "Illuminated Armenian Gospel with Eusebian canons, 1609, miniature by Mesrop Khzanetsi, Oxford, Bodleian Library, Arm. d.13, v.22.jpg",
+            "title": "Gospel Page, Illuminated by Mesrop of Khizan",
+            "year": 1609
+          },
+          {
+            "file": "EsayiTeaching.jpg",
+            "title": "Esayi Nchetsi Teaching, from a Commentary on Isaiah",
+            "year": 1299
+          },
+          {
+            "file": "Alexander romance. Armenian illuminated manuscript of XIV century (Venice, San Lazzaro, 424).jpg",
+            "title": "Page from the Alexander Romance",
+            "year": 1350
+          }
+        ]
+      }
     ]
   ]
 }
