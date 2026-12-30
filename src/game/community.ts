@@ -63,7 +63,7 @@ async function submit(progress: GameProgress): Promise<void> {
 
 interface Summary {
   players: number;
-  /** Games per final score, keyed by half points ("7" is 3½). */
+  /** Games per final score, keyed by half points ("7" is 3.5). */
   half_points: Record<string, number>;
   correct: number[];
 }

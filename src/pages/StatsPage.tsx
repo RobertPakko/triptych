@@ -3,7 +3,7 @@ import { Button, Group, Paper, SimpleGrid, Stack, Text, Title } from '@mantine/c
 import { IconFlame, IconPlayerPlay } from '@tabler/icons-react';
 import { Link } from 'react-router';
 import { PageShell } from '../components/PageShell';
-import { formatScore, todayKey, totalScore } from '../game/puzzles';
+import { todayKey, totalScore } from '../game/puzzles';
 import { computeStats, isFinished } from '../game/stats';
 import { allProgress } from '../game/storage';
 import classes from './StatsPage.module.css';
@@ -63,7 +63,7 @@ export function StatsPage() {
       <SimpleGrid cols={{ base: 2, xs: 4 }} spacing="sm">
         <Stat value={stats.played} label="Played" />
         <Stat value={stats.average.toFixed(1)} label="Avg score" />
-        <Stat value={formatScore(stats.best)} label="Best" />
+        <Stat value={stats.best} label="Best" />
         <Stat value={stats.perfect} label="Perfect" />
       </SimpleGrid>
 

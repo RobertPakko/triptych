@@ -57,16 +57,13 @@ export const isPerfect = (results: RoundResult[]) =>
 /** Movement points: the headline score, out of ROUNDS_PER_DAY. */
 export const movementScore = (results: RoundResult[]) => results.reduce((s, r) => s + movementPoints(r), 0);
 
-/** A score for display: 3.5 is "3½". */
-export const formatScore = (score: number) => `${Math.floor(score) || (score % 1 ? '' : 0)}${score % 1 ? '½' : ''}`;
-
 /** Artists right: bonus stars on top of the headline score. */
 export const bonusScore = (results: RoundResult[]) => results.filter((r) => r.artistCorrect).length;
 
-/** "3½/5 ★★": movement points out of five, then a star per bonus artist. */
+/** "3.5/5 ★★": movement points out of five, then a star per bonus artist. */
 export function scoreLabel(results: RoundResult[]): string {
   const stars = '★'.repeat(bonusScore(results));
-  return `${formatScore(movementScore(results))}/${ROUNDS_PER_DAY}${stars ? ` ${stars}` : ''}`;
+  return `${movementScore(results)}/${ROUNDS_PER_DAY}${stars ? ` ${stars}` : ''}`;
 }
 
 export function shareText(date: string, results: RoundResult[]): string {

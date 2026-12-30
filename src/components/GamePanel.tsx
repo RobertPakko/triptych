@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactNode, useEffect, useMemo, useState } from 'react';
-import { Anchor, Badge, Box, Button, Collapse, Divider, Group, Paper, SegmentedControl, Select, type SelectProps, Skeleton, Stack, Text, ThemeIcon, Title, UnstyledButton } from '@mantine/core';
+import { Anchor, Badge, Box, Button, Collapse, Divider, Group, Paper, SegmentedControl, Select, type SelectProps, Skeleton, Stack, Text, Title, UnstyledButton } from '@mantine/core';
 import { useClipboard, useMediaQuery } from '@mantine/hooks';
 import {
   IconArchive,
@@ -17,7 +17,7 @@ import {
   IconX,
 } from '@tabler/icons-react';
 import { Link } from 'react-router';
-import { artists, bonusScore, formatScore, isPerfect, movementPoints, movements, movementScore, MAX_SCORE, ROUNDS_PER_DAY, shareText, totalScore } from '../game/puzzles';
+import { artists, bonusScore, isPerfect, movementPoints, movements, movementScore, MAX_SCORE, ROUNDS_PER_DAY, shareText, totalScore } from '../game/puzzles';
 import { type Community, communityEnabled, loadCommunity, standing } from '../game/community';
 import { ChoiceLabCard } from './ChoiceLabCard';
 import { foldedFilter } from '../game/search';
@@ -191,21 +191,52 @@ interface VerdictProps {
   close?: boolean;
 }
 
-/** The colour of an answer's mark. A missed bonus is gray rather than red. */
-const markColor = (correct: boolean, close?: boolean, bonus?: boolean) => (correct ? 'teal' : close ? 'orange.5' : bonus ? 'gray' : 'red');
+interface AnswerIconProps {
+  correct: boolean;
+  /** A near miss, worth half a point. */
+  close?: boolean;
+  /** A missed bonus is gray rather than red. */
+  bonus?: boolean;
+  size: number;
+  label?: string;
+}
 
-function MarkIcon({ correct, close, size }: { correct: boolean; close?: boolean; size: number }) {
-  if (correct) return <IconCheck size={size} />;
-  if (close) return <span className={classes.half}>½</span>;
-  return <IconX size={size} />;
+/**
+ * A tick, ½ or cross in a circle. All one SVG, because the browser rounds a separate icon to
+ * whole pixels, which leaves it off centre wherever the circle sits at a fraction of one.
+ */
+function AnswerIcon({ correct, close, bonus, size, label }: AnswerIconProps) {
+  const color = correct ? 'teal-filled' : close ? 'orange-5' : bonus ? 'gray-light' : 'red-filled';
+  const icon = { x: 4.5, y: 4.5, size: 15 };
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      className={classes.answerIcon}
+      color={!correct && !close && bonus ? 'var(--mantine-color-gray-light-color)' : 'white'}
+      {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
+    >
+      <circle cx={12} cy={12} r={12} fill={`var(--mantine-color-${color})`} />
+      {correct ? (
+        <IconCheck {...icon} />
+      ) : close ? (
+        <svg x={4.5} y={4.5} width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 5.5 6.5 3.5V11M18 4 6 20M15.5 15a2.25 2.25 0 0 1 4.5 0c0 1.75-4.5 3-4.5 5.5H20" />
+        </svg>
+      ) : (
+        <IconX {...icon} />
+      )}
+    </svg>
+  );
 }
 
 function Verdict({ label, correct, answer, guess, bonus, close }: VerdictProps) {
   return (
     <Group gap="sm" wrap="nowrap" align="flex-start">
-      <ThemeIcon color={markColor(correct, close, bonus)} variant={!correct && bonus ? 'light' : 'filled'} radius="xl" size="md" mt={2}>
-        <MarkIcon correct={correct} close={close} size={16} />
-      </ThemeIcon>
+      <Box className={classes.verdictIcon}>
+        <AnswerIcon correct={correct} close={close} bonus={bonus} size={28} />
+      </Box>
       <Box>
         <Text fz="xs" tt="uppercase" c="dimmed" fw={600} style={{ letterSpacing: '0.08em' }}>
           {label}
@@ -348,7 +379,7 @@ const HIST_MIN_TOP = 5;
 /**
  * Everyone's final scores, with the player's own column highlighted. The axis runs from 0 to
  * the best score anyone has got (at least HIST_MIN_TOP), not all the way to MAX_SCORE. One
- * column per whole score, with the half above it counted in (3 and 3½ together).
+ * column per whole score, with the half above it counted in (3 and 3.5 together).
  */
 function Histogram({ community, score }: { community: Community; score: number }) {
   const mine = Math.floor(score);
@@ -391,9 +422,7 @@ function Mark({ correct, close, share, bonus }: { correct: boolean; close?: bool
   if (share === undefined)
     return (
       <div className={classes.markCol}>
-        <ThemeIcon color={markColor(correct, close, bonus)} variant={!correct && bonus ? 'light' : 'filled'} radius="xl" size={24} aria-label={verdict}>
-          <MarkIcon correct={correct} close={close} size={15} />
-        </ThemeIcon>
+        <AnswerIcon correct={correct} close={close} bonus={bonus} size={24} label={verdict} />
       </div>
     );
   const percent = Math.round(share * 100);
@@ -440,7 +469,7 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
     <Stack gap="md">
       <Box ta="center">
         <Title order={2} fz={56} lh={0.9} mt={-14}>
-          {formatScore(movementScore(results))}
+          {movementScore(results)}
           <Text span fz={28} c="dimmed">
             /{ROUNDS_PER_DAY}
           </Text>
