@@ -11,7 +11,7 @@ export interface Stats {
   maxStreak: number;
   artistAccuracy: number;
   movementAccuracy: number;
-  /** Games per final score, index 0..MAX_SCORE. */
+  /** Games per final score, index 0..MAX_SCORE; a half counts with the whole score below it. */
   distribution: number[];
 }
 
@@ -28,7 +28,7 @@ export function computeStats(games: GameProgress[], today = todayKey()): Stats {
   const artistRounds = rounds.filter((r) => !r.noArtist);
 
   const distribution = Array.from({ length: MAX_SCORE + 1 }, () => 0);
-  scores.forEach((s) => distribution[s]++);
+  scores.forEach((s) => distribution[Math.floor(s)]++);
 
   // A streak is a run of consecutive puzzle dates finished, whenever they were played, so
   // catching up on a missed day from the archive keeps the streak alive.

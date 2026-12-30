@@ -38,6 +38,6 @@ Wikidata ──npm run data:fetch──▶ data/candidates.json, artists.json, m
 4. **`data/learn.json`** is the museum: its rooms (spans of dates, in order) and, for each movement, the room it hangs in, an era, a summary, things to look for, how it differs from the movements it's confused with, and 4 to 6 hand-picked iconic works (the first hangs on the room's wall). Works are QIDs from the candidates, or `{file, title, artist, year}` for any other Commons file. After adding works, run **`npm run data:sizes`**, which records each image's size in `data/learn-sizes.json` so the wall can be laid out before images load.
 5. **`npm run data:build`** validates everything and writes `src/data/`. It fails if a round lacks 3 works, reuses a work, or repeats an artist within a day, and if any round's movement has no Learn entry (the "How can you tell?" button needs one).
 
-A movement guess is correct if it's the round's movement, any movement all three works share, or a parent of either.
+A movement guess is correct if it's the round's movement, any movement all three works share, or a parent of either. A near miss scores half a point: any movement paired with the answer under "Common mistakes" in the museum, whichever of the two lists the other.
 
 **The schedule runs out on its last day.** Add more days and rebuild before then.

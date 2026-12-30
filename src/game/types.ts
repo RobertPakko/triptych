@@ -14,6 +14,8 @@ export interface Round {
   movement: { id: string; name: string };
   /** Movement QIDs counted as a correct guess. */
   accept: string[];
+  /** Movement QIDs close enough for half a point: the answer's common mistakes in the museum. */
+  close: string[];
   works: Work[];
   fact: string;
 }
@@ -38,6 +40,8 @@ export interface RoundResult {
   movementGuess: string;
   artistCorrect: boolean;
   movementCorrect: boolean;
+  /** Wrong, but close enough for half a point. */
+  movementClose?: boolean;
   /** The round had no artist to guess, so no bonus star was on offer. */
   noArtist?: boolean;
 }

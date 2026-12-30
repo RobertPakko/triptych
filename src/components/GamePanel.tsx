@@ -17,7 +17,7 @@ import {
   IconX,
 } from '@tabler/icons-react';
 import { Link } from 'react-router';
-import { artists, bonusScore, isPerfect, movements, movementScore, ROUNDS_PER_DAY, shareText, totalScore } from '../game/puzzles';
+import { artists, bonusScore, formatScore, isPerfect, movementPoints, movements, movementScore, MAX_SCORE, ROUNDS_PER_DAY, shareText, totalScore } from '../game/puzzles';
 import { type Community, communityEnabled, loadCommunity, standing } from '../game/community';
 import { ChoiceLabCard } from './ChoiceLabCard';
 import { foldedFilter } from '../game/search';
@@ -44,7 +44,7 @@ export function RoundDots({ results, current, onSelect }: { results: RoundResult
       {Array.from({ length: ROUNDS_PER_DAY }, (_, i) => {
         const r = results[i];
         // The gold star is only for the bonus artist; a round with no artist tops out at a green dot.
-        const pts = r ? Number(r.artistCorrect) + Number(r.movementCorrect) : -1;
+        const pts = r ? Number(r.artistCorrect) + movementPoints(r) : -1;
         const dot = <span className={classes.dot} data-points={pts} data-current={i === current || undefined} />;
         return onSelect ? (
           <UnstyledButton key={i} className={classes.dotButton} onClick={() => onSelect(i)} aria-label={`Show round ${i + 1}`}>
@@ -187,13 +187,24 @@ interface VerdictProps {
   guess: string;
   /** A bonus answer: missing it is shown in gray rather than red. */
   bonus?: boolean;
+  /** A near miss, worth half a point. */
+  close?: boolean;
 }
 
-function Verdict({ label, correct, answer, guess, bonus }: VerdictProps) {
+/** The colour of an answer's mark. A missed bonus is gray rather than red. */
+const markColor = (correct: boolean, close?: boolean, bonus?: boolean) => (correct ? 'teal' : close ? 'orange.5' : bonus ? 'gray' : 'red');
+
+function MarkIcon({ correct, close, size }: { correct: boolean; close?: boolean; size: number }) {
+  if (correct) return <IconCheck size={size} />;
+  if (close) return <span className={classes.half}>½</span>;
+  return <IconX size={size} />;
+}
+
+function Verdict({ label, correct, answer, guess, bonus, close }: VerdictProps) {
   return (
     <Group gap="sm" wrap="nowrap" align="flex-start">
-      <ThemeIcon color={correct ? 'teal' : bonus ? 'gray' : 'red'} variant={!correct && bonus ? 'light' : 'filled'} radius="xl" size="md" mt={2}>
-        {correct ? <IconCheck size={16} /> : <IconX size={16} />}
+      <ThemeIcon color={markColor(correct, close, bonus)} variant={!correct && bonus ? 'light' : 'filled'} radius="xl" size="md" mt={2}>
+        <MarkIcon correct={correct} close={close} size={16} />
       </ThemeIcon>
       <Box>
         <Text fz="xs" tt="uppercase" c="dimmed" fw={600} style={{ letterSpacing: '0.08em' }}>
@@ -230,7 +241,13 @@ interface RevealProps {
 export function RoundReveal({ round, result, nextLabel, onNext, backIcon, onExplain }: RevealProps) {
   return (
     <Stack gap="md">
-      <Verdict label="Movement" correct={result.movementCorrect} answer={round.movement.name} guess={nameOf(movements, result.movementGuess)} />
+      <Verdict
+        label={result.movementClose ? 'Movement · close!' : 'Movement'}
+        correct={result.movementCorrect}
+        close={result.movementClose}
+        answer={round.movement.name}
+        guess={nameOf(movements, result.movementGuess)}
+      />
       {onExplain && (
         <Button
           variant="light"
@@ -330,21 +347,24 @@ const HIST_MIN_TOP = 5;
 
 /**
  * Everyone's final scores, with the player's own column highlighted. The axis runs from 0 to
- * the best score anyone has got (at least HIST_MIN_TOP), not all the way to MAX_SCORE.
+ * the best score anyone has got (at least HIST_MIN_TOP), not all the way to MAX_SCORE. One
+ * column per whole score, with the half above it counted in (3 and 3½ together).
  */
 function Histogram({ community, score }: { community: Community; score: number }) {
-  const best = community.distribution.reduce((top, n, s) => (n > 0 ? s : top), 0);
-  const distribution = community.distribution.slice(0, Math.max(HIST_MIN_TOP, best, score) + 1);
+  const mine = Math.floor(score);
+  const whole = Array.from({ length: MAX_SCORE + 1 }, (_, s) => community.distribution[s * 2] + (community.distribution[s * 2 + 1] ?? 0));
+  const best = whole.reduce((top, n, s) => (n > 0 ? s : top), 0);
+  const distribution = whole.slice(0, Math.max(HIST_MIN_TOP, best, mine) + 1);
   const peak = Math.max(1, ...distribution);
   const columns = { gridTemplateColumns: `repeat(${distribution.length}, 1fr)` };
   return (
     <Box>
       <div className={classes.histogram} style={columns} role="img" aria-label={`Scores of all ${plural(community.players, 'player')}`}>
         {distribution.map((n, s) => (
-          <div key={s} className={classes.histCol} title={`${plural(s, 'point')}: ${plural(n, 'player')}`}>
+          <div key={s} className={classes.histCol} title={plural(n, 'player')}>
             <div
               className={classes.histBar}
-              data-mine={s === score || undefined}
+              data-mine={s === mine || undefined}
               style={{ height: `${n ? Math.max(6, (n / peak) * 100) : 0}%` }}
             />
           </div>
@@ -352,7 +372,7 @@ function Histogram({ community, score }: { community: Community; score: number }
       </div>
       <div className={classes.histAxis} style={columns} aria-hidden>
         {distribution.map((_, s) => (
-          <span key={s} data-mine={s === score || undefined}>
+          <span key={s} data-mine={s === mine || undefined}>
             {s}
           </span>
         ))}
@@ -364,21 +384,22 @@ function Histogram({ community, score }: { community: Community; score: number }
 /**
  * One answer's cell: the player's tick or cross, or with `share` set, a pie of how many
  * players got it right (green) and wrong (gray) in the same spot, its percentage beneath.
- * The pie's ring is green or red for the player's own answer, so both views read at once.
+ * The pie's ring is green, orange or red for the player's own answer, so both views read at once.
  */
-function Mark({ correct, share, bonus }: { correct: boolean; share?: number; bonus?: boolean }) {
+function Mark({ correct, close, share, bonus }: { correct: boolean; close?: boolean; share?: number; bonus?: boolean }) {
+  const verdict = correct ? 'Correct' : close ? 'Close' : 'Wrong';
   if (share === undefined)
     return (
       <div className={classes.markCol}>
-        <ThemeIcon color={correct ? 'teal' : bonus ? 'gray' : 'red'} variant={!correct && bonus ? 'light' : 'filled'} radius="xl" size={24} aria-label={correct ? 'Correct' : 'Wrong'}>
-          {correct ? <IconCheck size={15} /> : <IconX size={15} />}
+        <ThemeIcon color={markColor(correct, close, bonus)} variant={!correct && bonus ? 'light' : 'filled'} radius="xl" size={24} aria-label={verdict}>
+          <MarkIcon correct={correct} close={close} size={15} />
         </ThemeIcon>
       </div>
     );
   const percent = Math.round(share * 100);
   return (
-    <div className={classes.markCol} aria-label={`${correct ? 'Correct' : 'Wrong'}. ${percent}% of players got this right`}>
-      <span className={classes.pie} data-correct={correct || undefined} data-bonus={bonus || undefined} style={{ '--share': `${percent}%` } as CSSProperties} />
+    <div className={classes.markCol} aria-label={`${verdict}. ${percent}% of players got this right`}>
+      <span className={classes.pie} data-correct={correct || undefined} data-close={close || undefined} data-bonus={bonus || undefined} style={{ '--share': `${percent}%` } as CSSProperties} />
       <span className={classes.pieLabel}>{percent}%</span>
     </div>
   );
@@ -419,7 +440,7 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
     <Stack gap="md">
       <Box ta="center">
         <Title order={2} fz={56} lh={0.9} mt={-14}>
-          {movementScore(results)}
+          {formatScore(movementScore(results))}
           <Text span fz={28} c="dimmed">
             /{ROUNDS_PER_DAY}
           </Text>
@@ -482,7 +503,7 @@ export function Summary({ date, results, rounds, shown, onReview }: SummaryProps
                   </Box>
                 </div>
                 {/* Community counts stay stored as [artist, movement] per round. */}
-                <Mark correct={!!results[i]?.movementCorrect} share={everyone ? everyone.correct[i * 2 + 1] / everyone.players : undefined} />
+                <Mark correct={!!results[i]?.movementCorrect} close={results[i]?.movementClose} share={everyone ? everyone.correct[i * 2 + 1] / everyone.players : undefined} />
                 {r.artist ? (
                   <Mark bonus correct={!!results[i]?.artistCorrect} share={everyone ? everyone.correct[i * 2] / everyone.players : undefined} />
                 ) : (

@@ -15,13 +15,14 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const readJson = async (p) => JSON.parse(await readFile(p, 'utf8'));
 
-const [candidates, anonymous, artists, movements, rules, schedule] = await Promise.all([
+const [candidates, anonymous, artists, movements, rules, schedule, learn] = await Promise.all([
   readJson('data/candidates.json'),
   readJson('data/anonymous-candidates.json').catch(() => []),
   readJson('data/artists.json'),
   readJson('data/movements.json'),
   readJson('data/movement-rules.json'),
   readJson('data/schedule.json'),
+  readJson('data/learn.json'),
 ]);
 
 const errors = [];
@@ -203,6 +204,25 @@ const movementList = [...movementIds]
   .filter((id) => !excludedMovements.has(id) || answerMovements.has(id))
   .map((id) => ({ id, name: displayMovement(id) }))
   .sort((a, b) => a.name.localeCompare(b.name));
+
+// Near misses: a guess scores half if the museum lists it among the answer's common mistakes,
+// or the answer among the guess's.
+const movementId = new Map(movementList.map((m) => [m.name, m.id]));
+const confusedWith = new Map();
+const confuse = (a, b) => confusedWith.set(a, (confusedWith.get(a) ?? new Set()).add(b));
+for (const m of learn.movements) {
+  for (const { vs } of m.mistakes ?? []) {
+    const other = movementId.get(vs);
+    if (!other) {
+      console.error(`data/learn.json ${displayMovement(m.movement)}: common mistake "${vs}" is not a movement's name`);
+      process.exit(1);
+    }
+    confuse(m.movement, other);
+    confuse(other, m.movement);
+  }
+}
+for (const round of days.flatMap((d) => d.rounds))
+  round.close = [...(confusedWith.get(round.movement.id) ?? [])].filter((id) => !round.accept.includes(id));
 
 await mkdir('src/data', { recursive: true });
 await writeFile('src/data/puzzles.json', JSON.stringify({ startDate: schedule.startDate, days }) + '\n');

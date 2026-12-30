@@ -40,33 +40,38 @@ export function scoreRound(round: Round, artistGuess: string, movementGuess: str
     movementGuess,
     artistCorrect: !!round.artist && artistGuess === round.artist.id,
     movementCorrect: round.accept.includes(movementGuess),
+    ...(round.close.includes(movementGuess) && { movementClose: true }),
     ...(!round.artist && { noArtist: true }),
   };
 }
 
-export function totalScore(results: RoundResult[]): number {
-  return results.reduce((s, r) => s + Number(r.artistCorrect) + Number(r.movementCorrect), 0);
-}
+/** A round's movement points: 1, or a half for a near miss. */
+export const movementPoints = (r: RoundResult) => (r.movementCorrect ? 1 : r.movementClose ? 0.5 : 0);
+
+export const totalScore = (results: RoundResult[]) => movementScore(results) + bonusScore(results);
 
 /** Every movement right, and every artist that was asked for. */
 export const isPerfect = (results: RoundResult[]) =>
   results.length >= ROUNDS_PER_DAY && results.every((r) => r.movementCorrect && (r.artistCorrect || r.noArtist));
 
-/** Movements right: the headline score, out of ROUNDS_PER_DAY. */
-export const movementScore = (results: RoundResult[]) => results.filter((r) => r.movementCorrect).length;
+/** Movement points: the headline score, out of ROUNDS_PER_DAY. */
+export const movementScore = (results: RoundResult[]) => results.reduce((s, r) => s + movementPoints(r), 0);
+
+/** A score for display: 3.5 is "3½". */
+export const formatScore = (score: number) => `${Math.floor(score) || (score % 1 ? '' : 0)}${score % 1 ? '½' : ''}`;
 
 /** Artists right: bonus stars on top of the headline score. */
 export const bonusScore = (results: RoundResult[]) => results.filter((r) => r.artistCorrect).length;
 
-/** "4/5 ★★": movements out of five, then a star per bonus artist. */
+/** "3½/5 ★★": movement points out of five, then a star per bonus artist. */
 export function scoreLabel(results: RoundResult[]): string {
   const stars = '★'.repeat(bonusScore(results));
-  return `${movementScore(results)}/${ROUNDS_PER_DAY}${stars ? ` ${stars}` : ''}`;
+  return `${formatScore(movementScore(results))}/${ROUNDS_PER_DAY}${stars ? ` ${stars}` : ''}`;
 }
 
 export function shareText(date: string, results: RoundResult[]): string {
-  const sq = (ok: boolean) => (ok ? '🟩' : '🟥');
-  const rows = results.map((r) => `${sq(r.movementCorrect)}${r.artistCorrect ? '⭐' : r.noArtist ? '➖' : '⬜'}`).join('\n');
+  const sq = (r: RoundResult) => (r.movementCorrect ? '🟩' : r.movementClose ? '🟨' : '🟥');
+  const rows = results.map((r) => `${sq(r)}${r.artistCorrect ? '⭐' : r.noArtist ? '➖' : '⬜'}`).join('\n');
   return `Triptych #${puzzleNumber(date)}: ${scoreLabel(results)}\n${rows}\n${location.origin}${location.pathname}`;
 }
 

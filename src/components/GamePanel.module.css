@@ -15,9 +15,16 @@
   border-color: var(--mantine-color-red-6);
 }
 
+/* Only a near miss. */
+.dot[data-points='0.5'] {
+  background: var(--mantine-color-orange-5);
+  border-color: var(--mantine-color-orange-5);
+}
+
 /* Any right answer is a win; getting both (the artist is the bonus) earns a gold star,
    matching the bonus stars elsewhere. */
-.dot[data-points='1'] {
+.dot[data-points='1'],
+.dot[data-points='1.5'] {
   background: var(--mantine-color-teal-6);
   border-color: var(--mantine-color-teal-6);
 }
@@ -31,6 +38,13 @@
   border-radius: 0;
   background: var(--mantine-color-yellow-6);
   clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* A near miss's mark, in place of a tick or cross. */
+.half {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 /* The optional artist guess, set apart so it reads as extra credit. */
@@ -185,7 +199,7 @@
 }
 
 /* Share of players who got an answer right (green) and wrong (gray). The ring is the
-   player's own answer: green if they got it, red if not. */
+   player's own answer: green if they got it, orange if they were close, red if not. */
 .pie {
   width: 20px;
   height: 20px;
@@ -197,6 +211,10 @@
 
 .pie[data-bonus] {
   outline-color: var(--mantine-color-gray-5);
+}
+
+.pie[data-close] {
+  outline-color: var(--mantine-color-orange-5);
 }
 
 .pie[data-correct] {

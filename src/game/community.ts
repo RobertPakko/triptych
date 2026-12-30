@@ -12,7 +12,7 @@ export const communityEnabled = Boolean(BASE && KEY);
 
 export interface Community {
   players: number;
-  /** Games per final score, index 0..MAX_SCORE. */
+  /** Games per final score, indexed by half points: 0..MAX_SCORE * 2. */
   distribution: number[];
   /** Games that got each answer right: [round 1 artist, round 1 movement, round 2 artist, …]. */
   correct: number[];
@@ -56,13 +56,15 @@ async function submit(progress: GameProgress): Promise<void> {
     p_date: progress.date,
     p_player: playerId(),
     p_correct: progress.results.flatMap((r) => [r.artistCorrect, r.movementCorrect]),
+    p_close: progress.results.map((r) => !!r.movementClose),
   });
   localStorage.setItem(SENT_KEY, JSON.stringify([...sentDates(), progress.date]));
 }
 
 interface Summary {
   players: number;
-  scores: Record<string, number>;
+  /** Games per final score, keyed by half points ("7" is 3½). */
+  half_points: Record<string, number>;
   correct: number[];
 }
 
@@ -73,7 +75,7 @@ async function fetchCommunity(progress: GameProgress): Promise<Community> {
   const s = await rpc<Summary>('triptych_score_summary', { p_date: progress.date });
   return {
     players: s.players,
-    distribution: Array.from({ length: MAX_SCORE + 1 }, (_, i) => s.scores[i] ?? 0),
+    distribution: Array.from({ length: MAX_SCORE * 2 + 1 }, (_, i) => s.half_points[i] ?? 0),
     correct: s.correct,
   };
 }
@@ -97,7 +99,7 @@ export function loadCommunity(progress: GameProgress): Promise<Community> {
 
 /** Share of players who scored at least `score`, and who scored below it, as 0..1. */
 export function standing(c: Community, score: number): { atLeast: number; below: number } {
-  const below = c.distribution.slice(0, score).reduce((a, b) => a + b, 0);
+  const below = c.distribution.slice(0, score * 2).reduce((a, b) => a + b, 0);
   const total = Math.max(1, c.players);
   return { atLeast: (c.players - below) / total, below: below / total };
 }

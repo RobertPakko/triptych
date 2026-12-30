@@ -9,7 +9,7 @@ Fun facts live in the `fact` field of each round in `data/schedule.json` (run `n
 
 ## Writing museum text
 
-The museum's movement descriptions live in `data/learn.json`: an era, a summary, `cues` (things to look for) and `mistakes` (the movements it's confused with, as `{ "vs", "text" }`, shown under "Common mistakes"). The same rules apply (no em-dashes or en-dashes; `npm run data:build` rejects them).
+The museum's movement descriptions live in `data/learn.json`: an era, a summary, `cues` (things to look for) and `mistakes` (the movements it's confused with, as `{ "vs", "text" }`, shown under "Common mistakes"). Each `vs` must be a movement's exact name, and it affects scoring: guessing either movement of a pair when the answer is the other earns half a point, so only pair movements that are easy to mix up. The same rules apply (no em-dashes or en-dashes; `npm run data:build` rejects them).
 
 ## Choosing what goes in the game: flat art from everywhere
 
